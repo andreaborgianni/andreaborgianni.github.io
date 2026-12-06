@@ -19,18 +19,16 @@
 :root{color-scheme:light;
  --bg:#FFFFFF;--alt:#F5F5F7;--t1:#F5F5F7;--t2:#FFFFFF;--ph:#E8E8ED;
  --tx:#1D1D1F;--mu:#6E6E73;--mu2:#86868B;--ln:#D2D2D7;
- --ac:#0071E3;--ach:#0077ED;--lk:#0066CC;--or:#FF9500;
+ --ac:#E55B00;--ach:#F26507;--lk:#CC4E00;--or:#FF9500;
  --nav:#FFFFFF;--hov:rgba(0,0,0,.05);--tile:var(--t1);
- --grid:rgba(0,0,0,.045);--grid2:rgba(0,0,0,.022);--bpc:rgba(0,102,204,.26);
  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
  --disp:'Archivo','DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 html[data-theme=dark]{color-scheme:dark;
  --bg:#000000;--alt:#101012;--t1:#161617;--t2:#1D1D1F;--ph:#2A2A2D;
  --tx:#F5F5F7;--mu:#A1A1A6;--mu2:#86868B;--ln:#38383B;
- --ac:#0071E3;--ach:#0077ED;--lk:#2997FF;--or:#FF9F0A;
- --nav:#161617;--hov:rgba(255,255,255,.1);
- --grid:rgba(255,255,255,.06);--grid2:rgba(255,255,255,.028);--bpc:rgba(41,151,255,.36)}
+ --ac:#E85D04;--ach:#F56B0E;--lk:#FF9F0A;--or:#FF9F0A;
+ --nav:#161617;--hov:rgba(255,255,255,.1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px;background:var(--bg)}
 body{background:var(--bg);color:var(--tx);font:400 17px/1.5 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -81,23 +79,12 @@ html[data-theme=dark] .btn.s:hover{color:#000}
 .btn.tk:hover .pl,.btn.tk:focus-visible .pl{animation:tko .9s cubic-bezier(.5,0,.3,1)}
 @keyframes tko{0%{transform:none}40%{transform:translate(26px,-18px) rotate(-18deg);opacity:0}41%{transform:translate(-26px,10px);opacity:0}100%{transform:none;opacity:1}}
 
-/* Apertura con tavola tecnica sullo sfondo */
+/* Apertura con leggero gradiente di sfondo */
 .hero{position:relative;overflow:hidden;padding:72px 0 120px}
-.bp{position:absolute;left:0;right:0;top:0;height:1080px;pointer-events:none;
- background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
- background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center -1px;
- -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 92%);mask-image:linear-gradient(to bottom,#000 35%,transparent 92%)}
-.bp-s{position:absolute;top:28px;left:50%;width:min(1180px,128vw);margin-left:calc(min(1180px,128vw) / -2);overflow:visible;will-change:transform}
-.bp-s *{fill:none;stroke:var(--bpc);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
-.bp-s .sp{stroke-width:1;opacity:.55}
-.bp-s .cl{stroke-dasharray:28 7 3 7;stroke-width:1;opacity:.8}
-.bp-s .qc{stroke-dasharray:10 6;stroke-width:1}
-.bp-s .ah{fill:var(--bpc);stroke:none}
-.bp-s text{fill:var(--bpc);stroke:none;font:500 15px var(--mono);letter-spacing:.04em}
-.js .bp-s .o{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.65,0,.35,1) .25s forwards}
-.js .bp-s .f{opacity:0;animation:fade 1.2s ease 2.2s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
+.hero-bg{position:absolute;inset:0;height:860px;pointer-events:none;
+ background:radial-gradient(ellipse 85% 58% at 50% -6%,color-mix(in srgb,var(--ac) 8%,transparent) 0%,color-mix(in srgb,var(--or) 3.5%,transparent) 46%,transparent 76%)}
+html[data-theme=dark] .hero-bg{
+ background:radial-gradient(ellipse 85% 58% at 50% -6%,color-mix(in srgb,var(--ac) 14%,transparent) 0%,color-mix(in srgb,var(--or) 5%,transparent) 46%,transparent 76%)}
 .hc{position:relative;z-index:1}
 
 .me{position:relative;width:120px;height:120px;margin:0 auto 26px;border-radius:50%;overflow:hidden;background:var(--ph);display:grid;place-items:center;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ln)}
@@ -245,8 +232,6 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  .cb{padding:24px 24px 26px}
  .card h3{font-size:23px}
  .row{grid-template-columns:1fr;gap:2px}
- .bp-s *{stroke-width:2.4}
- .bp-s text{font-size:24px}
 }
 @media(max-width:640px){
  footer{padding-bottom:96px}
@@ -260,8 +245,6 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  html{scroll-behavior:auto}
  .js .rv{opacity:1;transform:none;transition:none}
  .js .a{animation:none}
- .js .bp-s .o{stroke-dasharray:none;animation:none}
- .js .bp-s .f{opacity:1;animation:none}
  .btn.tk:hover .pl{animation:none}
 }
 </style>
@@ -300,29 +283,7 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
 
 <main id="top">
  <section class="hero">
-  <!-- Sfondo: vista in pianta di un aereo di linea, come una tavola tecnica -->
-  <div class="bp" aria-hidden="true">
-   <svg class="bp-s" id="bps" viewBox="0 0 1200 1000">
-    <path class="cl f" d="M600 0V1000"/>
-    <path class="o" pathLength="1" d="M600 30C622 32 638 80 638 160L638 720C638 820 618 920 606 975L594 975C582 920 562 820 562 720L562 160C562 80 578 32 600 30Z"/>
-    <path class="o" pathLength="1" d="M584 100Q600 90 616 100M588 116Q600 108 612 116"/>
-    <path class="o" pathLength="1" d="M638 390L1150 662L1135 728L800 610L638 610"/>
-    <path class="o" pathLength="1" d="M562 390L50 662L65 728L400 610L562 610"/>
-    <path class="o" pathLength="1" d="M778 436a18 18 0 0 1 18-18h8a18 18 0 0 1 18 18v92a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/>
-    <path class="o" pathLength="1" d="M378 436a18 18 0 0 1 18-18h8a18 18 0 0 1 18 18v92a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/>
-    <path class="o" pathLength="1" d="M634 806L830 900L826 935L624 880"/>
-    <path class="o" pathLength="1" d="M566 806L370 900L374 935L576 880"/>
-    <path class="sp f" d="M638 423L1147.8 671.9M638 533L1140.3 704.9M562 423L52.2 671.9M562 533L59.7 704.9"/>
-    <path class="qc f" d="M638 445L1146.3 678.5M562 445L53.7 678.5"/>
-    <text class="f" x="905" y="550" transform="rotate(24.7 905 550)">Λc/4 ≈ 25°</text>
-    <g class="f">
-     <path d="M110 930V858M110 930H182"/>
-     <path class="ah" d="M110 850l-5 14h10zM190 930l-14-5v10z"/>
-     <circle cx="110" cy="930" r="7"/><path d="M105 925l10 10M115 925l-10 10"/>
-     <text x="122" y="866">x</text><text x="180" y="954">y</text><text x="84" y="956">z</text>
-    </g>
-   </svg>
-  </div>
+  <div class="hero-bg" aria-hidden="true"></div>
 
   <div class="w c hc">
    <figure class="me a">
@@ -501,7 +462,7 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
 
 <script>
 (function(){
- var hd=document.getElementById('hd'),root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var hd=document.getElementById('hd'),root=document.documentElement;
  document.getElementById('yr').textContent=new Date().getFullYear();
  function sc(){hd.classList.toggle('sc',scrollY>8)}
  addEventListener('scroll',sc,{passive:true});sc();
@@ -522,9 +483,6 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  function lab(){var d=root.getAttribute('data-theme')==='dark';tg.setAttribute('aria-label',d?'Passa alla modalità chiara':'Passa alla modalità scura');tg.title=d?'Modalità chiara':'Modalità scura'}
  tg.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.classList.add('tt');root.setAttribute('data-theme',d);try{localStorage.setItem('tema',d)}catch(e){}lab();setTimeout(function(){root.classList.remove('tt')},600)});
  lab();
- // la tavola tecnica scorre più lenta del testo
- var bps=document.getElementById('bps');
- if(bps&&!still){var rf=0;addEventListener('scroll',function(){if(rf)return;rf=requestAnimationFrame(function(){rf=0;var y=scrollY;if(y<1600)bps.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0)'})},{passive:true})}
 })();
 
 /* Mesh 2D interattiva con campo degli sforzi in #servizi */
@@ -665,7 +623,7 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   if(load.amp>.05){
    var al=Math.min(1,load.amp);
    ctx.save();
-   ctx.strokeStyle=dark?'rgba(41,151,255,'+(0.45*al)+')':'rgba(0,113,227,'+(0.45*al)+')';
+   ctx.strokeStyle=dark?'rgba(255,159,10,'+(0.45*al)+')':'rgba(229,91,0,'+(0.45*al)+')';
    ctx.lineWidth=1.2;
    for(var y=24;y<H-16;y+=36){
     ctx.beginPath();
