@@ -135,14 +135,6 @@ h2{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.02em;margi
 .two .lead{font-size:clamp(21px,2.2vw,27px);font-weight:500;line-height:1.32;letter-spacing:-.012em;color:var(--mu2);margin-bottom:28px}
 .two .lead b{color:var(--tx);font-weight:600}
 
-/* Campo vettoriale CFD / Sonda di Pitot in #chi-sono */
-.cfd-sec{position:relative;overflow:hidden}
-.cfd-sec .w{position:relative;z-index:1}
-#cfd-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.cfd-hud{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:26px;padding:9px 14px;border-radius:14px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.2 var(--mono);color:var(--mu);font-variant-numeric:tabular-nums}
-.cfd-hud .dot{width:7px;height:7px;border-radius:50%;background:var(--lk);flex-shrink:0}
-.cfd-hud b{color:var(--tx);font-weight:500}
-
 /* Progetti */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .ph{position:relative;overflow:hidden;background:var(--ph);display:grid;place-items:center}
@@ -357,18 +349,11 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   </div>
  </section>
 
- <section class="sec alt cfd-sec" id="chi-sono">
-  <canvas id="cfd-cv" aria-hidden="true"></canvas>
+ <section class="sec alt" id="chi-sono">
   <div class="w two">
    <div class="rv">
     <span class="kick"><i>01</i>Chi sono</span>
     <h2>Ingegneria imparata sul campo.</h2>
-    <div class="cfd-hud" id="cfd-hud">
-     <span class="dot"></span>
-     <span>PITOT</span>
-     <span>V <b id="cfd-v">28.0 m/s</b></span>
-     <span>q <b id="cfd-q">480 Pa</b></span>
-    </div>
    </div>
    <div class="rv">
     <p class="lead">Studio <b>Ingegneria Aeronautica all’Università di Pisa</b> e lavoro nei team universitari di <b>Formula Student</b> e di <b>razzi da competizione</b>, dove un progetto si misura in pista o al lancio.</p>
@@ -540,161 +525,6 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  // la tavola tecnica scorre più lenta del testo
  var bps=document.getElementById('bps');
  if(bps&&!still){var rf=0;addEventListener('scroll',function(){if(rf)return;rf=requestAnimationFrame(function(){rf=0;var y=scrollY;if(y<1600)bps.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0)'})},{passive:true})}
-})();
-
-/* Campo vettoriale di flusso potenziale (Sonda di Pitot) in #chi-sono */
-(function(){
- var sec=document.getElementById('chi-sono'),cv=document.getElementById('cfd-cv');
- if(!sec||!cv||!cv.getContext)return;
- var ctx=cv.getContext('2d'),vEl=document.getElementById('cfd-v'),qEl=document.getElementById('cfd-q');
- var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var W=0,H=0,dpr=1,vis=false,raf=0;
- var probe={x:0,y:0,tx:0,ty:0,active:false};
- var V0=28.0,RHO=1.225;
-
- function resize(){
-  var r=sec.getBoundingClientRect();
-  W=Math.max(300,Math.round(r.width));
-  H=Math.max(260,Math.round(r.height));
-  dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.width=W*dpr;cv.height=H*dpr;
-  if(!probe.active){
-   probe.x=probe.tx=W*0.24;
-   probe.y=probe.ty=H*0.72;
-  }
-  draw();
- }
-
- // Campo di velocità analitico: corrente uniforme + doppietta 2D
- function velAt(x,y){
-  var dx=x-probe.x,dy=y-probe.y;
-  var r2=dx*dx+dy*dy;
-  var R=42,R2=R*R;
-  var eff=Math.max(r2,R2*1.15);
-  var inv=R2/(eff*eff);
-  var damp=r2<R2?Math.pow(r2/R2,1.2):1;
-  var u=(1-(dx*dx-dy*dy)*inv)*damp;
-  var v=(-2*dx*dy*inv)*damp;
-  return [u,v];
- }
-
- function draw(){
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-  var dark=document.documentElement.getAttribute('data-theme')==='dark';
-  var col=dark?'41,151,255':'0,102,204';
-  var step=W<640?38:44;
-  var cols=Math.floor(W/step);
-  var rows=Math.floor(H/step);
-  var ox=(W-(cols-1)*step)*0.5;
-  var oy=(H-(rows-1)*step)*0.5;
-
-  ctx.save();
-  ctx.lineCap='round';
-  ctx.lineWidth=1.15;
-
-  for(var j=0;j<rows;j++){
-   for(var i=0;i<cols;i++){
-    var x=ox+i*step,y=oy+j*step;
-    var uv=velAt(x,y);
-    var u=uv[0],v=uv[1];
-    var mag=Math.hypot(u,v);
-    if(mag<0.08)continue;
-    var ang=Math.atan2(v,u);
-    var len=Math.min(18,Math.max(5,11*mag));
-    var al=(dark?0.10:0.075)+Math.min(0.22,Math.abs(mag-1)*0.24);
-    ctx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';
-
-    var ca=Math.cos(ang),sa=Math.sin(ang);
-    var x0=x-ca*len*0.5,y0=y-sa*len*0.5;
-    var x1=x+ca*len*0.5,y1=y+sa*len*0.5;
-
-    ctx.beginPath();
-    ctx.moveTo(x0,y0);
-    ctx.lineTo(x1,y1);
-    // Punta freccia minimale
-    ctx.lineTo(x1-ca*3.4+sa*2.1,y1-sa*3.4-ca*2.1);
-    ctx.moveTo(x1,y1);
-    ctx.lineTo(x1-ca*3.4-sa*2.1,y1-sa*3.4+ca*2.1);
-    ctx.stroke();
-   }
-  }
-
-  // Punto di ristagno / Sonda di Pitot
-  ctx.strokeStyle='rgba('+col+','+(dark?0.42:0.32)+')';
-  ctx.fillStyle='rgba('+col+','+(dark?0.16:0.10)+')';
-  ctx.lineWidth=1.2;
-  ctx.beginPath();ctx.arc(probe.x,probe.y,11,0,Math.PI*2);ctx.fill();ctx.stroke();
-  ctx.fillStyle='rgba('+col+','+(dark?0.75:0.65)+')';
-  ctx.beginPath();ctx.arc(probe.x,probe.y,2.3,0,Math.PI*2);ctx.fill();
-  ctx.restore();
- }
-
- function syncHud(sampleX,sampleY){
-  var uv=velAt(sampleX,sampleY);
-  var ratio=Math.min(1.85,Math.hypot(uv[0],uv[1]));
-  var v=V0*ratio;
-  var q=0.5*RHO*v*v;
-  vEl.textContent=v.toFixed(1)+' m/s';
-  qEl.textContent=Math.round(q)+' Pa';
- }
-
- function loop(){
-  if(!vis){raf=0;return}
-  var dx=probe.tx-probe.x,dy=probe.ty-probe.y;
-  if(Math.hypot(dx,dy)>0.25){
-   probe.x+=dx*0.14;
-   probe.y+=dy*0.14;
-   draw();
-   raf=requestAnimationFrame(loop);
-  }else{
-   probe.x=probe.tx;probe.y=probe.ty;
-   draw();
-   raf=0;
-  }
- }
-
- sec.addEventListener('pointermove',function(e){
-  if(e.pointerType!=='mouse')return;
-  var r=sec.getBoundingClientRect();
-  var mx=e.clientX-r.left,my=e.clientY-r.top;
-  probe.active=true;
-  probe.tx=mx;probe.ty=my;
-  // Campiona la velocità appena sopra la sonda (zona di accelerazione)
-  syncHud(mx,Math.max(12,my-48));
-  if(still){probe.x=mx;probe.y=my;draw()}
-  else if(!raf)raf=requestAnimationFrame(loop);
- },{passive:true});
-
- sec.addEventListener('pointerdown',function(e){
-  if(e.target.closest('a,button'))return;
-  var r=sec.getBoundingClientRect();
-  var mx=e.clientX-r.left,my=e.clientY-r.top;
-  probe.active=true;
-  probe.tx=mx;probe.ty=my;
-  syncHud(mx,Math.max(12,my-48));
-  if(still){probe.x=mx;probe.y=my;draw()}
-  else if(!raf)raf=requestAnimationFrame(loop);
- },{passive:true});
-
- sec.addEventListener('pointerleave',function(){
-  probe.active=false;
-  probe.tx=W*0.24;probe.ty=H*0.72;
-  vEl.textContent=V0.toFixed(1)+' m/s';
-  qEl.textContent=Math.round(0.5*RHO*V0*V0)+' Pa';
-  if(!still&&!raf)raf=requestAnimationFrame(loop);
- },{passive:true});
-
- new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- if('ResizeObserver' in window)new ResizeObserver(resize).observe(sec);
- if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){
-   vis=es[0].isIntersecting;
-   if(vis&&!raf)raf=requestAnimationFrame(loop);
-  },{threshold:0.05}).observe(sec);
- }else{vis=true}
- addEventListener('load',resize);
- resize();
 })();
 
 /* Mesh 2D interattiva con campo degli sforzi in #servizi */
