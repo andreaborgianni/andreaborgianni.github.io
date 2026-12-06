@@ -34,6 +34,7 @@ html[data-theme=dark]{color-scheme:dark;
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px;background:var(--bg)}
 body{background:var(--bg);color:var(--tx);font:400 17px/1.5 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body.no-sel,body.no-sel *{user-select:none;-webkit-user-select:none}
 a{color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
@@ -135,6 +136,17 @@ h2{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.02em;margi
 .two .lead{font-size:clamp(21px,2.2vw,27px);font-weight:500;line-height:1.32;letter-spacing:-.012em;color:var(--mu2);margin-bottom:28px}
 .two .lead b{color:var(--tx);font-weight:600}
 
+/* Galleria del vento interattiva in #chi-sono */
+.wt-sec{position:relative;overflow:hidden}
+.wt-sec .w{position:relative;z-index:1}
+.wt-sec p,.wt-sec h2{cursor:auto}
+#wt-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wt-hud{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:26px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.2 var(--mono);color:var(--mu)}
+.wt-hud .dot{width:7px;height:7px;border-radius:50%;background:var(--lk);flex-shrink:0}
+.wt-hud b{color:var(--tx);font-weight:500}
+.wt-step{border:0;background:var(--hov);color:var(--tx);font:500 12px/1 var(--mono);width:24px;height:22px;border-radius:6px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.wt-step:hover{background:var(--ln)}
+
 /* Progetti */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .ph{position:relative;overflow:hidden;background:var(--ph);display:grid;place-items:center}
@@ -152,27 +164,23 @@ h2{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.02em;margi
 .tags{list-style:none;padding:24px 0 0;margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{font:400 12px/1 var(--mono);color:var(--mu);border:1px solid var(--ln);border-radius:980px;padding:6px 10px}
 
-/* Sfondi interattivi aeronautici e HUD */
-.fem-sec,.aero-sec{position:relative;overflow:hidden;cursor:crosshair}
-.fem-sec .w,.aero-sec .w{position:relative;z-index:1}
-.fem-sec a,.fem-sec button,.aero-sec a,.aero-sec button{cursor:pointer}
-.fem-sec .svc>div,.aero-sec .card,.aero-sec .rows{cursor:auto}
-#fem-cv,.aero-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+/* Servizi + Mesh FEM interattiva di sfondo */
+.fem-sec{position:relative;overflow:hidden;cursor:crosshair}
+.fem-sec .w{position:relative;z-index:1}
+.fem-sec a,.fem-sec button{cursor:pointer}
+.fem-sec .svc>div{cursor:auto}
+#fem-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .fem-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .fem-top .sh{margin-bottom:0}
-.fem-hud,.aero-hud{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px 12px;padding:9px 14px;border-radius:14px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.2 var(--mono);color:var(--mu)}
-.side-hud{margin-top:26px}
-.fem-hud .dot,.aero-hud .dot{width:7px;height:7px;border-radius:50%;background:var(--lk);flex-shrink:0}
+.fem-hud{display:inline-flex;align-items:center;gap:12px;padding:9px 14px;border-radius:14px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.2 var(--mono);color:var(--mu)}
+.fem-hud .dot{width:7px;height:7px;border-radius:50%;background:var(--lk);flex-shrink:0}
 .fem-leg{display:none;align-items:center;gap:10px}
 .fem-hud.active .fem-hint{display:none}
 .fem-hud.active .fem-leg{display:flex}
 .fem-bar{width:96px;height:8px;border-radius:99px;background:linear-gradient(90deg,#1d4ed8,#06b6d4,#22c55e,#eab308,#ef4444)}
-.fem-val,.hud-v{color:var(--tx);font-weight:500}
-.hud-warn{color:var(--or);font-weight:500}
-.hud-sep{color:var(--ln)}
-.fem-clr,.hud-btn{border:0;background:var(--hov);color:var(--tx);font:500 11px/1 var(--mono);padding:5px 8px;border-radius:7px;cursor:pointer;transition:background .2s,color .2s}
-.fem-clr:hover,.hud-btn:hover{background:var(--ln)}
-.hud-btn.on{background:var(--ac);color:#fff}
+.fem-val{color:var(--tx);font-weight:500}
+.fem-clr{border:0;background:var(--hov);color:var(--tx);font:500 11px/1 var(--mono);padding:5px 8px;border-radius:7px;cursor:pointer;transition:background .2s}
+.fem-clr:hover{background:var(--ln)}
 
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .svc>div{background:var(--tile);border-radius:28px;padding:32px 30px 30px;display:flex;flex-direction:column}
@@ -329,7 +337,7 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   </div>
 
   <div class="w c hc">
- <figure class="me a">
+   <figure class="me a">
     <img src="fotomia.jpg" alt="Andrea Borgianni">
     <figcaption><b>Foto</b>quadrata</figcaption>
    </figure>
@@ -353,20 +361,19 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   </div>
  </section>
 
- <section class="sec alt aero-sec" id="chi-sono">
-  <canvas class="aero-cv" id="foil-cv" aria-hidden="true"></canvas>
+ <section class="sec alt wt-sec" id="chi-sono">
+  <canvas id="wt-cv" aria-hidden="true"></canvas>
   <div class="w two">
    <div class="rv">
     <span class="kick"><i>01</i>Chi sono</span>
     <h2>Ingegneria imparata sul campo.</h2>
-    <div class="aero-hud side-hud" id="foil-hud">
+    <div class="wt-hud" id="wt-hud">
      <span class="dot"></span>
      <span>NACA 2412</span>
-     <span class="hud-sep">·</span>
-     <span>α <b class="hud-v" id="foil-a">+3.0°</b></span>
-     <span>C<sub>L</sub> <b class="hud-v" id="foil-cl">0.56</b></span>
-     <span id="foil-st">Laminare</span>
-     <button class="hud-btn" id="foil-rst" type="button" title="Riporta incidenza a 3°">Reset</button>
+     <span>α <b id="wt-a">+4.0°</b></span>
+     <span>C<sub>L</sub> <b id="wt-cl">0.67</b></span>
+     <button class="wt-step" id="wt-dn" type="button" aria-label="Riduci incidenza" title="Riduci incidenza">−</button>
+     <button class="wt-step" id="wt-up" type="button" aria-label="Aumenta incidenza" title="Aumenta incidenza">+</button>
     </div>
    </div>
    <div class="rv">
@@ -377,21 +384,9 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   </div>
  </section>
 
- <section class="sec aero-sec" id="progetti">
-  <canvas class="aero-cv" id="mach-cv" aria-hidden="true"></canvas>
+ <section class="sec" id="progetti">
   <div class="w">
-   <div class="fem-top rv">
-    <div class="sh"><span class="kick"><i>02</i>Progetti</span><h2>Lavori selezionati</h2></div>
-    <div class="aero-hud" id="mach-hud">
-     <span class="dot"></span>
-     <span>FLUSSO</span>
-     <span class="hud-sep">·</span>
-     <span><b class="hud-v" id="mach-m">M 0.90</b></span>
-     <span id="mach-reg">Transonico</span>
-     <span>p<sub>0</sub>/p<sub>∞</sub> <b class="hud-v" id="mach-pr">1.69</b></span>
-     <button class="hud-btn" id="mach-rst" type="button" title="Riporta a Mach 0.90">Reset</button>
-    </div>
-   </div>
+   <div class="sh rv"><span class="kick"><i>02</i>Progetti</span><h2>Lavori selezionati</h2></div>
    <div class="grid">
 
     <article class="card rv">
@@ -489,23 +484,9 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   </div>
  </section>
 
- <section class="sec aero-sec" id="percorso">
-  <canvas class="aero-cv" id="beam-cv" aria-hidden="true"></canvas>
+ <section class="sec" id="percorso">
   <div class="w two">
-   <div class="rv">
-    <span class="kick"><i>04</i>Percorso</span>
-    <h2>Formazione ed esperienze</h2>
-    <div class="aero-hud side-hud" id="beam-hud">
-     <span class="dot"></span>
-     <span>TRAVE E-B</span>
-     <span class="hud-sep">·</span>
-     <span><b class="hud-v" id="beam-fr">12.4 Hz</b></span>
-     <button class="hud-btn on" type="button" data-mode="1" title="Primo modo flessionale">M1</button>
-     <button class="hud-btn" type="button" data-mode="2" title="Secondo modo flessionale">M2</button>
-     <button class="hud-btn" type="button" data-mode="3" title="Terzo modo flessionale">M3</button>
-     <button class="hud-btn" id="beam-dmp" type="button" title="Smorza vibrazione">Smorza</button>
-    </div>
-   </div>
+   <div class="rv"><span class="kick"><i>04</i>Percorso</span><h2>Formazione ed esperienze</h2></div>
    <div class="rv">
     <div class="rows">
      <div class="row"><div><h3>Laurea magistrale in Ingegneria Aeronautica</h3><p>Università di Pisa</p></div><span>In corso</span></div>
@@ -567,19 +548,20 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  if(bps&&!still){var rf=0;addEventListener('scroll',function(){if(rf)return;rf=requestAnimationFrame(function(){rf=0;var y=scrollY;if(y<1600)bps.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0)'})},{passive:true})}
 })();
 
-/* 01 · Galleria del vento 2D: Profilo alare NACA 2412 in #chi-sono */
+/* Galleria del vento 2D (NACA 2412) in #chi-sono */
 (function(){
- var sec=document.getElementById('chi-sono'),cv=document.getElementById('foil-cv');
+ var sec=document.getElementById('chi-sono'),cv=document.getElementById('wt-cv');
  if(!sec||!cv||!cv.getContext)return;
- var ctx=cv.getContext('2d'),aEl=document.getElementById('foil-a'),clEl=document.getElementById('foil-cl'),stEl=document.getElementById('foil-st'),rst=document.getElementById('foil-rst');
+ var ctx=cv.getContext('2d'),aEl=document.getElementById('wt-a'),clEl=document.getElementById('wt-cl');
+ var dn=document.getElementById('wt-dn'),up=document.getElementById('wt-up');
  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  var W=0,H=0,dpr=1,vis=false,raf=0,phase=0;
- var alpha=3.0,targetAlpha=3.0,dragging=false;
+ var alpha=4.0,targetAlpha=4.0,dragging=false,startY=0,startAlpha=4.0;
 
- // Coordinate NACA 2412 normalizzate (c = 1)
+ // Coordinate profilo NACA 2412
  var upper=[],lower=[];
  (function(){
-  var m=0.02,p=0.4,t=0.12,N=64;
+  var m=0.02,p=0.4,t=0.12,N=56;
   for(var i=0;i<=N;i++){
    var beta=Math.PI*i/N;
    var x=0.5*(1-Math.cos(beta));
@@ -592,20 +574,10 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   }
  })();
 
- function aeroCoeff(deg){
-  var a0=-2.1,rad=(deg-a0)*Math.PI/180;
-  var cl=2*Math.PI*rad;
-  var stall=false;
-  if(deg>13.5){
-   var over=deg-13.5;
-   cl=2*Math.PI*((13.5-a0)*Math.PI/180)*Math.exp(-over*0.09);
-   stall=true;
-  }else if(deg<-9.5){
-   var under=-9.5-deg;
-   cl=2*Math.PI*((-9.5-a0)*Math.PI/180)*Math.exp(-under*0.09);
-   stall=true;
-  }
-  return {cl:cl,stall:stall};
+ function getCl(deg){
+  var cl=2*Math.PI*((deg+2.1)*Math.PI/180);
+  if(deg>13.5)cl*=Math.exp(-(deg-13.5)*0.08);
+  return cl;
  }
 
  function resize(){
@@ -621,393 +593,133 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,W,H);
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
-  var accent=dark?'41,151,255':'0,102,204';
-  var warn=dark?'255,159,10':'230,115,0';
-
-  var res=aeroCoeff(alpha);
-  var cl=res.cl,stall=res.stall;
+  var col=dark?'41,151,255':'0,102,204';
+  var cl=getCl(alpha);
   var rad=alpha*Math.PI/180;
 
-  // Posizionamento del profilo sullo sfondo
-  var chord=Math.min(W*0.42,380);
-  var cx=W<860?W*0.52:W*0.34;
-  var cy=W<860?H*0.58:H*0.56;
-  var qcX=cx-chord*0.25,qcY=cy;
+  var chord=W<860?Math.min(W*0.52,240):Math.min(W*0.26,280);
+  var qcX=W<860?W*0.44:Math.max(140,W*0.22);
+  var qcY=W<860?H*0.30:H*0.74;
+  var fade=W<860?0.55:1;
 
-  function toScreen(xn,yn){
+  function toPt(xn,yn){
    var dx=(xn-0.25)*chord,dy=-yn*chord;
    var c=Math.cos(-rad),s=Math.sin(-rad);
    return [qcX+dx*c-dy*s,qcY+dx*s+dy*c];
   }
 
-  // Linee di corrente con circolazione e condizione di Kutta
-  var nLines=13;
-  var le=toScreen(0,0),te=toScreen(1,0);
-  var spanY=Math.max(H*0.86,320);
-
+  // Filamenti di fumo (streamlines)
+  var nLines=9;
+  var spanY=chord*1.45;
   ctx.save();
   for(var i=0;i<nLines;i++){
    var f=(i/(nLines-1))-0.5;
-   var y0=cy+f*spanY;
-   var isWake=Math.abs(f)<0.045;
+   var y0=qcY+f*spanY;
    ctx.beginPath();
-   var steps=56;
+   var steps=48;
    for(var s=0;s<=steps;s++){
     var u=s/steps;
-    var x=u*W;
-    // Distanza dal quarto di corda
+    var x=(qcX-chord*1.1)+u*(chord*2.9);
     var dx=(x-qcX)/chord;
     var dy0=(y0-qcY)/chord;
-    var r2=dx*dx+dy0*dy0+0.06;
-    // Upwash a monte + deviazione attorno allo spessore + downwash a valle
-    var circ=-cl*0.11*(dx/(r2+0.12));
-    var downwash=dx>0?cl*0.095*(1-Math.exp(-dx*1.4)):0;
-    var thickPush=(dy0>=0?-1:1)*0.075*Math.exp(-dx*dx*2.4)*Math.exp(-Math.abs(dy0)*2.2);
-    var vortex=0;
-    if(stall&&dx>0.15&&dy0<0.12&&dy0>-0.45){
-     vortex=Math.sin(dx*9-phase*0.09)*0.055*Math.min(1,(Math.abs(alpha)-13.5)/4);
-    }
-    var y=y0+(circ+downwash+thickPush+vortex)*chord;
+    var r2=dx*dx+dy0*dy0+0.08;
+    var upwash=-cl*0.085*(dx/(r2+0.15));
+    var downwash=dx>0?cl*0.075*(1-Math.exp(-dx*1.5)):0;
+    var body=(dy0>=0?-1:1)*0.065*Math.exp(-dx*dx*2.8)*Math.exp(-Math.abs(dy0)*2.4);
+    var y=y0+(upwash+downwash+body)*chord;
     if(s===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
    }
-   ctx.strokeStyle=stall&&isWake?'rgba('+warn+','+(dark?0.26:0.22)+')':'rgba('+accent+','+(isWake?(dark?0.26:0.2):(dark?0.12:0.09))+')';
-   ctx.lineWidth=isWake?1.4:1;
-   ctx.setLineDash([14,10]);
+   ctx.strokeStyle='rgba('+col+','+((dark?0.16:0.11)*fade).toFixed(3)+')';
+   ctx.lineWidth=1;
+   ctx.setLineDash([16,12]);
    ctx.lineDashOffset=-phase;
    ctx.stroke();
   }
   ctx.setLineDash([]);
 
-  // Corda aerodinamica e vettore portanza L al centro aerodinamico (c/4)
-  ctx.beginPath();ctx.moveTo(le[0],le[1]);ctx.lineTo(te[0],te[1]);
-  ctx.strokeStyle='rgba('+accent+','+(dark?0.25:0.2)+')';
-  ctx.setLineDash([4,4]);ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);
-
-  var liftLen=Math.max(-90,Math.min(95,cl*58));
-  if(Math.abs(liftLen)>6){
-   var col=stall?warn:accent;
-   ctx.strokeStyle='rgba('+col+','+(dark?0.45:0.38)+')';
-   ctx.fillStyle=ctx.strokeStyle;
-   ctx.lineWidth=1.5;
-   ctx.beginPath();ctx.moveTo(qcX,qcY);ctx.lineTo(qcX,qcY-liftLen);ctx.stroke();
-   var dir=liftLen>0?-1:1;
+  // Inviluppo pressione su estradosso (Cp)
+  if(cl>0.05){
    ctx.beginPath();
-   ctx.moveTo(qcX,qcY-liftLen);
-   ctx.lineTo(qcX-4,qcY-liftLen-dir*8);
-   ctx.lineTo(qcX+4,qcY-liftLen-dir*8);
-   ctx.closePath();ctx.fill();
-   ctx.font='500 11px "IBM Plex Mono",monospace';
-   ctx.fillText('L',qcX+8,qcY-liftLen+(dir<0?10:-4));
+   for(var k=0;k<upper.length;k++){
+    var xn=upper[k][0],yn=upper[k][1];
+    var suction=cl*0.18*Math.sin(Math.pow(xn,0.55)*Math.PI)*(1-0.45*xn);
+    var pt=toPt(xn,yn+suction);
+    if(k===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);
+   }
+   for(var k=upper.length-1;k>=0;k--){
+    var pt0=toPt(upper[k][0],upper[k][1]);
+    ctx.lineTo(pt0[0],pt0[1]);
+   }
+   ctx.closePath();
+   ctx.fillStyle='rgba('+col+','+((dark?0.12:0.075)*fade).toFixed(3)+')';
+   ctx.fill();
   }
 
-  // Contorno del profilo NACA 2412
+  // Contorno profilo NACA 2412
   ctx.beginPath();
   for(var k=0;k<upper.length;k++){
-   var pt=toScreen(upper[k][0],upper[k][1]);
+   var pt=toPt(upper[k][0],upper[k][1]);
    if(k===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);
   }
   for(var k=lower.length-1;k>=0;k--){
-   var pt=toScreen(lower[k][0],lower[k][1]);
+   var pt=toPt(lower[k][0],lower[k][1]);
    ctx.lineTo(pt[0],pt[1]);
   }
   ctx.closePath();
-  ctx.fillStyle='rgba('+accent+','+(dark?0.09:0.06)+')';
+  ctx.fillStyle='rgba('+col+','+((dark?0.10:0.065)*fade).toFixed(3)+')';
   ctx.fill();
-  ctx.strokeStyle='rgba('+accent+','+(dark?0.42:0.32)+')';
-  ctx.lineWidth=1.5;
+  ctx.strokeStyle='rgba('+col+','+((dark?0.45:0.34)*fade).toFixed(3)+')';
+  ctx.lineWidth=1.4;
   ctx.stroke();
-
-  // Centro aerodinamico c/4
-  ctx.fillStyle='rgba('+accent+','+(dark?0.6:0.5)+')';
-  ctx.beginPath();ctx.arc(qcX,qcY,3,0,Math.PI*2);ctx.fill();
   ctx.restore();
  }
 
- function updateHud(){
-  var res=aeroCoeff(alpha);
+ function syncHud(){
   aEl.textContent=(alpha>=0?'+':'')+alpha.toFixed(1)+'°';
-  clEl.textContent=res.cl.toFixed(2);
-  stEl.textContent=res.stall?'Stallo':'Laminare';
-  stEl.className=res.stall?'hud-warn':'';
+  clEl.textContent=getCl(alpha).toFixed(2);
  }
 
  function loop(){
   if(!vis){raf=0;return}
   alpha+=(targetAlpha-alpha)*0.16;
-  if(!still)phase=(phase+0.65)%240;
-  updateHud();
+  if(!still)phase=(phase+0.55)%280;
+  syncHud();
   draw();
   if(!still||Math.abs(targetAlpha-alpha)>0.02){
    raf=requestAnimationFrame(loop);
   }else{raf=0}
  }
 
- function setFromPointer(clientY){
-  var r=sec.getBoundingClientRect();
-  var ny=Math.max(0,Math.min(1,(clientY-r.top)/Math.max(1,r.height)));
-  // Alto = incidenza positiva (+18°), basso = negativa (-8°)
-  targetAlpha=18-ny*26;
-  if(!raf)raf=requestAnimationFrame(loop);
- }
+ function clampA(v){return Math.max(-6,Math.min(15,v))}
 
  sec.addEventListener('pointerdown',function(e){
   if(e.button!==0&&e.pointerType==='mouse')return;
-  if(e.target.closest('a,button'))return;
+  if(e.target.closest('a,button,p,h2,.wt-hud'))return;
+  e.preventDefault();
   dragging=true;
-  setFromPointer(e.clientY);
+  startY=e.clientY;
+  startAlpha=targetAlpha;
+  document.body.classList.add('no-sel');
  });
  addEventListener('pointermove',function(e){
   if(!dragging)return;
-  setFromPointer(e.clientY);
+  targetAlpha=clampA(startAlpha+(startY-e.clientY)*0.08);
+  if(!raf)raf=requestAnimationFrame(loop);
  },{passive:true});
- addEventListener('pointerup',function(){dragging=false},{passive:true});
-
- rst.addEventListener('click',function(e){
-  e.stopPropagation();
-  targetAlpha=3.0;
-  if(!raf)raf=requestAnimationFrame(loop);
- });
-
- new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- if('ResizeObserver' in window)new ResizeObserver(resize).observe(sec);
- if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){
-   vis=es[0].isIntersecting;
-   if(vis&&!raf)raf=requestAnimationFrame(loop);
-  },{threshold:0.05}).observe(sec);
- }else{vis=true}
- addEventListener('load',resize);
- resize();updateHud();
-})();
-
-/* 02 · Flusso compressibile & Onde di Mach (Ogiva / Sonda) in #progetti */
-(function(){
- var sec=document.getElementById('progetti'),cv=document.getElementById('mach-cv');
- if(!sec||!cv||!cv.getContext)return;
- var ctx=cv.getContext('2d'),mEl=document.getElementById('mach-m'),regEl=document.getElementById('mach-reg'),prEl=document.getElementById('mach-pr'),rst=document.getElementById('mach-rst');
- var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var W=0,H=0,dpr=1,vis=false,raf=0,phase=0;
- var mach=0.90,targetMach=0.90,dragging=false;
-
- function pressureRatio(M){
-  var g=1.4;
-  if(M<=1.0){
-   return Math.pow(1+0.5*(g-1)*M*M,g/(g-1));
-  }
-  var num=Math.pow((g+1)*(g+1)*M*M/(4*g*M*M-2*(g-1)),g/(g-1));
-  var den=(1-g+2*g*M*M)/(g+1);
-  return num*den;
- }
-
- function resize(){
-  var r=sec.getBoundingClientRect();
-  W=Math.max(300,Math.round(r.width));
-  H=Math.max(300,Math.round(r.height));
-  dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.width=W*dpr;cv.height=H*dpr;
-  draw();
- }
-
- function draw(){
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-  var dark=document.documentElement.getAttribute('data-theme')==='dark';
-  var accent=dark?'41,151,255':'0,102,204';
-  var shockCol=dark?'255,159,10':'225,95,0';
-
-  var noseX=W*0.28,cy=H*0.52;
-  var ogiveLen=Math.min(220,W*0.22);
-  var ogiveRad=Math.min(34,H*0.045);
-  var sup=mach>1.02,trans=mach>=0.80&&mach<=1.02;
-  var mu=sup?Math.asin(1/mach):Math.PI/2;
-
-  ctx.save();
-
-  // Gradiente di pressione di ristagno / onda d'urto
-  if(!sup){
-   var glowR=ogiveLen*(0.65+mach*0.45);
-   var grad=ctx.createRadialGradient(noseX,cy,4,noseX+ogiveLen*0.3,cy,glowR);
-   var col=trans?shockCol:accent;
-   grad.addColorStop(0,'rgba('+col+','+(dark?0.18:0.13)+')');
-   grad.addColorStop(1,'rgba('+col+',0)');
-   ctx.fillStyle=grad;
-   ctx.fillRect(0,0,W,H);
-  }
-
-  // Linee di corrente attorno all'ogiva
-  var nLines=14;
-  var spanY=H*0.84;
-  for(var i=0;i<nLines;i++){
-   var f=(i/(nLines-1))-0.5;
-   if(Math.abs(f)<0.035)continue;
-   var y0=cy+f*spanY;
-   var dy0=y0-cy;
-   var sign=dy0>=0?1:-1;
-   ctx.beginPath();
-   var steps=60;
-   for(var s=0;s<=steps;s++){
-    var x=(s/steps)*W;
-    var y=y0;
-    if(sup){
-     // Nessuna perturbazione a monte del cono di Mach
-     var shockX=noseX-10+Math.abs(dy0)/Math.tan(mu);
-     if(x>shockX){
-      var dx=x-shockX;
-      var defl=sign*ogiveRad*0.92*Math.exp(-Math.abs(dy0)/(ogiveRad*4.2))*(1-Math.exp(-dx/45));
-      y=y0+defl;
-     }
-    }else{
-     var dx=(x-noseX)/ogiveLen;
-     var influence=Math.exp(-Math.abs(dy0)/(ogiveRad*3.4));
-     if(dx>-0.6){
-      var ramp=1/(1+Math.exp(-dx*4.5));
-      y=y0+sign*ogiveRad*0.88*influence*ramp;
-     }
-    }
-    if(s===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-   }
-   ctx.strokeStyle='rgba('+accent+','+(dark?0.12:0.085)+')';
-   ctx.lineWidth=1;
-   ctx.setLineDash([12,10]);
-   ctx.lineDashOffset=-phase*(0.6+mach*0.7);
-   ctx.stroke();
-  }
-  ctx.setLineDash([]);
-
-  // Onde d'urto transoniche (archi normali sul dorso dell'ogiva) o cono di Mach supersonico
-  if(trans){
-   var t=(mach-0.80)/0.22;
-   var sx=noseX+ogiveLen*(0.55+t*0.35);
-   var arcH=ogiveRad*(1.6+t*2.4);
-   ctx.strokeStyle='rgba('+shockCol+','+(dark?0.45:0.38)+')';
-   ctx.lineWidth=1.6;
-   ctx.beginPath();
-   ctx.moveTo(sx,cy-ogiveRad*0.85);
-   ctx.quadraticCurveTo(sx-8,cy-arcH*0.6,sx+6,cy-arcH);
-   ctx.moveTo(sx,cy+ogiveRad*0.85);
-   ctx.quadraticCurveTo(sx-8,cy+arcH*0.6,sx+6,cy+arcH);
-   ctx.stroke();
-  }else if(sup){
-   var standOff=Math.max(4,16/mach);
-   var apexX=noseX-standOff;
-   var reachX=W;
-   var endY=(reachX-apexX)*Math.tan(mu);
-
-   // Cono interno leggermente colorato
-   ctx.beginPath();
-   ctx.moveTo(reachX,cy-endY);
-   ctx.quadraticCurveTo(apexX-4,cy,apexX,cy);
-   ctx.quadraticCurveTo(apexX-4,cy,reachX,cy+endY);
-   ctx.fillStyle='rgba('+shockCol+','+(dark?0.06:0.045)+')';
-   ctx.fill();
-
-   // Fronte d'onda d'urto staccata
-   ctx.beginPath();
-   ctx.moveTo(reachX,cy-endY);
-   ctx.quadraticCurveTo(apexX-4,cy,apexX,cy);
-   ctx.quadraticCurveTo(apexX-4,cy,reachX,cy+endY);
-   ctx.strokeStyle='rgba('+shockCol+','+(dark?0.55:0.46)+')';
-   ctx.lineWidth=1.8;
-   ctx.stroke();
-
-   // Quota angolo di Mach μ
-   var rArc=58;
-   if(apexX+rArc<W){
-    ctx.strokeStyle='rgba('+shockCol+','+(dark?0.42:0.35)+')';
-    ctx.lineWidth=1;
-    ctx.beginPath();
-    ctx.arc(apexX,cy,rArc,-mu,0);
-    ctx.stroke();
-    ctx.fillStyle='rgba('+shockCol+','+(dark?0.75:0.68)+')';
-    ctx.font='500 11px "IBM Plex Mono",monospace';
-    ctx.fillText('μ='+(mu*180/Math.PI).toFixed(0)+'°',apexX+rArc+6,cy-6);
-   }
-  }
-
-  // Asse di simmetria
-  ctx.strokeStyle='rgba('+accent+','+(dark?0.2:0.15)+')';
-  ctx.setLineDash([20,6,3,6]);
-  ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Geometria ogiva tangente + corpo cilindrico
-  ctx.beginPath();
-  ctx.moveTo(noseX,cy);
-  ctx.quadraticCurveTo(noseX+ogiveLen*0.45,cy-ogiveRad*0.95,noseX+ogiveLen,cy-ogiveRad);
-  ctx.lineTo(W,cy-ogiveRad);
-  ctx.moveTo(noseX,cy);
-  ctx.quadraticCurveTo(noseX+ogiveLen*0.45,cy+ogiveRad*0.95,noseX+ogiveLen,cy+ogiveRad);
-  ctx.lineTo(W,cy+ogiveRad);
-  ctx.strokeStyle='rgba('+accent+','+(dark?0.42:0.32)+')';
-  ctx.lineWidth=1.5;
-  ctx.stroke();
-
-  // Riempimento leggero ogiva
-  ctx.beginPath();
-  ctx.moveTo(noseX,cy);
-  ctx.quadraticCurveTo(noseX+ogiveLen*0.45,cy-ogiveRad*0.95,noseX+ogiveLen,cy-ogiveRad);
-  ctx.lineTo(W,cy-ogiveRad);
-  ctx.lineTo(W,cy+ogiveRad);
-  ctx.lineTo(noseX+ogiveLen,cy+ogiveRad);
-  ctx.quadraticCurveTo(noseX+ogiveLen*0.45,cy+ogiveRad*0.95,noseX,cy);
-  ctx.closePath();
-  ctx.fillStyle='rgba('+accent+','+(dark?0.07:0.045)+')';
-  ctx.fill();
-
-  ctx.restore();
- }
-
- function updateHud(){
-  mEl.textContent='M '+mach.toFixed(2);
-  prEl.textContent=pressureRatio(mach).toFixed(2);
-  if(mach<0.80){
-   regEl.textContent='Subsonico';regEl.className='';
-  }else if(mach<=1.02){
-   regEl.textContent='Transonico';regEl.className='hud-warn';
-  }else{
-   var muDeg=Math.asin(1/mach)*180/Math.PI;
-   regEl.textContent='Supersonico · μ '+muDeg.toFixed(1)+'°';regEl.className='hud-warn';
-  }
- }
-
- function loop(){
-  if(!vis){raf=0;return}
-  mach+=(targetMach-mach)*0.16;
-  if(!still)phase=(phase+0.8)%240;
-  updateHud();
-  draw();
-  if(!still||Math.abs(targetMach-mach)>0.005){
-   raf=requestAnimationFrame(loop);
-  }else{raf=0}
- }
-
- function setFromPointer(clientX){
-  var r=sec.getBoundingClientRect();
-  var nx=Math.max(0,Math.min(1,(clientX-r.left)/Math.max(1,r.width)));
-  var m=0.30+nx*2.10;
-  // Leggero aggancio intorno a M 0.90 e M 1.00
-  if(Math.abs(m-0.90)<0.04)m=0.90;
-  if(Math.abs(m-1.00)<0.04)m=1.00;
-  targetMach=m;
-  if(!raf)raf=requestAnimationFrame(loop);
- }
-
- sec.addEventListener('pointerdown',function(e){
-  if(e.button!==0&&e.pointerType==='mouse')return;
-  if(e.target.closest('a,button,.card'))return;
-  dragging=true;
-  setFromPointer(e.clientX);
- });
- addEventListener('pointermove',function(e){
+ function stopDrag(){
   if(!dragging)return;
-  setFromPointer(e.clientX);
- },{passive:true});
- addEventListener('pointerup',function(){dragging=false},{passive:true});
+  dragging=false;
+  document.body.classList.remove('no-sel');
+ }
+ addEventListener('pointerup',stopDrag,{passive:true});
+ addEventListener('pointercancel',stopDrag,{passive:true});
 
- rst.addEventListener('click',function(e){
-  e.stopPropagation();
-  targetMach=0.90;
+ dn.addEventListener('click',function(){
+  targetAlpha=clampA(Math.round(targetAlpha)-2);
+  if(!raf)raf=requestAnimationFrame(loop);
+ });
+ up.addEventListener('click',function(){
+  targetAlpha=clampA(Math.round(targetAlpha)+2);
   if(!raf)raf=requestAnimationFrame(loop);
  });
 
@@ -1020,204 +732,7 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   },{threshold:0.05}).observe(sec);
  }else{vis=true}
  addEventListener('load',resize);
- resize();updateHud();
-})();
-
-/* 03 · Trave alare di Eulero-Bernoulli (Modi propri) in #percorso */
-(function(){
- var sec=document.getElementById('percorso'),cv=document.getElementById('beam-cv');
- if(!sec||!cv||!cv.getContext)return;
- var ctx=cv.getContext('2d'),hud=document.getElementById('beam-hud'),frEl=document.getElementById('beam-fr'),dmp=document.getElementById('beam-dmp');
- var mBtns=hud.querySelectorAll('[data-mode]');
- var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var W=0,H=0,dpr=1,vis=false,raf=0,t=0;
-
- // Autovalori esatti trave incastrata-libera (Clamped-Free Euler-Bernoulli)
- var MODES=[
-  {b:1.87510407,s:0.73409551,hz:12.4,amp:0.42,omega:2.6},
-  {b:4.69409113,s:1.01846732,hz:77.7,amp:0.0,omega:5.4},
-  {b:7.85475744,s:0.99922450,hz:217.6,amp:0.0,omega:8.6}
- ];
- var activeMode=1;
-
- function modeShape(n,xi){
-  var m=MODES[n],bx=m.b*xi;
-  var val=Math.cosh(bx)-Math.cos(bx)-m.s*(Math.sinh(bx)-Math.sin(bx));
-  return val*0.5;
- }
- function modeCurvature(n,xi){
-  var m=MODES[n],bx=m.b*xi;
-  // Derivata seconda normalizzata per mappa di tensione flessionale
-  var val=Math.cosh(bx)+Math.cos(bx)-m.s*(Math.sinh(bx)+Math.sin(bx));
-  return Math.abs(val)*0.5;
- }
-
- function resize(){
-  var r=sec.getBoundingClientRect();
-  W=Math.max(300,Math.round(r.width));
-  H=Math.max(260,Math.round(r.height));
-  dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.width=W*dpr;cv.height=H*dpr;
-  draw();
- }
-
- function draw(){
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,W,H);
-  var dark=document.documentElement.getAttribute('data-theme')==='dark';
-  var accent=dark?'41,151,255':'0,102,204';
-  var hot=dark?'239,68,68':'220,38,38';
-
-  var x0=18,x1=W-32,span=Math.max(120,x1-x0);
-  var cy=W<860?H*0.36:H*0.56;
-  var maxDef=Math.min(44,H*0.13);
-  var halfH=9;
-
-  ctx.save();
-
-  // Asse indeformato di riferimento
-  ctx.strokeStyle='rgba('+accent+','+(dark?0.16:0.12)+')';
-  ctx.setLineDash([6,6]);ctx.lineWidth=1;
-  ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Incastro al bordo sinistro (radice alare)
-  ctx.strokeStyle='rgba('+accent+','+(dark?0.45:0.35)+')';
-  ctx.lineWidth=1.5;
-  ctx.beginPath();ctx.moveTo(x0,cy-36);ctx.lineTo(x0,cy+36);ctx.stroke();
-  for(var y=cy-32;y<=cy+32;y+=10){
-   ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x0-9,y+7);ctx.stroke();
-  }
-
-  // Campionamento deformata e tensione flessionale lungo gli elementi finito 1D
-  var N=48;
-  var pts=[];
-  for(var i=0;i<=N;i++){
-   var xi=i/N;
-   var w=0,curv=0;
-   for(var m=0;m<3;m++){
-    var q=MODES[m].amp*Math.cos(t*MODES[m].omega);
-    w+=q*modeShape(m,xi);
-    curv+=Math.abs(q)*modeCurvature(m,xi);
-   }
-   pts.push({x:x0+xi*span,y:cy+w*maxDef,c:Math.min(1,curv*1.15),xi:xi});
-  }
-
-  // Disegno conci / elementi finito 1D con intensità di momento flettente
-  for(var i=0;i<N;i++){
-   var a=pts[i],b=pts[i+1];
-   var taper=1-0.42*a.xi;
-   var hA=halfH*taper,hB=halfH*(1-0.42*b.xi);
-   var stress=Math.min(1,(a.c+b.c)*0.5);
-
-   ctx.beginPath();
-   ctx.moveTo(a.x,a.y-hA);
-   ctx.lineTo(b.x,b.y-hB);
-   ctx.lineTo(b.x,b.y+hB);
-   ctx.lineTo(a.x,a.y+hA);
-   ctx.closePath();
-
-   if(stress>0.06){
-    ctx.fillStyle='rgba('+hot+','+(stress*(dark?0.24:0.18)).toFixed(3)+')';
-    ctx.fill();
-   }
-   ctx.strokeStyle=stress>0.35?'rgba('+hot+','+(dark?0.42:0.34)+')':'rgba('+accent+','+(dark?0.28:0.22)+')';
-   ctx.lineWidth=1.1;
-   ctx.stroke();
-  }
-
-  // Nodi discreti FEM lungo l'asse neutro
-  for(var i=0;i<=N;i+=4){
-   var p=pts[i];
-   ctx.fillStyle=dark?'#101012':'#FFFFFF';
-   ctx.strokeStyle='rgba('+accent+','+(dark?0.55:0.45)+')';
-   ctx.lineWidth=1.2;
-   ctx.beginPath();ctx.arc(p.x,p.y,2.4,0,Math.PI*2);ctx.fill();ctx.stroke();
-  }
-
-  // Punti nodali teorici del modo attivo (spostamento nullo)
-  var nodalXi=activeMode===2?[0.783]:activeMode===3?[0.504,0.868]:[];
-  for(var k=0;k<nodalXi.length;k++){
-   var nx=x0+nodalXi[k]*span;
-   ctx.strokeStyle='rgba('+hot+','+(dark?0.65:0.55)+')';
-   ctx.lineWidth=1.4;
-   ctx.beginPath();ctx.arc(nx,cy,5.5,0,Math.PI*2);ctx.stroke();
-  }
-
-  ctx.restore();
- }
-
- function selectMode(modeNum){
-  activeMode=modeNum;
-  for(var i=0;i<mBtns.length;i++){
-   mBtns[i].classList.toggle('on',Number(mBtns[i].getAttribute('data-mode'))===modeNum);
-  }
-  frEl.textContent=MODES[modeNum-1].hz.toFixed(1)+' Hz';
-  for(var m=0;m<3;m++){
-   MODES[m].amp=(m===modeNum-1)?0.78:0.0;
-  }
-  if(!raf)raf=requestAnimationFrame(loop);
- }
-
- function loop(){
-  if(!vis){raf=0;return}
-  var energy=0;
-  for(var m=0;m<3;m++){
-   // Smorzamento viscoso leggero mantenendo una lieve oscillazione di fondo sul modo attivo
-   var floor=(m===activeMode-1&&!still)?0.18:0;
-   MODES[m].amp=floor+(MODES[m].amp-floor)*0.988;
-   energy+=MODES[m].amp;
-  }
-  if(!still)t+=0.055;
-  draw();
-  if(!still&&energy>0.01){
-   raf=requestAnimationFrame(loop);
-  }else{raf=0}
- }
-
- sec.addEventListener('pointerdown',function(e){
-  if(e.button!==0&&e.pointerType==='mouse')return;
-  if(e.target.closest('a,button,.rows'))return;
-  var r=sec.getBoundingClientRect();
-  var xi=Math.max(0.08,Math.min(1,(e.clientX-r.left-18)/Math.max(1,r.width-50)));
-  // Eccitazione impulsiva proporzionale alla forma modale nel punto cliccato
-  var dom=0,best=0;
-  for(var m=0;m<3;m++){
-   var phi=Math.abs(modeShape(m,xi));
-   MODES[m].amp=Math.min(0.95,MODES[m].amp+phi*0.65);
-   if(phi>best){best=phi;dom=m+1}
-  }
-  activeMode=dom;
-  for(var i=0;i<mBtns.length;i++){
-   mBtns[i].classList.toggle('on',Number(mBtns[i].getAttribute('data-mode'))===dom);
-  }
-  frEl.textContent=MODES[dom-1].hz.toFixed(1)+' Hz';
-  if(!raf)raf=requestAnimationFrame(loop);
- });
-
- for(var i=0;i<mBtns.length;i++){
-  mBtns[i].addEventListener('click',function(e){
-   e.stopPropagation();
-   selectMode(Number(this.getAttribute('data-mode')));
-  });
- }
-
- dmp.addEventListener('click',function(e){
-  e.stopPropagation();
-  for(var m=0;m<3;m++)MODES[m].amp=0;
-  draw();
- });
-
- new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
- if('ResizeObserver' in window)new ResizeObserver(resize).observe(sec);
- if('IntersectionObserver' in window){
-  new IntersectionObserver(function(es){
-   vis=es[0].isIntersecting;
-   if(vis&&!raf)raf=requestAnimationFrame(loop);
-  },{threshold:0.05}).observe(sec);
- }else{vis=true}
- addEventListener('load',resize);
- resize();
+ resize();syncHud();
 })();
 
 /* Mesh 2D interattiva con campo degli sforzi in #servizi */
@@ -1411,14 +926,22 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  sec.addEventListener('pointerdown',function(e){
   if(e.button!==0&&e.pointerType==='mouse')return;
   if(e.target.closest('a,button,.svc>div'))return;
+  e.preventDefault();
   load.dragging=true;
+  document.body.classList.add('no-sel');
   applyLoad(e.clientX,e.clientY);
  });
  addEventListener('pointermove',function(e){
   if(!load.dragging)return;
   applyLoad(e.clientX,e.clientY);
  },{passive:true});
- addEventListener('pointerup',function(){load.dragging=false},{passive:true});
+ function stopFemDrag(){
+  if(!load.dragging)return;
+  load.dragging=false;
+  document.body.classList.remove('no-sel');
+ }
+ addEventListener('pointerup',stopFemDrag,{passive:true});
+ addEventListener('pointercancel',stopFemDrag,{passive:true});
 
  clr.addEventListener('click',function(e){
   e.stopPropagation();
