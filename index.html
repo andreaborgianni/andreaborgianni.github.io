@@ -4,217 +4,240 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrea Borgianni — Progettazione meccanica e verifica strutturale</title>
-<meta name="description" content="Andrea Borgianni, studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Modellazione SOLIDWORKS (CSWP), analisi FEM/CFD in ANSYS e calcolo in MATLAB.">
+<meta name="description" content="Andrea Borgianni, studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Modellazione SOLIDWORKS (CSWP), verifiche FEM in ANSYS e calcolo in MATLAB.">
 <meta property="og:title" content="Andrea Borgianni — Progettazione meccanica e verifica strutturale">
-<meta property="og:description" content="Modellazione SOLIDWORKS (CSWP), verifiche FEM in ANSYS e calcolo in MATLAB. Ingegneria Aeronautica, Università di Pisa.">
+<meta property="og:description" content="Modellazione SOLIDWORKS, verifiche FEM in ANSYS e calcolo in MATLAB. Università di Pisa.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F172A'/%3E%3Cpath d='M4 26h24' stroke='%2338BDF8' stroke-width='1.5'/%3E%3Ctext x='16' y='20.5' font-family='monospace' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='14' fill='white' text-anchor='middle'%3EAB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Andrea Borgianni","jobTitle":"Progettazione meccanica e verifica strutturale","alumniOf":{"@type":"CollegeOrUniversity","name":"Università di Pisa"},"knowsAbout":["SOLIDWORKS","Analisi FEM","ANSYS","MATLAB","Ingegneria aeronautica"]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('tema')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var h=document.documentElement;h.setAttribute('data-theme',t);h.className='js'})()</script>
 <style>
-/* Variabili cromatiche: Carta tecnica (chiaro) / Strumentazione avionica (scuro) */
+/* Colori: chiaro e scuro */
 :root{color-scheme:light;
- --bg:#F8FAFC;--alt:#F1F5F9;--card:#FFFFFF;--ph:#E2E8F0;
- --tx:#0F172A;--mu:#475569;--mu2:#64748B;--ln:#CBD5E1;--ln2:#E2E8F0;
- --ac:#0055A4;--ach:#004485;--lk:#0055A4;--ok:#059669;--warn:#B45309;
- --nav:#F8FAFC;--hov:rgba(15,23,42,.05);
- --grid:rgba(0,85,164,.065);--grid2:rgba(0,85,164,.03);--bpc:rgba(0,85,164,.30);
- --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
- --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+ --bg:#FFFFFF;--alt:#F5F5F7;--t1:#F5F5F7;--t2:#FFFFFF;--ph:#E8E8ED;
+ --tx:#1D1D1F;--mu:#6E6E73;--mu2:#86868B;--ln:#D2D2D7;
+ --ac:#0071E3;--ach:#0077ED;--lk:#0066CC;--or:#FF9500;
+ --nav:#FFFFFF;--hov:rgba(0,0,0,.05);--tile:var(--t1);
+ --grid:rgba(0,0,0,.045);--grid2:rgba(0,0,0,.022);--bpc:rgba(0,102,204,.26);
+ --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+ --disp:'Plus Jakarta Sans','DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+ --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 html[data-theme=dark]{color-scheme:dark;
- --bg:#0B0F17;--alt:#101622;--card:#141C2B;--ph:#1E293B;
- --tx:#F1F5F9;--mu:#94A3B8;--mu2:#64748B;--ln:#263248;--ln2:#1E293B;
- --ac:#38BDF8;--ach:#7DD3FC;--lk:#38BDF8;--ok:#34D399;--warn:#FBBF24;
- --nav:#0B0F17;--hov:rgba(241,245,249,.07);
- --grid:rgba(56,189,248,.06);--grid2:rgba(56,189,248,.025);--bpc:rgba(56,189,248,.32)}
-
+ --bg:#000000;--alt:#101012;--t1:#161617;--t2:#1D1D1F;--ph:#2A2A2D;
+ --tx:#F5F5F7;--mu:#A1A1A6;--mu2:#86868B;--ln:#38383B;
+ --ac:#0071E3;--ach:#0077ED;--lk:#2997FF;--or:#FF9F0A;
+ --nav:#161617;--hov:rgba(255,255,255,.1);
+ --grid:rgba(255,255,255,.06);--grid2:rgba(255,255,255,.028);--bpc:rgba(41,151,255,.36)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px;background:var(--bg)}
-body{background:var(--bg);color:var(--tx);font:400 16.5px/1.6 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:68px;background:var(--bg)}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.5 var(--sans);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit}
 img{display:block;max-width:100%}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
 .w{max-width:1080px;margin:0 auto;padding:0 24px}
+.c{text-align:center}
 .mono{font-family:var(--mono)}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:var(--card);border:1px solid var(--ln);padding:8px 14px}
-h1,h2,h3,h4{font-family:var(--sans);font-weight:600;color:var(--tx)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:60;background:var(--bg);padding:8px 14px}
+h1,h2,h3,h4,.brand,.role{font-family:var(--disp);font-weight:600}
+h1,h2{font-weight:700}
 h1,h2,h3,.role,.intro,.sh p,.ct p.sub{text-wrap:balance}
+.draft .todo{background:color-mix(in srgb,var(--ac) 9%,transparent);box-shadow:inset 2px 0 0 var(--ac);padding:1px 8px;border-radius:4px}
+html.tt,html.tt *{transition:background-color .5s ease,color .5s ease,border-color .5s ease!important}
 
-/* Segnaposto discreti per i campi da completare (spariscono togliendo class="draft" dal body) */
-.draft .todo{background:color-mix(in srgb,var(--warn) 10%,transparent);border-bottom:1px dashed var(--warn);padding:0 5px;border-radius:2px;color:var(--tx)}
-html.tt,html.tt *{transition:background-color .35s ease,color .35s ease,border-color .35s ease!important}
-
-/* Header tecnico fisso */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--nav) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln2)}
-.nav{height:56px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand-wrap{display:flex;align-items:center;gap:14px}
-.brand{font-size:16px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
-.sta{font:500 11px/1 var(--mono);color:var(--mu2);padding:4px 8px;border:1px solid var(--ln);border-radius:4px;background:var(--card);letter-spacing:.03em;white-space:nowrap}
-.sta b{color:var(--ac);font-weight:600}
-nav{display:flex;align-items:center;gap:22px;font-size:13.5px}
-nav a{text-decoration:none;color:var(--mu);font-weight:500;transition:color .2s}
+/* Barra in alto, traslucida */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--nav) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.sc{border-color:color-mix(in srgb,var(--tx) 10%,transparent)}
+.nav{height:52px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:19px;letter-spacing:-.025em;text-decoration:none}
+nav{display:flex;align-items:center;gap:24px;font-size:13px}
+nav a{text-decoration:none;color:var(--mu);transition:color .2s}
 nav a:hover,nav a.on{color:var(--tx)}
-.tg{width:32px;height:32px;border-radius:6px;border:1px solid var(--ln);background:var(--card);color:var(--tx);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
-.tg:hover{background:var(--hov);border-color:var(--mu2)}
-.tg svg{width:15px;height:15px}
+.tg{width:32px;height:32px;border-radius:50%;border:0;background:transparent;color:var(--tx);display:grid;place-items:center;cursor:pointer;opacity:.75;transition:background .2s,opacity .2s}
+.tg:hover{background:var(--hov);opacity:1}
+.tg svg{width:17px;height:17px}
 .tg .is{display:none}
 html[data-theme=dark] .tg .is{display:block}
 html[data-theme=dark] .tg .im{display:none}
 
-/* Pulsanti sobrii, stile strumentazione */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:6px;border:1px solid var(--ac);background:var(--ac);color:#fff;font-family:var(--sans);font-size:15px;font-weight:500;line-height:1;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
-html[data-theme=dark] .btn{color:#0B0F17;font-weight:600}
+/* Pulsanti a pillola e link con freccia */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 22px;border-radius:980px;border:1px solid var(--ac);background:var(--ac);color:#fff;font-family:inherit;font-size:17px;font-weight:500;line-height:1;letter-spacing:-.006em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .btn:hover{background:var(--ach);border-color:var(--ach)}
-.btn.s{background:var(--card);color:var(--tx);border-color:var(--ln)}
-html[data-theme=dark] .btn.s{color:var(--tx);font-weight:500}
-.btn.s:hover{border-color:var(--ac);color:var(--lk)}
-.btn.sm{height:30px;padding:0 12px;font-size:12.5px}
-.lk{color:var(--lk);text-decoration:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:5px}
-.lk:after{content:"→";font-family:var(--mono);transition:transform .2s}
-.lk:hover{text-decoration:underline;text-underline-offset:4px}
-.lk:hover:after{transform:translateX(3px)}
-.btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.btn.s{background:transparent;color:var(--lk);border-color:var(--lk)}
+.btn.s:hover{background:var(--lk);color:#fff}
+html[data-theme=dark] .btn.s:hover{color:#000}
+.btn.sm{height:28px;padding:0 13px;font-size:12px}
+.lk{color:var(--lk);text-decoration:none;font-size:17px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.lk:after{content:"›";font-size:1.25em;line-height:1;transform:translateY(-1px)}
+.lk:hover{text-decoration:underline}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.c .btns{justify-content:center}
 
-/* Hero con reticolo millimetrato e tavola tecnica */
-.hero{position:relative;overflow:hidden;padding:56px 0 96px;border-bottom:1px solid var(--ln)}
-.bp{position:absolute;inset:0;pointer-events:none;
+/* L'aereo che decolla dal pulsante */
+.btn.tk{overflow:hidden}
+.btn .pl{display:inline-flex;width:17px;height:17px}
+.btn .pl svg{width:100%;height:100%}
+.btn.tk:hover .pl,.btn.tk:focus-visible .pl{animation:tko .9s cubic-bezier(.5,0,.3,1)}
+@keyframes tko{0%{transform:none}40%{transform:translate(26px,-18px) rotate(-18deg);opacity:0}41%{transform:translate(-26px,10px);opacity:0}100%{transform:none;opacity:1}}
+
+/* Apertura con tavola tecnica sullo sfondo */
+.hero{position:relative;overflow:hidden;padding:72px 0 120px}
+.bp{position:absolute;left:0;right:0;top:0;height:1080px;pointer-events:none;
  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center -1px;
- -webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 100%);mask-image:linear-gradient(to bottom,#000 50%,transparent 100%)}
-.bp-s{position:absolute;top:16px;right:max(2%,calc(50% - 620px));width:min(760px,92vw);overflow:visible;will-change:transform;opacity:.92}
-.bp-s *{fill:none;stroke:var(--bpc);stroke-width:1.15;stroke-linejoin:round;stroke-linecap:round}
-.bp-s .sp{stroke-width:.9;opacity:.6}
-.bp-s .cl{stroke-dasharray:22 6 3 6;stroke-width:.95;opacity:.75}
-.bp-s .qc{stroke-dasharray:8 5;stroke-width:.95}
+ -webkit-mask-image:linear-gradient(to bottom,#000 35%,transparent 92%);mask-image:linear-gradient(to bottom,#000 35%,transparent 92%)}
+.bp-s{position:absolute;top:28px;left:50%;width:min(1180px,128vw);margin-left:calc(min(1180px,128vw) / -2);overflow:visible;will-change:transform}
+.bp-s *{fill:none;stroke:var(--bpc);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.bp-s .sp{stroke-width:1;opacity:.55}
+.bp-s .cl{stroke-dasharray:28 7 3 7;stroke-width:1;opacity:.8}
+.bp-s .qc{stroke-dasharray:10 6;stroke-width:1}
 .bp-s .ah{fill:var(--bpc);stroke:none}
-.bp-s text{fill:var(--bpc);stroke:none;font:500 12px var(--mono);letter-spacing:.03em}
-.js .bp-s .o{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.65,0,.35,1) .15s forwards}
-.js .bp-s .f{opacity:0;animation:fade 1s ease 1.8s forwards}
+.bp-s text{fill:var(--bpc);stroke:none;font:500 15px var(--mono);letter-spacing:.04em}
+.js .bp-s .o{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.65,0,.35,1) .25s forwards}
+.js .bp-s .f{opacity:0;animation:fade 1.2s ease 2.2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
 .hc{position:relative;z-index:1}
 
-/* Cartiglio superiore della tavola */
-.titleblock{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0;border:1px solid var(--ln);background:var(--card);border-radius:4px;font:400 11px/1.2 var(--mono);color:var(--mu);margin-bottom:36px}
-.titleblock span{padding:7px 11px;border-right:1px solid var(--ln)}
-.titleblock span:last-child{border-right:0}
-.titleblock b{color:var(--tx);font-weight:500}
-
-.hero-main{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
-.av{display:inline-flex;align-items:center;gap:8px;font:500 12.5px/1 var(--mono);color:var(--mu);margin-bottom:16px}
-.av i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)}
-h1{font-size:clamp(40px,6.2vw,68px);line-height:1.05;letter-spacing:-.03em;margin-bottom:12px}
-.role{font-size:clamp(19px,2.2vw,24px);font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--ac);margin-bottom:20px}
-.intro{color:var(--mu);font-size:17px;line-height:1.6;max-width:640px;margin-bottom:30px}
-
-.me{position:relative;width:136px;height:136px;border-radius:8px;overflow:hidden;background:var(--card);border:1px solid var(--ln);display:grid;place-items:center;flex-shrink:0}
+.me{position:relative;width:120px;height:120px;margin:0 auto 26px;border-radius:50%;overflow:hidden;background:var(--ph);display:grid;place-items:center;box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--ln)}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.me figcaption{font:400 11px/1.4 var(--mono);color:var(--mu2);text-align:center;padding:10px}
-.me figcaption b{display:block;font-weight:600;color:var(--tx);margin-bottom:2px}
+.me figcaption{font-size:11px;line-height:1.35;color:var(--mu);text-align:center}
+.me figcaption b{display:block;font-weight:600;color:var(--tx)}
+.av{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--mu)}
+.av i{width:8px;height:8px;border-radius:50%;background:#30D158;box-shadow:0 0 0 4px color-mix(in srgb,#30D158 18%,transparent)}
+h1{font-size:clamp(46px,8.2vw,96px);line-height:1.03;letter-spacing:-.035em;margin:16px 0 14px}
+.role{font-size:clamp(22px,2.8vw,32px);line-height:1.2;letter-spacing:-.022em;margin-bottom:22px}
+.intro{color:var(--mu);font-size:clamp(17px,1.6vw,21px);line-height:1.5;max-width:680px;margin:0 auto 34px}
+.js .a{animation:up 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-.js .a{animation:up .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
-@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Dati in evidenza */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:96px}
+.facts>div{background:var(--tile);border-radius:22px;padding:24px 24px 26px}
+.facts dt{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu2);margin-bottom:12px}
+.facts dd{margin:0;font-family:var(--disp);font-size:20px;font-weight:600;line-height:1.22;letter-spacing:-.018em}
+.facts dd small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;line-height:1.45;letter-spacing:0;color:var(--mu);margin-top:6px}
 
-/* Specifica sintetica (4 blocchi) */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin-top:64px}
-.facts>div{background:var(--card);padding:20px 22px}
-.facts dt{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mu2);margin-bottom:10px}
-.facts dd{margin:0;font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
-.facts dd small{display:block;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--mu);margin-top:6px}
-
-/* Sezioni */
-.sec{padding:96px 0;border-bottom:1px solid var(--ln2)}
-.alt{background:var(--alt)}
-.kick{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu2)}
-.kick i{font-style:normal;color:var(--ac);font-weight:600}
-.kick:after{content:"";width:36px;height:1px;background:var(--ln)}
-h2{font-size:clamp(28px,3.8vw,42px);line-height:1.12;letter-spacing:-.025em;margin-top:12px}
-.sh{margin-bottom:48px;max-width:680px}
-.sh p{color:var(--mu);margin-top:12px;font-size:17px;line-height:1.55}
-
-.two{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:56px;align-items:start}
-.two p{color:var(--mu);margin-bottom:16px;font-size:16.5px;line-height:1.65}
-.two p:last-child{margin-bottom:0}
-.two .lead{font-size:clamp(19px,2vw,23px);font-weight:500;line-height:1.4;letter-spacing:-.015em;color:var(--tx);margin-bottom:22px}
+/* Sezioni a fasce */
+.sec{padding:120px 0}
+.alt{background:var(--alt);--tile:var(--t2)}
+.kick{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu2)}
+.kick i{font-style:normal;color:var(--lk)}
+.kick:after{content:"";width:48px;height:1px;background:var(--ln)}
+.c .kick{justify-content:center}
+.c .kick:after{display:none}
+h2{font-size:clamp(34px,4.8vw,56px);line-height:1.06;letter-spacing:-.03em;margin-top:16px}
+.sh{margin-bottom:56px;max-width:720px}
+.sh p{color:var(--mu);margin-top:16px;font-size:21px;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}
+.two p{color:var(--mu);margin-bottom:18px}
+.two .lead{font-family:var(--disp);font-size:clamp(21px,2.2vw,28px);font-weight:600;line-height:1.3;letter-spacing:-.02em;color:var(--mu2);margin-bottom:28px}
+.two .lead b{color:var(--tx);font-weight:600}
 
 /* Progetti */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.ph{position:relative;overflow:hidden;background:var(--ph);border-bottom:1px solid var(--ln);display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.ph{position:relative;overflow:hidden;background:var(--ph);display:grid;place-items:center}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph figcaption{font:400 12px/1.5 var(--mono);color:var(--mu);text-align:center;padding:16px}
-.ph figcaption b{display:block;font-weight:600;color:var(--tx);margin-bottom:2px}
-.card{background:var(--card);border:1px solid var(--ln);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s}
-.card:hover{border-color:var(--mu2)}
-.card .ph{aspect-ratio:16/9}
-.cb{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
-.meta{font:500 11.5px/1.2 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--ac)}
-.card h3{font-size:22px;line-height:1.22;letter-spacing:-.02em;margin:8px 0 14px}
-.card p{font-size:15.5px;line-height:1.58;color:var(--mu);margin-bottom:12px}
-.outcome{margin-top:6px;padding:12px 14px;background:var(--alt);border-left:2px solid var(--ac);border-radius:0 4px 4px 0;font-size:14.5px;line-height:1.5;color:var(--tx)}
-.outcome strong{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--ac);display:block;margin-bottom:4px}
-.tags{list-style:none;padding:20px 0 0;margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
-.tags li{font:400 11.5px/1 var(--mono);color:var(--mu);background:var(--alt);border:1px solid var(--ln);border-radius:4px;padding:5px 9px}
+.ph figcaption{font-size:13px;color:var(--mu);text-align:center;padding:16px;line-height:1.5}
+.ph figcaption b{display:block;font-weight:600;color:var(--tx)}
+.card{background:var(--tile);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10}
+.cb{padding:30px 32px 32px;display:flex;flex-direction:column;flex:1}
+.meta{font-size:14px;font-weight:500;color:var(--mu2)}
+.card h3{font-size:27px;line-height:1.15;letter-spacing:-.024em;margin:6px 0 22px}
+.cs{display:grid;gap:14px}
+.cs dt{font-size:14px;font-weight:600;margin-bottom:2px}
+.cs dd{margin:0;font-size:16px;line-height:1.52;color:var(--mu)}
+.tags{list-style:none;padding:24px 0 0;margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font:400 12px/1 var(--mono);color:var(--mu);border:1px solid var(--ln);border-radius:980px;padding:6px 11px}
 
-/* Servizi / Collaborazioni */
+/* Servizi */
 .svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc>div{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:28px 26px;display:flex;flex-direction:column}
-.svc .ic{width:38px;height:38px;color:var(--ac);margin-bottom:18px}
-.svc h3{font-size:19px;line-height:1.25;letter-spacing:-.015em;margin-bottom:10px}
-.svc p{color:var(--mu);font-size:15px;line-height:1.55}
-.svc .out{margin-top:auto;padding-top:18px;border-top:1px solid var(--ln2);font:400 12.5px/1.4 var(--mono);color:var(--mu)}
+.svc>div{background:var(--tile);border-radius:28px;padding:32px 30px 30px;display:flex;flex-direction:column}
+.svc .ic{width:40px;height:40px;color:var(--lk);margin-bottom:22px}
+.svc h3{font-size:23px;line-height:1.18;letter-spacing:-.022em;margin-bottom:10px}
+.svc p{color:var(--mu);font-size:16px;line-height:1.52}
+.svc .out{margin-top:auto;padding-top:22px;font-size:14px}
 .svc .out b{font-weight:600;color:var(--tx)}
-.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;padding:22px 26px;background:var(--card);border:1px solid var(--ln);border-radius:8px}
-.terms h4{font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--tx);margin-bottom:6px}
-.terms p{color:var(--mu);font-size:14.5px;line-height:1.5}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 40px;margin-top:56px}
+.terms h4{font-size:17px;margin-bottom:4px}
+.terms p{color:var(--mu);font-size:15px}
 
 /* Percorso */
 .rows{border-top:1px solid var(--ln)}
-.row{display:grid;grid-template-columns:1fr auto;gap:20px;padding:18px 0;border-bottom:1px solid var(--ln);align-items:baseline}
-.row h3{font-size:16.5px;font-weight:600;letter-spacing:-.01em}
-.row p{color:var(--mu);font-size:14.5px;margin-top:3px}
-.row span{font:400 12px/1.4 var(--mono);color:var(--mu2);white-space:nowrap}
-.cv{margin-top:28px}
+.row{display:grid;grid-template-columns:1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--ln);align-items:baseline}
+.row h3{font-size:17px;letter-spacing:-.015em}
+.row p{color:var(--mu);font-size:15px;margin-top:2px}
+.row span{font:400 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--mu2);white-space:nowrap}
+.cv{margin-top:36px}
 
 /* Contatti */
-.ct{border-bottom:0}
-.ct-box{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:44px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-.ct-box p.sub{color:var(--mu);font-size:16.5px;line-height:1.55;margin-top:12px}
-.ct-act{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-left:36px;border-left:1px solid var(--ln)}
-.mail{font:500 clamp(17px,2.2vw,22px)/1.3 var(--mono);color:var(--lk);text-decoration:none;word-break:break-all}
-.mail:hover{text-decoration:underline;text-underline-offset:4px}
-.ok{font:500 12px/1 var(--mono);color:var(--ok);opacity:0;transition:opacity .2s}
+.ct p.sub{color:var(--mu);font-size:21px;line-height:1.45;max-width:640px;margin:18px auto 0}
+.mail{display:inline-block;font-family:var(--disp);font-size:clamp(20px,5.4vw,44px);font-weight:700;letter-spacing:-.028em;color:var(--lk);text-decoration:none;overflow-wrap:anywhere;margin:34px 0 30px}
+.mail:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.ok{display:block;height:20px;margin-top:14px;font-size:14px;color:var(--mu);opacity:0;transition:opacity .2s}
 .ok.on{opacity:1}
 
-/* Footer */
-footer{background:var(--bg);border-top:1px solid var(--ln);font:400 12px/1.5 var(--mono);color:var(--mu2);padding:24px 0}
-footer .w{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+/* Piè di pagina */
+footer{background:var(--alt);font-size:12px;color:var(--mu);padding:0 0 112px}
+footer .w>div{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:18px}
+footer .mono{color:var(--mu2)}
 footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:underline}
 
+/* Programma di volo */
+.fl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;width:min(700px,calc(100% - 20px));display:flex;align-items:center;gap:16px;padding:10px 18px 9px;border:1px solid color-mix(in srgb,var(--tx) 8%,transparent);border-radius:20px;background:color-mix(in srgb,var(--nav) 74%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 12px 40px -12px rgba(0,0,0,.22);font:400 11px/1 var(--mono);color:var(--mu);font-variant-numeric:tabular-nums}
+.fl-ap{display:flex;flex-direction:column;gap:4px;min-width:38px}
+.fl-ap b{font-size:14px;font-weight:500;letter-spacing:.04em;color:var(--tx);transition:color .4s}
+.fl-ap.arr{align-items:flex-end}
+.fl-mid{flex:1;min-width:0}
+.fl-h{display:flex;justify-content:space-between;gap:12px;white-space:nowrap;margin-bottom:6px}
+#flph{color:var(--tx);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.fl-trk{position:relative;height:26px}
+.fl-trk>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fl-fut{fill:none;stroke:color-mix(in srgb,var(--mu) 40%,transparent);stroke-width:1.3;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}
+.fl-done{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fl-pl{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;color:var(--tx);will-change:transform}
+.fl-pl svg{display:block;width:100%;height:100%}
+.fl-wp{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;padding:0;border:0;background:none;cursor:pointer}
+.fl-wp:after{content:"";position:absolute;left:4px;top:4px;width:8px;height:8px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--mu) 55%,transparent);background:var(--bg);transition:background .3s,border-color .3s}
+.fl-wp.done:after{border-color:var(--ac);background:var(--ac)}
+.fl-wp span{position:absolute;bottom:18px;left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:5px 9px;border-radius:8px;background:var(--tx);color:var(--bg);opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;font:500 12px/1.2 var(--sans)}
+.fl-wp:hover span,.fl-wp:focus-visible span{opacity:1;transform:translate(-50%,0)}
+.fl.landed .fl-ap.arr b{color:var(--ac)}
+
 /* Comparsa allo scorrimento */
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 
 @media(max-width:860px){
  nav a:not(.btn){display:none}
  nav{gap:8px}
- .sta{display:none}
- .hero{padding:40px 0 64px}
- .hero-main{grid-template-columns:1fr;gap:24px}
- .me{width:104px;height:104px;order:-1}
- .facts{grid-template-columns:1fr 1fr;margin-top:44px}
- .sec{padding:68px 0}
- .two,.grid,.svc,.terms,.ct-box{grid-template-columns:1fr;gap:20px}
- .ct-box{padding:28px 24px}
- .ct-act{padding-left:0;border-left:0;padding-top:20px;border-top:1px solid var(--ln)}
- .row{grid-template-columns:1fr;gap:4px}
- .bp-s{opacity:.55}
+ .hero{padding:48px 0 80px}
+ .me{width:96px;height:96px;margin-bottom:22px}
+ .facts{grid-template-columns:1fr 1fr;gap:12px;margin-top:56px}
+ .facts>div{padding:20px;border-radius:18px}
+ .facts dd{font-size:18px}
+ .sec{padding:80px 0}
+ .sh{margin-bottom:36px}
+ .sh p,.ct p.sub{font-size:19px}
+ .two,.grid,.svc,.terms{grid-template-columns:1fr;gap:16px}
+ .two{gap:20px}
+ .terms{gap:20px;margin-top:40px}
+ .card,.svc>div{border-radius:22px}
+ .cb{padding:24px 24px 26px}
+ .card h3{font-size:24px}
+ .row{grid-template-columns:1fr;gap:2px}
+ .bp-s *{stroke-width:2.4}
+ .bp-s text{font-size:24px}
 }
-@media(max-width:560px){
+@media(max-width:640px){
+ footer{padding-bottom:96px}
+ .fl{bottom:8px;width:calc(100% - 16px);gap:10px;padding:9px 13px 8px;border-radius:18px}
+ .fl-ap span,.fl-alt{display:none}
+ .fl-ap{min-width:0}
  .facts{grid-template-columns:1fr}
- .titleblock span:nth-child(n+3){display:none}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -222,177 +245,162 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  .js .a{animation:none}
  .js .bp-s .o{stroke-dasharray:none;animation:none}
  .js .bp-s .f{opacity:1;animation:none}
+ .btn.tk:hover .pl{animation:none}
 }
 </style>
 </head>
 <body class="draft">
-<!-- Quando hai completato i testi segnaposto, rimuovi class="draft" da <body>. -->
+<!-- Quando hai completato i testi, togli class="draft" da <body>: le evidenziazioni spariscono. -->
 <a class="skip" href="#chi-sono">Vai ai contenuti</a>
+
+<div class="fl" id="fl" role="navigation" aria-label="Avanzamento nella pagina">
+ <div class="fl-ap"><b>PSA</b><span>Pisa</span></div>
+ <div class="fl-mid">
+  <div class="fl-h"><span id="flph">Scorri per decollare</span><span class="fl-alt" id="flal">ALT 0 ft</span><span id="flet"></span></div>
+  <div class="fl-trk" id="trk">
+   <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="flc"><rect id="flcr" x="-2" y="-20" width="0" height="80"/></clipPath></defs>
+    <path class="fl-fut" id="flpath" d="M0 36L30 36C60 36 80 8 120 8L290 8C330 8 358 36 372 36L400 36"/>
+    <path class="fl-done" clip-path="url(#flc)" d="M0 36L30 36C60 36 80 8 120 8L290 8C330 8 358 36 372 36L400 36"/></svg>
+   <span class="fl-pl" id="flp" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12.2 13 9.3 9.4 2.5H7.6l2 6.4-4.8-.9-1.6-2.1H2l1 4.1-1 4.1h1.2l1.6-2.1 4.8-.9-2 6.4h1.8L13 15.1l8.5-2.9z" fill="currentColor"/></svg></span>
+  </div>
+ </div>
+ <div class="fl-ap arr"><b>TUO</b><span>progetto</span></div>
+</div>
 
 <header id="hd">
  <div class="w nav">
-  <div class="brand-wrap">
-   <a class="brand" href="#top">Andrea Borgianni</a>
-   <span class="sta" id="sta" aria-hidden="true">STA <b>00</b> · PANORAMICA</span>
-  </div>
+  <a class="brand" href="#top">Andrea Borgianni</a>
   <nav aria-label="Sezioni">
    <a href="#chi-sono">Chi sono</a>
    <a href="#progetti">Progetti</a>
-   <a href="#servizi">Collaborazioni</a>
+   <a href="#servizi">Servizi</a>
    <a href="#percorso">Percorso</a>
-   <button class="tg" id="tg" type="button" aria-label="Passa alla modalità scura" title="Modalità scura">
-    <svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-    <svg class="is" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-   </button>
-   <a class="btn sm" href="#contatti">Contatti</a>
+   <button class="tg" id="tg" type="button" aria-label="Passa alla modalità scura" title="Modalità scura"><svg class="im" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="is" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+   <a class="btn sm" href="#contatti">Contattami</a>
   </nav>
  </div>
 </header>
 
 <main id="top">
  <section class="hero">
-  <!-- Tavola tecnica sullo sfondo: semiala in pianta, profilo alare e terna assi velivolo -->
+  <!-- Sfondo: vista in pianta di un aereo di linea, come una tavola tecnica -->
   <div class="bp" aria-hidden="true">
-   <svg class="bp-s" id="bps" viewBox="0 0 820 640">
-    <!-- Asse longitudinale di simmetria e stazioni -->
-    <path class="cl f" d="M260 20V620"/>
-    <path class="sp f" d="M245 140H275M245 310H275M245 500H275"/>
-    <text class="f" x="202" y="144">STA 01</text>
-    <text class="f" x="202" y="314">STA 02</text>
-    <text class="f" x="202" y="504">STA 03</text>
-
-    <!-- Semifusoliera destra + semiala + piano di coda -->
-    <path class="o" pathLength="1" d="M260 35C282 38 296 82 296 150V475C296 545 278 595 266 615H260"/>
-    <path class="o" pathLength="1" d="M296 225L745 432L732 486L445 395H296"/>
-    <!-- Gondola motore -->
-    <path class="o" pathLength="1" d="M425 264a15 15 0 0 1 15-15h10a15 15 0 0 1 15 15v74a15 15 0 0 1-15 15h-10a15 15 0 0 1-15-15z"/>
-    <!-- Stabilizzatore orizzontale -->
-    <path class="o" pathLength="1" d="M293 515L460 582L456 608L285 568"/>
-
-    <!-- Longheroni, linea al 25% della corda e MAC -->
-    <path class="sp f" d="M296 252L742 444M296 340L736 468"/>
-    <path class="qc f" d="M296 268L740 450"/>
-    <path class="o" pathLength="1" d="M495 317V411"/>
-    <text class="f" x="503" y="356">MAC</text>
-    <text class="f" x="530" y="352" transform="rotate(22.4 530 352)">Λc/4 = 25°</text>
-
-    <!-- Sezione profilo alare in alto a destra -->
-    <path class="cl f" d="M510 115H765"/>
-    <path class="o" pathLength="1" d="M530 115C555 86 620 82 745 115C620 132 555 130 530 115Z"/>
-    <text class="f" x="530" y="74">SEZ. A-A · PROFILO ALARE (c/4)</text>
-
-    <!-- Terna assi corpo velivolo (x avanti, y ala destra, z verso il basso) -->
+   <svg class="bp-s" id="bps" viewBox="0 0 1200 1000">
+    <path class="cl f" d="M600 0V1000"/>
+    <path class="o" pathLength="1" d="M600 30C622 32 638 80 638 160L638 720C638 820 618 920 606 975L594 975C582 920 562 820 562 720L562 160C562 80 578 32 600 30Z"/>
+    <path class="o" pathLength="1" d="M584 100Q600 90 616 100M588 116Q600 108 612 116"/>
+    <path class="o" pathLength="1" d="M638 390L1150 662L1135 728L800 610L638 610"/>
+    <path class="o" pathLength="1" d="M562 390L50 662L65 728L400 610L562 610"/>
+    <path class="o" pathLength="1" d="M778 436a18 18 0 0 1 18-18h8a18 18 0 0 1 18 18v92a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/>
+    <path class="o" pathLength="1" d="M378 436a18 18 0 0 1 18-18h8a18 18 0 0 1 18 18v92a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18z"/>
+    <path class="o" pathLength="1" d="M634 806L830 900L826 935L624 880"/>
+    <path class="o" pathLength="1" d="M566 806L370 900L374 935L576 880"/>
+    <path class="sp f" d="M638 423L1147.8 671.9M638 533L1140.3 704.9M562 423L52.2 671.9M562 533L59.7 704.9"/>
+    <path class="qc f" d="M638 445L1146.3 678.5M562 445L53.7 678.5"/>
+    <text class="f" x="905" y="550" transform="rotate(24.7 905 550)">Λc/4 ≈ 25°</text>
     <g class="f">
-     <path d="M650 585V525M650 585H710"/>
-     <path class="ah" d="M650 518l-4 12h8zM717 585l-12-4v8z"/>
-     <circle cx="650" cy="585" r="6"/><path d="M646 581l8 8M654 581l-8 8"/>
-     <text x="660" y="530">x (avanti)</text>
-     <text x="706" y="604">y</text>
-     <text x="630" y="604">z</text>
+     <path d="M110 930V858M110 930H182"/>
+     <path class="ah" d="M110 850l-5 14h10zM190 930l-14-5v10z"/>
+     <circle cx="110" cy="930" r="7"/><path d="M105 925l10 10M115 925l-10 10"/>
+     <text x="122" y="866">x</text><text x="180" y="954">y</text><text x="84" y="956">z</text>
     </g>
    </svg>
   </div>
 
+  <div class="w c hc">
+   <figure class="me a">
+    <!-- Sostituisci con: <img src="img/andrea.jpg" alt="Andrea Borgianni">  (foto quadrata, almeno 400×400) -->
+    <figcaption><b>Foto</b>quadrata</figcaption>
+   </figure>
+   <span class="av a" style="--d:.04s"><i></i>Disponibile per collaborazioni e tirocini</span>
+   <h1 class="a" style="--d:.08s">Andrea Borgianni</h1>
+   <p class="role a" style="--d:.14s">Progettazione meccanica e verifica strutturale</p>
+   <p class="intro a" style="--d:.2s">Studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Modello in SOLIDWORKS, verifico agli elementi finiti in ANSYS e automatizzo i calcoli in MATLAB per officine, studi tecnici e team di sviluppo.</p>
+   <div class="btns a" style="--d:.26s">
+    <a class="btn tk" href="#contatti">Contattami <span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12.2 13 9.3 9.4 2.5H7.6l2 6.4-4.8-.9-1.6-2.1H2l1 4.1-1 4.1h1.2l1.6-2.1 4.8-.9-2 6.4h1.8L13 15.1l8.5-2.9z" fill="currentColor"/></svg></span></a>
+    <a class="lk" href="#progetti">Vedi i progetti</a>
+   </div>
+  </div>
+
   <div class="w hc">
-   <div class="titleblock a">
-    <span>DOC <b>AB-PORT-26</b></span>
-    <span>SEDE <b>PISA · 43°43′N 10°24′E</b></span>
-    <span>UNITÀ <b>SI [mm, N, MPa]</b></span>
-   </div>
-
-   <div class="hero-main">
-    <div>
-     <span class="av a" style="--d:.04s"><i></i>Disponibile per collaborazioni tecniche e tirocini</span>
-     <h1 class="a" style="--d:.08s">Andrea Borgianni</h1>
-     <p class="role a" style="--d:.13s">Progettazione meccanica, verifiche FEM e calcolo ingegneristico</p>
-     <p class="intro a" style="--d:.18s">Laureando magistrale in Ingegneria Aeronautica all’Università di Pisa. Progetto componenti meccanici e in composito in SOLIDWORKS (CSWP), eseguo verifiche strutturali e fluidodinamiche in ANSYS e scrivo codici di dimensionamento in MATLAB.</p>
-     <div class="btns a" style="--d:.23s">
-      <a class="btn" href="#contatti">Scrivimi per un progetto</a>
-      <a class="lk" href="#progetti">Esplora i lavori</a>
-     </div>
-    </div>
-
-    <figure class="me a" style="--d:.12s">
-     <!-- Sostituisci con: <img src="img/andrea.jpg" alt="Andrea Borgianni"> -->
-     <figcaption><b>FOTO</b>img/andrea.jpg<br>400×400 px</figcaption>
-    </figure>
-   </div>
-
    <dl class="facts">
-    <div class="rv"><dt>Formazione</dt><dd>Ingegneria Aeronautica<small>Laurea Magistrale, Università di Pisa (Triennale 94/110)</small></dd></div>
-    <div class="rv"><dt>Qualifica CAD</dt><dd>SOLIDWORKS CSWP<small>Modellazione parametrica, assiemi e tavole ISO</small></dd></div>
-    <div class="rv"><dt>Simulazione & Codice</dt><dd>ANSYS · MATLAB<small>Mechanical, Fluent, Simulink e script FEM</small></dd></div>
-    <div class="rv"><dt>Attività in team</dt><dd>E-Team · StarPi<small>Formula Student (ASB/EBS) e razzi EuRoC</small></dd></div>
+    <div class="rv"><dt>Formazione</dt><dd>Ingegneria Aeronautica<small>Laurea magistrale, Università di Pisa</small></dd></div>
+    <div class="rv"><dt>Certificazione</dt><dd>CSWP<small>Certified SOLIDWORKS Professional</small></dd></div>
+    <div class="rv"><dt>Strumenti</dt><dd>SOLIDWORKS, ANSYS, MATLAB<small>Mechanical e Fluent, Simulink</small></dd></div>
+    <div class="rv"><dt>Team</dt><dd>Formula Student e razzi<small>E-Team Squadra Corse, StarPi Rocketry</small></dd></div>
    </dl>
   </div>
  </section>
 
  <section class="sec alt" id="chi-sono">
   <div class="w two">
-   <div class="rv"><span class="kick"><i>01</i>Chi sono</span><h2>Dal modello fisico alla verifica numerica.</h2></div>
+   <div class="rv"><span class="kick"><i>01</i>Chi sono</span><h2>Ingegneria imparata sul campo.</h2></div>
    <div class="rv">
-    <p class="lead">Studio Ingegneria Aeronautica all’Università di Pisa e porto avanti progetti concreti tra Formula Student e razzimodellismo universitario.</p>
-    <p>In <b>E-Team Squadra Corse</b> lavoro nella divisione Driver Interface sulla pedaliera e sul dimensionamento dell’impianto pneumatico di frenata autonoma e d’emergenza (ASB/EBS). In <b>StarPi Rocketry Team</b> ho seguito le strutture in composito e l’ogiva del razzo per l’European Rocketry Challenge.</p>
-    <p>Prima di aprire un solutore FEM o CFD cerco sempre di impostare un modello analitico semplificato per avere l’ordine di grandezza dei carichi e verificare che la simulazione abbia senso fisico.</p>
-    <p>Fuori dall’università pratico triathlon su distanza olimpica e gare sui 10 km su strada<span class="todo"> [es. 38'20" sui 10 km]</span>, e seguo studenti delle superiori e dei primi anni di ingegneria per ripetizioni di matematica e fisica.</p>
+    <p class="lead">Studio <b>Ingegneria Aeronautica all’Università di Pisa</b> e lavoro nei team universitari di <b>Formula Student</b> e di <b>razzi da competizione</b>, dove un progetto si misura in pista o al lancio.</p>
+    <p>Fuori dallo studio faccio triathlon<span class="todo"> [una distanza o un risultato]</span>: pianificare per mesi, misurare i dati e arrivare pronto al giorno che conta è lo stesso metodo che porto nei progetti.</p>
+    <p>Do anche ripetizioni di matematica e materie di ingegneria, e cerco di scrivere report chiari anche per chi non fa calcolo strutturale.</p>
    </div>
   </div>
  </section>
 
  <section class="sec" id="progetti">
   <div class="w">
-   <div class="sh rv">
-    <span class="kick"><i>02</i>Progetti</span>
-    <h2>Lavori tecnici selezionati</h2>
-    <p>Attività svolte nei team universitari, durante la tesi di laurea triennale e su prototipi personali.</p>
-   </div>
+   <div class="sh rv"><span class="kick"><i>02</i>Progetti</span><h2>Lavori selezionati</h2></div>
    <div class="grid">
 
     <article class="card rv">
-     <figure class="ph"><!-- <img src="img/pedaliera.jpg" alt="Pedaliera della vettura Formula Student"> --><figcaption><b>TAVOLA / RENDER</b>img/pedaliera.jpg · 1600×900</figcaption></figure>
+     <figure class="ph"><!-- <img src="img/pedaliera.jpg" alt="Pedaliera della vettura Formula Student"> --><figcaption><b>Immagine del progetto</b>img/pedaliera.jpg · 1600×1000</figcaption></figure>
      <div class="cb">
       <span class="meta">E-Team Squadra Corse · Formula Student</span>
-      <h3>Pedaliera e sistema di frenata autonoma (ASB/EBS)</h3>
-      <p>Progettazione meccanica della pedaliera in SOLIDWORKS e verifica strutturale in ANSYS Mechanical sotto i carichi impulsivi di frenata d’emergenza.</p>
-      <p>Dimensionamento in MATLAB del circuito pneumatico a doppia linea (serbatoi a 300 e 150 bar) e selezione degli attuatori per garantire la decelerazione richiesta dal regolamento driverless.</p>
-      <div class="outcome"><strong>Verifica e stato</strong>Validazione FEM e dimensionamento pneumatico sviluppati come progetto per il Laboratorio Formula Student <span class="todo">[aggiungi massa pedaliera o coeff. di sicurezza]</span>.</div>
-      <ul class="tags"><li>SOLIDWORKS</li><li>ANSYS Mechanical</li><li>MATLAB</li><li>Pneumatica ASB/EBS</li></ul>
+      <h3>Pedaliera e sistema di frenata d’emergenza</h3>
+      <dl class="cs">
+       <div><dt>Problema</dt><dd>Una vettura driverless deve potersi fermare da sola e in sicurezza: il regolamento richiede un sistema di frenata d’emergenza autonomo, integrato con la pedaliera.</dd></div>
+       <div><dt>Approccio</dt><dd>Pedaliera progettata in SOLIDWORKS e verificata in ANSYS Mechanical sotto i carichi di frenata d’emergenza; circuito pneumatico ASB/EBS a due bombole (300 e 150 bar) dimensionato in MATLAB.</dd></div>
+       <div><dt>Risultato</dt><dd class="todo">[Un numero o un fatto verificabile: massa, rigidezza, coefficiente di sicurezza, esito delle verifiche tecniche.]</dd></div>
+      </dl>
+      <ul class="tags"><li>SOLIDWORKS</li><li>ANSYS Mechanical</li><li>MATLAB</li></ul>
      </div>
     </article>
 
     <article class="card rv">
-     <figure class="ph"><!-- <img src="img/ogiva.jpg" alt="Fusoliera e ogiva del razzo StarPi"> --><figcaption><b>TAVOLA / FOTO</b>img/ogiva.jpg · 1600×900</figcaption></figure>
+     <figure class="ph"><!-- <img src="img/ogiva.jpg" alt="Ogiva del razzo"> --><figcaption><b>Immagine del progetto</b>img/ogiva.jpg · 1600×1000</figcaption></figure>
      <div class="cb">
       <span class="meta">StarPi University Rocketry Team · EuRoC</span>
-      <h3>Strutture in composito e ogiva transonica</h3>
-      <p>Dimensionamento strutturale, laminazione e controllo delle interfacce meccaniche delle sezioni di fusoliera e dell’ogiva in materiale composito secondo i requisiti dell’European Rocketry Challenge.</p>
-      <p>Analisi fluidodinamica e termica in ANSYS sulla punta dell’ogiva in PA12 caricato fibra di carbonio (Onyx) in regime transonico (Mach 0,9) per verificare il margine termico durante l’ascesa.</p>
-      <div class="outcome"><strong>Riscontro in gara</strong>Durante le ispezioni tecniche a EuRoC la sezione di fusoliera ha ricevuto l’apprezzamento diretto di un giudice ESA per la rigidezza strutturale raggiunta.</div>
-      <ul class="tags"><li>Compositi</li><li>ANSYS Fluent</li><li>Analisi termica</li><li>PA12-CF</li></ul>
+      <h3>Ogiva in composito</h3>
+      <dl class="cs">
+       <div><dt>Problema</dt><dd>La punta dell’ogiva è stampata in PA12 caricato fibra di carbonio (Onyx): bisogna verificare che il materiale regga temperature e carichi del volo.</dd></div>
+       <div><dt>Approccio</dt><dd>Simulazione in ANSYS del flusso a Mach 0,9 e del riscaldamento della punta (CFD e analisi termica); verifica di rigidezza, interfacce di giunzione e tolleranze per l’European Rocketry Challenge.</dd></div>
+       <div><dt>Risultato</dt><dd class="todo">[Un numero o un fatto verificabile: temperatura massima, margine sul materiale, esito del lancio.]</dd></div>
+      </dl>
+      <ul class="tags"><li>ANSYS Fluent</li><li>Analisi termica</li><li>PA12-CF</li></ul>
      </div>
     </article>
 
     <article class="card rv">
-     <figure class="ph"><!-- <img src="img/tesi.jpg" alt="Confronto FEM e linea elastica"> --><figcaption><b>GRAFICO / RISULTATI</b>img/tesi.jpg · 1600×900</figcaption></figure>
+     <figure class="ph"><!-- <img src="img/aeropod.jpg" alt="Prototipo AeroPod"> --><figcaption><b>Immagine del progetto</b>img/aeropod.jpg · 1600×1000</figcaption></figure>
+     <div class="cb">
+      <span class="meta">Progetto personale · Aerodinamica applicata</span>
+      <h3>AeroPod, stima della resistenza su strada</h3>
+      <dl class="cs">
+       <div><dt>Problema</dt><dd>Misurare la resistenza aerodinamica di un ciclista o di un veicolo di solito richiede una galleria del vento.</dd></div>
+       <div><dt>Approccio</dt><dd>Prototipo con tubo di Pitot e trasduttori di pressione differenziale; modello fisico per stimare il CdA in tempo reale, con post-processing in MATLAB.</dd></div>
+       <div><dt>Risultato</dt><dd class="todo">[Un numero o un fatto verificabile: errore della stima, confronto con un riferimento, prove svolte.]</dd></div>
+      </dl>
+      <ul class="tags"><li>Acquisizione dati</li><li>MATLAB</li></ul>
+     </div>
+    </article>
+
+    <article class="card rv">
+     <figure class="ph"><!-- <img src="img/tesi.jpg" alt="Risultati della tesi"> --><figcaption><b>Immagine del progetto</b>img/tesi.jpg · 1600×1000</figcaption></figure>
      <div class="cb">
       <span class="meta">Università di Pisa · Tesi triennale</span>
-      <h3>Analisi FEM di strutture aeronautiche monodimensionali</h3>
-      <p>Implementazione da zero in MATLAB di un solutore agli elementi finiti basato sul modello di trave di Eulero–Bernoulli per lo studio di componenti snelli di interesse aeronautico.</p>
-      <p>Validazione sistematica dei risultati numerici tramite confronto diretto con la soluzione analitica della linea elastica e verifica della proprietà di esattezza nodale al variare della discretizzazione.</p>
-      <div class="outcome"><strong>Esito</strong>Tesi discussa a luglio 2026 (Laurea in Ingegneria Aerospaziale, voto 94/110); codice strutturato per verificare spostamenti e rotazioni nodali rispetto alla soluzione esatta.</div>
-      <ul class="tags"><li>MATLAB</li><li>Metodo degli elementi finiti</li><li>Trave Eulero–Bernoulli</li></ul>
-     </div>
-    </article>
-
-    <article class="card rv">
-     <figure class="ph"><!-- <img src="img/aeropod.jpg" alt="Prototipo AeroPod con tubo di Pitot"> --><figcaption><b>PROTOTIPO</b>img/aeropod.jpg · 1600×900</figcaption></figure>
-     <div class="cb">
-      <span class="meta">Progetto personale · Aerodinamica sperimentale</span>
-      <h3>AeroPod — Stima su strada del CdA</h3>
-      <p>Architettura e prototipo di un sensore aerodinamico compatto basato su tubo di Pitot e trasduttori di pressione differenziale per misurare la pressione dinamica in flusso indisturbato.</p>
-      <p>Sviluppo del modello fisico di bilancio delle potenze resistenti e degli script MATLAB di filtraggio e post-processing per stimare l’area frontale equivalente ($C_d A$) senza ricorrere alla galleria del vento.</p>
-      <div class="outcome"><strong>Stato del progetto</strong>Proof-of-concept V1 realizzato e testato <span class="todo">[aggiungi ripetibilità o scarto % rilevato nelle prove]</span>.</div>
-      <ul class="tags"><li>Tubo di Pitot</li><li>Acquisizione dati</li><li>MATLAB</li></ul>
+      <h3>Elementi finiti per strutture monodimensionali</h3>
+      <dl class="cs">
+       <div><dt>Problema</dt><dd>Capire quando un modello agli elementi finiti descrive in modo esatto travi e longheroni aeronautici.</dd></div>
+       <div><dt>Approccio</dt><dd>Implementazione in MATLAB di elementi finiti per la trave di Eulero–Bernoulli e studio dell’esattezza nodale.</dd></div>
+       <div><dt>Risultato</dt><dd class="todo">[Un risultato verificabile: confronto con la soluzione esatta, errore ottenuto, esito della tesi.]</dd></div>
+      </dl>
+      <ul class="tags"><li>MATLAB</li><li>Metodo degli elementi finiti</li></ul>
      </div>
     </article>
 
@@ -402,51 +410,22 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
 
  <section class="sec alt" id="servizi">
   <div class="w">
-   <div class="sh rv">
-    <span class="kick"><i>03</i>Collaborazioni</span>
-    <h2>Supporto tecnico su attività mirate</h2>
-    <p>Collaboro con studi tecnici, officine meccaniche, startup e team di sviluppo su pacchetti di lavoro con obiettivi e tempi ben definiti.</p>
-   </div>
+   <div class="sh rv"><span class="kick"><i>03</i>Servizi</span><h2>Come posso aiutarti</h2><p>Collaborazioni tecniche su attività ben definite, per officine, studi tecnici, startup e team universitari.</p></div>
    <div class="svc">
     <div class="rv">
-     <!-- Icona: Vista ortografica CAD con assi di simmetria -->
-     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-      <rect x="7" y="9" width="26" height="22" rx="1.5"/>
-      <circle cx="20" cy="20" r="5.5"/>
-      <path d="M20 4v32M4 20h32" stroke-dasharray="4 2.5"/>
-     </svg>
-     <h3>Modellazione 3D e messa in tavola</h3>
-     <p>Ricostruzione e modellazione parametrica in SOLIDWORKS a partire da schizzi, rilievi o file neutri, con assiemi ordinati, distinte componenti e tavole tecniche quotate.</p>
-     <p class="out"><b>Deliverable:</b> file nativi SLDPRT/SLDASM, STEP e tavole PDF</p>
-    </div>
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20 5 6 12.5v15L20 35l14-7.5v-15z"/><path d="M6 12.5 20 20l14-7.5M20 20v15"/></svg>
+     <h3>Modellazione 3D e tavole</h3><p>Modelli SOLIDWORKS parametrici a partire da schizzi, rilievi o file esistenti, con assiemi ordinati e tavole quotate.</p><p class="out"><b>Consegna:</b> file nativi, STEP e tavole in PDF</p></div>
     <div class="rv">
-     <!-- Icona: Trave incastrata con mesh FEM e carico -->
-     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-      <path d="M7 10v20M4 13l3-3M4 18l3-3M4 23l3-3M4 28l3-3"/>
-      <rect x="7" y="15" width="26" height="10"/>
-      <path d="M13.5 15v10M20 15v10M26.5 15v10M7 20h26"/>
-      <path d="M31 6v7M28.5 10.5 31 13l2.5-2.5"/>
-     </svg>
-     <h3>Verifiche strutturali FEM</h3>
-     <p>Analisi statiche, modali e termiche in ANSYS Mechanical su staffe, leveraggi, telai e componenti meccanici, con individuazione delle zone critiche e proposte di alleggerimento.</p>
-     <p class="out"><b>Deliverable:</b> relazione tecnica sintetica con margini e mappe tensionali</p>
-    </div>
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="30" height="16" rx="2"/><path d="M5 20h30M12.5 12v16M20 12v16M27.5 12v16M5 12l7.5 8M12.5 20l7.5 8M20 12l7.5 8M27.5 20l7.5 8"/></svg>
+     <h3>Verifica strutturale FEM</h3><p>Analisi statiche e modali in ANSYS Mechanical su staffe, leveraggi e componenti meccanici, con indicazioni su dove alleggerire o rinforzare.</p><p class="out"><b>Consegna:</b> report sintetico dei risultati</p></div>
     <div class="rv">
-     <!-- Icona: Risposta dinamica / curva analitica su assi -->
-     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 6v28h28"/>
-      <path d="M6 27c4-14 8-19 12-13s6 8 15-5"/>
-      <path d="M6 17h28" stroke-dasharray="2.5 3"/>
-     </svg>
-     <h3>Calcolo numerico e script MATLAB</h3>
-     <p>Automazione di fogli di dimensionamento ripetitivi, implementazione di modelli fisici semplificati (1D/0D) e pulizia o analisi di dati provenienti da banchi prova e sensori.</p>
-     <p class="out"><b>Deliverable:</b> script MATLAB commentati e pronti all’uso</p>
-    </div>
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v28h28"/><path d="M11 26c3-9 6-14 9-10s5 6 10-6"/></svg>
+     <h3>Calcolo e automazione</h3><p>Script MATLAB per dimensionamenti ripetitivi, modelli fisici semplificati e analisi di dati sperimentali.</p><p class="out"><b>Consegna:</b> script documentati e riutilizzabili</p></div>
    </div>
    <div class="terms rv">
-    <div><h4>Tempi e modalità</h4><p class="todo">[Es. Risposta entro 24 ore; consegna concordata per milestone settimanali.]</p></div>
-    <div><h4>Riservatezza</h4><p>Massima riservatezza su disegni, specifiche e dati forniti; disponibilità a firmare NDA prima dell’invio dei file.</p></div>
-    <div><h4>Inquadramento</h4><p class="todo">[Es. Collaborazione occasionale / tirocinio curriculare o extracurriculare.]</p></div>
+    <div><h4>Tempi</h4><p class="todo">[Entro quanto rispondi e in quanto consegni di solito.]</p></div>
+    <div><h4>Riservatezza</h4><p class="todo">[Come tratti i file del cliente: NDA su richiesta, cancellazione a fine lavoro.]</p></div>
+    <div><h4>Inquadramento</h4><p class="todo">[Prestazione occasionale o altra forma: verificala con un commercialista.]</p></div>
    </div>
   </div>
  </section>
@@ -456,97 +435,106 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
    <div class="rv"><span class="kick"><i>04</i>Percorso</span><h2>Formazione ed esperienze</h2></div>
    <div class="rv">
     <div class="rows">
-     <div class="row"><div><h3>Laurea Magistrale in Ingegneria Aeronautica</h3><p>Università di Pisa · Meccanica del volo, strutture aerospaziali e aerodinamica</p></div><span>2026 – in corso</span></div>
-     <div class="row"><div><h3>Laurea Triennale in Ingegneria Aerospaziale (L-9)</h3><p>Università di Pisa · Tesi sull’analisi FEM di strutture monodimensionali (94/110)</p></div><span>2022 – Lug 2026</span></div>
-     <div class="row"><div><h3>E-Team Squadra Corse · Formula Student</h3><p>Divisione Driver Interface · Pedaliera FEM e impianto pneumatico ASB/EBS</p></div><span>Ott 2025 – in corso</span></div>
-     <div class="row"><div><h3>StarPi University Rocketry Team · EuRoC</h3><p>Divisione Strutture e Manifattura · Fusoliera e ogiva in composito</p></div><span>Ott 2025 – in corso</span></div>
-     <div class="row"><div><h3>Certified SOLIDWORKS Professional (CSWP)</h3><p>Dassault Systèmes · Modellazione avanzata, configurazioni e assiemi</p></div><span>2026</span></div>
+     <div class="row"><div><h3>Laurea magistrale in Ingegneria Aeronautica</h3><p>Università di Pisa</p></div><span>In corso</span></div>
+     <div class="row"><div><h3>Laurea triennale in Ingegneria Aerospaziale</h3><p>Università di Pisa</p></div><span>Conseguita</span></div>
+     <div class="row"><div><h3>E-Team Squadra Corse · Formula Student</h3><p>Driver interface e sistemi pneumatici ASB/EBS</p></div><span>Team universitario</span></div>
+     <div class="row"><div><h3>StarPi University Rocketry Team · EuRoC</h3><p>Divisione strutture e compositi</p></div><span>Team universitario</span></div>
+     <div class="row"><div><h3>Certified SOLIDWORKS Professional (CSWP)</h3><p>Dassault Systèmes</p></div><span>Certificazione</span></div>
     </div>
-    <!-- Metti il PDF del CV nella stessa cartella di index.html con questo nome -->
-    <div class="btns cv"><a class="btn s" href="cv-andrea-borgianni.pdf" download>Scarica il CV completo (PDF)</a></div>
+    <!-- Metti il PDF del CV accanto a questo file, con questo nome -->
+    <div class="btns cv"><a class="btn s" href="cv-andrea-borgianni.pdf" download>Scarica il CV (PDF)</a></div>
    </div>
   </div>
  </section>
 
  <section class="sec alt ct" id="contatti">
-  <div class="w rv">
-   <div class="ct-box">
-    <div>
-     <span class="kick"><i>05</i>Contatti</span>
-     <h2>Parliamo di un progetto o di un tirocinio</h2>
-     <p class="sub">Se hai bisogno di supporto su un modello CAD, una verifica strutturale o vuoi valutare una collaborazione, scrivimi due righe sul contesto tecnico e sulle tempistiche.</p>
-    </div>
-    <div class="ct-act">
-     <!-- Sostituisci l’indirizzo email con il tuo reale -->
-     <a class="mail todo" id="mail" href="mailto:andrea.borgianni@esempio.it">andrea.borgianni@esempio.it</a>
-     <div class="btns">
-      <button class="btn s sm" id="cp" type="button">Copia indirizzo</button>
-      <a class="lk" href="https://www.linkedin.com/in/andrea-borgianni" target="_blank" rel="noopener noreferrer">Profilo LinkedIn</a>
-     </div>
-     <span class="ok" id="ok" aria-live="polite">Indirizzo copiato negli appunti</span>
-    </div>
+  <div class="w c rv">
+   <span class="kick"><i>05</i>Contatti</span>
+   <h2>Parliamo del tuo progetto</h2>
+   <p class="sub">Per collaborazioni tecniche, tirocini o tesi in azienda scrivimi una mail con una breve descrizione: ti rispondo con una prima valutazione.</p>
+   <!-- Sostituisci l’indirizzo (testo e link) con la tua email vera -->
+   <a class="mail todo" id="mail" href="mailto:andrea.borgianni@esempio.it">andrea.borgianni@esempio.it</a>
+   <div class="btns">
+    <button class="btn s" id="cp" type="button">Copia email</button>
+    <!-- Sostituisci con il link al tuo profilo -->
+    <a class="lk todo" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
    </div>
+   <span class="ok" id="ok" aria-live="polite">Email copiata</span>
   </div>
  </section>
 </main>
 
-<footer>
- <div class="w">
-  <span>© <span id="yr">2026</span> Andrea Borgianni · Pisa, Italia · 43°43′N 10°24′E</span>
-  <a href="#top">Torna all’inizio ↑</a>
- </div>
-</footer>
+<footer><div class="w"><div><span>© <span id="yr">2026</span> Andrea Borgianni · Pisa <span class="mono">43°43′ N 10°24′ E</span></span><a href="#top">Torna su</a></div></div></footer>
 
 <script>
 (function(){
  var hd=document.getElementById('hd'),root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  document.getElementById('yr').textContent=new Date().getFullYear();
-
- // Aggiorna la stazione attiva nell'header in base alla sezione visibile
- var sta=document.getElementById('sta');
- var labels={'chi-sono':'STA <b>01</b> · CHI SONO','progetti':'STA <b>02</b> · PROGETTI','servizi':'STA <b>03</b> · COLLABORAZIONI','percorso':'STA <b>04</b> · PERCORSO','contatti':'STA <b>05</b> · CONTATTI'};
+ function sc(){hd.classList.toggle('sc',scrollY>8)}
+ addEventListener('scroll',sc,{passive:true});sc();
  var links={};[].forEach.call(document.querySelectorAll('nav a[href^="#"]:not(.btn)'),function(a){links[a.getAttribute('href').slice(1)]=a});
-
  if('IntersectionObserver' in window){
-  var io=new IntersectionObserver(function(es){
-   es.forEach(function(e){
-    if(!e.isIntersecting)return;
-    for(var k in links)links[k].classList.remove('on');
-    if(links[e.target.id])links[e.target.id].classList.add('on');
-    if(sta&&labels[e.target.id])sta.innerHTML=labels[e.target.id];
-   });
-  },{rootMargin:'-40% 0px -52% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;for(var k in links)links[k].classList.remove('on');if(links[e.target.id])links[e.target.id].classList.add('on')})},{rootMargin:'-45% 0px -50% 0px'});
   ['chi-sono','progetti','servizi','percorso','contatti'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
  }
-
- addEventListener('scroll',function(){
-  if(scrollY<220&&sta)sta.innerHTML='STA <b>00</b> · PANORAMICA';
- },{passive:true});
-
- // Copia email negli appunti
  var ok=document.getElementById('ok');
- function done(){ok.classList.add('on');setTimeout(function(){ok.classList.remove('on')},2200)}
+ function done(){ok.classList.add('on');setTimeout(function(){ok.classList.remove('on')},2000)}
  document.getElementById('cp').addEventListener('click',function(){
   var t=document.getElementById('mail').textContent.trim();
   function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done).catch(fb)}else fb();
  });
-
- // Tema chiaro / scuro
+ // chiaro / scuro
  var tg=document.getElementById('tg');
  function lab(){var d=root.getAttribute('data-theme')==='dark';tg.setAttribute('aria-label',d?'Passa alla modalità chiara':'Passa alla modalità scura');tg.title=d?'Modalità chiara':'Modalità scura'}
- tg.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.classList.add('tt');root.setAttribute('data-theme',d);try{localStorage.setItem('tema',d)}catch(e){}lab();setTimeout(function(){root.classList.remove('tt')},400)});
+ tg.addEventListener('click',function(){var d=root.getAttribute('data-theme')==='dark'?'light':'dark';root.classList.add('tt');root.setAttribute('data-theme',d);try{localStorage.setItem('tema',d)}catch(e){}lab();setTimeout(function(){root.classList.remove('tt')},600)});
  lab();
-
- // Leggero parallasse sulla tavola tecnica
+ // la tavola tecnica scorre più lenta del testo
  var bps=document.getElementById('bps');
- if(bps&&!still){var rf=0;addEventListener('scroll',function(){if(rf)return;rf=requestAnimationFrame(function(){rf=0;var y=scrollY;if(y<1200)bps.style.transform='translate3d(0,'+(y*.18).toFixed(1)+'px,0)'})},{passive:true})}
+ if(bps&&!still){var rf=0;addEventListener('scroll',function(){if(rf)return;rf=requestAnimationFrame(function(){rf=0;var y=scrollY;if(y<1600)bps.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0)'})},{passive:true})}
 })();
 
+/* Il volo: decolla da Pisa in cima alla pagina e atterra ai contatti */
+(function(){
+ var fl=document.getElementById('fl');if(!fl)return;
+ var $=function(i){return document.getElementById(i)},trk=$('trk'),path=$('flpath'),cr=$('flcr'),pl=$('flp'),ph=$('flph'),al=$('flal'),et=$('flet');
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches,L=path.getTotalLength(),cache={};
+ function ptAt(p){var x=Math.max(0,Math.min(1,p))*400,k=Math.round(x*2);if(cache[k])return cache[k];var lo=0,hi=L,m,pt;for(var n=0;n<20;n++){m=(lo+hi)/2;pt=path.getPointAtLength(m);if(pt.x<x)lo=m;else hi=m}pt=path.getPointAtLength((lo+hi)/2);return cache[k]={x:pt.x,y:pt.y}}
+ var WP=[['chi-sono','Chi sono'],['progetti','Progetti'],['servizi','Servizi'],['percorso','Percorso']],wps=[],q=[],arr=1,words=0,last=-1,tick=false;
+ WP.forEach(function(w){var b=document.createElement('button');b.type='button';b.className='fl-wp';b.innerHTML='<span>'+w[1]+'</span>';b.setAttribute('aria-label','Vai a '+w[1]);b.addEventListener('click',function(){var e=$(w[0]);if(e)e.scrollIntoView({behavior:still?'auto':'smooth'})});trk.insertBefore(b,pl);wps.push(b)});
+ function map(r){return r>=.995?1:.075*Math.min(1,r/.015)+(r>.015?(r-.015)/.985*.85:0)}
+ function measure(){
+  var c=$('contatti'),mx=document.documentElement.scrollHeight-innerHeight;arr=Math.max(1,Math.min(c?c.getBoundingClientRect().top+scrollY-140:mx,mx-4));
+  q=WP.map(function(w){var e=$(w[0]);return e?Math.min(1,Math.max(0,(e.getBoundingClientRect().top+scrollY-90)/arr)):0});
+  var mn=document.querySelector('main');words=mn?(mn.innerText||'').split(/\s+/).length:0;
+  var w=trk.clientWidth,h=trk.clientHeight;
+  wps.forEach(function(b,i){var P=ptAt(map(q[i]));b.style.left=(P.x/400*w)+'px';b.style.top=(P.y/40*h)+'px'});
+  last=-1;upd();
+ }
+ function upd(){
+  tick=false;var r=Math.max(0,Math.min(1,scrollY/arr));if(Math.abs(r-last)<.0004)return;last=r;
+  var p=map(r),w=trk.clientWidth,h=trk.clientHeight,P=ptAt(p),A=ptAt(p-.012),B=ptAt(p+.012);
+  var ang=Math.atan2((B.y-A.y)/40*h,(B.x-A.x)/400*w)*57.2958;
+  pl.style.transform='translate('+(P.x/400*w)+'px,'+(P.y/40*h)+'px) rotate('+ang+'deg)';
+  cr.setAttribute('width',P.x+2);
+  wps.forEach(function(b,i){b.classList.toggle('done',r>=q[i]-.002)});
+  al.textContent='ALT '+Math.max(0,Math.round((36-P.y)/28*350)*100).toLocaleString('it-IT')+' ft';
+  var x=P.x;ph.textContent=r<.003?'Scorri per decollare':x<30?'Rullaggio':x<120?'Decollo':x<290?'Crociera':x<372?'Avvicinamento':r<.995?'Atterraggio':'Atterrato';
+  et.textContent=r>=.995?'Benvenuto':'ETA '+Math.max(1,Math.ceil(words*(1-r)/230))+' min';
+  fl.classList.toggle('landed',r>=.995);
+ }
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+ addEventListener('resize',measure);addEventListener('load',measure);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
+ if('ResizeObserver' in window)new ResizeObserver(function(){measure()}).observe(document.body);
+ measure();
+})();
+</script>
+<script>
 (function(){
  var els=document.querySelectorAll('.rv');
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){[].forEach.call(els,function(e){e.classList.add('in')});return}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
  [].forEach.call(els,function(e){io.observe(e)});
 })();
 </script>
