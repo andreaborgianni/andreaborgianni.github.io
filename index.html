@@ -34,7 +34,6 @@ html[data-theme=dark]{color-scheme:dark;
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:68px;background:var(--bg)}
 body{background:var(--bg);color:var(--tx);font:400 17px/1.5 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body.no-sel,body.no-sel *{user-select:none;-webkit-user-select:none}
 a{color:inherit}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
@@ -136,16 +135,13 @@ h2{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.02em;margi
 .two .lead{font-size:clamp(21px,2.2vw,27px);font-weight:500;line-height:1.32;letter-spacing:-.012em;color:var(--mu2);margin-bottom:28px}
 .two .lead b{color:var(--tx);font-weight:600}
 
-/* Galleria del vento interattiva in #chi-sono */
-.wt-sec{position:relative;overflow:hidden}
-.wt-sec .w{position:relative;z-index:1}
-.wt-sec p,.wt-sec h2{cursor:auto}
-#wt-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.wt-hud{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:26px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.2 var(--mono);color:var(--mu)}
-.wt-hud .dot{width:7px;height:7px;border-radius:50%;background:var(--lk);flex-shrink:0}
-.wt-hud b{color:var(--tx);font-weight:500}
-.wt-step{border:0;background:var(--hov);color:var(--tx);font:500 12px/1 var(--mono);width:24px;height:22px;border-radius:6px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
-.wt-step:hover{background:var(--ln)}
+/* Campo vettoriale CFD / Sonda di Pitot in #chi-sono */
+.cfd-sec{position:relative;overflow:hidden}
+.cfd-sec .w{position:relative;z-index:1}
+#cfd-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cfd-hud{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:26px;padding:9px 14px;border-radius:14px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.2 var(--mono);color:var(--mu);font-variant-numeric:tabular-nums}
+.cfd-hud .dot{width:7px;height:7px;border-radius:50%;background:var(--lk);flex-shrink:0}
+.cfd-hud b{color:var(--tx);font-weight:500}
 
 /* Progetti */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -361,19 +357,17 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   </div>
  </section>
 
- <section class="sec alt wt-sec" id="chi-sono">
-  <canvas id="wt-cv" aria-hidden="true"></canvas>
+ <section class="sec alt cfd-sec" id="chi-sono">
+  <canvas id="cfd-cv" aria-hidden="true"></canvas>
   <div class="w two">
    <div class="rv">
     <span class="kick"><i>01</i>Chi sono</span>
     <h2>Ingegneria imparata sul campo.</h2>
-    <div class="wt-hud" id="wt-hud">
+    <div class="cfd-hud" id="cfd-hud">
      <span class="dot"></span>
-     <span>NACA 2412</span>
-     <span>α <b id="wt-a">+4.0°</b></span>
-     <span>C<sub>L</sub> <b id="wt-cl">0.67</b></span>
-     <button class="wt-step" id="wt-dn" type="button" aria-label="Riduci incidenza" title="Riduci incidenza">−</button>
-     <button class="wt-step" id="wt-up" type="button" aria-label="Aumenta incidenza" title="Aumenta incidenza">+</button>
+     <span>PITOT</span>
+     <span>V <b id="cfd-v">28.0 m/s</b></span>
+     <span>q <b id="cfd-q">480 Pa</b></span>
     </div>
    </div>
    <div class="rv">
@@ -548,37 +542,15 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  if(bps&&!still){var rf=0;addEventListener('scroll',function(){if(rf)return;rf=requestAnimationFrame(function(){rf=0;var y=scrollY;if(y<1600)bps.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0)'})},{passive:true})}
 })();
 
-/* Galleria del vento 2D (NACA 2412) in #chi-sono */
+/* Campo vettoriale di flusso potenziale (Sonda di Pitot) in #chi-sono */
 (function(){
- var sec=document.getElementById('chi-sono'),cv=document.getElementById('wt-cv');
+ var sec=document.getElementById('chi-sono'),cv=document.getElementById('cfd-cv');
  if(!sec||!cv||!cv.getContext)return;
- var ctx=cv.getContext('2d'),aEl=document.getElementById('wt-a'),clEl=document.getElementById('wt-cl');
- var dn=document.getElementById('wt-dn'),up=document.getElementById('wt-up');
+ var ctx=cv.getContext('2d'),vEl=document.getElementById('cfd-v'),qEl=document.getElementById('cfd-q');
  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var W=0,H=0,dpr=1,vis=false,raf=0,phase=0;
- var alpha=4.0,targetAlpha=4.0,dragging=false,startY=0,startAlpha=4.0;
-
- // Coordinate profilo NACA 2412
- var upper=[],lower=[];
- (function(){
-  var m=0.02,p=0.4,t=0.12,N=56;
-  for(var i=0;i<=N;i++){
-   var beta=Math.PI*i/N;
-   var x=0.5*(1-Math.cos(beta));
-   var yt=5*t*(0.2969*Math.sqrt(x)-0.1260*x-0.3516*x*x+0.2843*x*x*x-0.1036*x*x*x*x);
-   var yc=x<p?(m/(p*p))*(2*p*x-x*x):(m/((1-p)*(1-p)))*((1-2*p)+2*p*x-x*x);
-   var dyc=x<p?(2*m/(p*p))*(p-x):(2*m/((1-p)*(1-p)))*(p-x);
-   var th=Math.atan(dyc);
-   upper.push([x-yt*Math.sin(th),yc+yt*Math.cos(th)]);
-   lower.push([x+yt*Math.sin(th),yc-yt*Math.cos(th)]);
-  }
- })();
-
- function getCl(deg){
-  var cl=2*Math.PI*((deg+2.1)*Math.PI/180);
-  if(deg>13.5)cl*=Math.exp(-(deg-13.5)*0.08);
-  return cl;
- }
+ var W=0,H=0,dpr=1,vis=false,raf=0;
+ var probe={x:0,y:0,tx:0,ty:0,active:false};
+ var V0=28.0,RHO=1.225;
 
  function resize(){
   var r=sec.getBoundingClientRect();
@@ -586,7 +558,24 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   H=Math.max(260,Math.round(r.height));
   dpr=Math.min(window.devicePixelRatio||1,2);
   cv.width=W*dpr;cv.height=H*dpr;
+  if(!probe.active){
+   probe.x=probe.tx=W*0.24;
+   probe.y=probe.ty=H*0.72;
+  }
   draw();
+ }
+
+ // Campo di velocità analitico: corrente uniforme + doppietta 2D
+ function velAt(x,y){
+  var dx=x-probe.x,dy=y-probe.y;
+  var r2=dx*dx+dy*dy;
+  var R=42,R2=R*R;
+  var eff=Math.max(r2,R2*1.15);
+  var inv=R2/(eff*eff);
+  var damp=r2<R2?Math.pow(r2/R2,1.2):1;
+  var u=(1-(dx*dx-dy*dy)*inv)*damp;
+  var v=(-2*dx*dy*inv)*damp;
+  return [u,v];
  }
 
  function draw(){
@@ -594,134 +583,107 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   ctx.clearRect(0,0,W,H);
   var dark=document.documentElement.getAttribute('data-theme')==='dark';
   var col=dark?'41,151,255':'0,102,204';
-  var cl=getCl(alpha);
-  var rad=alpha*Math.PI/180;
+  var step=W<640?38:44;
+  var cols=Math.floor(W/step);
+  var rows=Math.floor(H/step);
+  var ox=(W-(cols-1)*step)*0.5;
+  var oy=(H-(rows-1)*step)*0.5;
 
-  var chord=W<860?Math.min(W*0.52,240):Math.min(W*0.26,280);
-  var qcX=W<860?W*0.44:Math.max(140,W*0.22);
-  var qcY=W<860?H*0.30:H*0.74;
-  var fade=W<860?0.55:1;
-
-  function toPt(xn,yn){
-   var dx=(xn-0.25)*chord,dy=-yn*chord;
-   var c=Math.cos(-rad),s=Math.sin(-rad);
-   return [qcX+dx*c-dy*s,qcY+dx*s+dy*c];
-  }
-
-  // Filamenti di fumo (streamlines)
-  var nLines=9;
-  var spanY=chord*1.45;
   ctx.save();
-  for(var i=0;i<nLines;i++){
-   var f=(i/(nLines-1))-0.5;
-   var y0=qcY+f*spanY;
-   ctx.beginPath();
-   var steps=48;
-   for(var s=0;s<=steps;s++){
-    var u=s/steps;
-    var x=(qcX-chord*1.1)+u*(chord*2.9);
-    var dx=(x-qcX)/chord;
-    var dy0=(y0-qcY)/chord;
-    var r2=dx*dx+dy0*dy0+0.08;
-    var upwash=-cl*0.085*(dx/(r2+0.15));
-    var downwash=dx>0?cl*0.075*(1-Math.exp(-dx*1.5)):0;
-    var body=(dy0>=0?-1:1)*0.065*Math.exp(-dx*dx*2.8)*Math.exp(-Math.abs(dy0)*2.4);
-    var y=y0+(upwash+downwash+body)*chord;
-    if(s===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-   }
-   ctx.strokeStyle='rgba('+col+','+((dark?0.16:0.11)*fade).toFixed(3)+')';
-   ctx.lineWidth=1;
-   ctx.setLineDash([16,12]);
-   ctx.lineDashOffset=-phase;
-   ctx.stroke();
-  }
-  ctx.setLineDash([]);
+  ctx.lineCap='round';
+  ctx.lineWidth=1.15;
 
-  // Inviluppo pressione su estradosso (Cp)
-  if(cl>0.05){
-   ctx.beginPath();
-   for(var k=0;k<upper.length;k++){
-    var xn=upper[k][0],yn=upper[k][1];
-    var suction=cl*0.18*Math.sin(Math.pow(xn,0.55)*Math.PI)*(1-0.45*xn);
-    var pt=toPt(xn,yn+suction);
-    if(k===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);
+  for(var j=0;j<rows;j++){
+   for(var i=0;i<cols;i++){
+    var x=ox+i*step,y=oy+j*step;
+    var uv=velAt(x,y);
+    var u=uv[0],v=uv[1];
+    var mag=Math.hypot(u,v);
+    if(mag<0.08)continue;
+    var ang=Math.atan2(v,u);
+    var len=Math.min(18,Math.max(5,11*mag));
+    var al=(dark?0.10:0.075)+Math.min(0.22,Math.abs(mag-1)*0.24);
+    ctx.strokeStyle='rgba('+col+','+al.toFixed(3)+')';
+
+    var ca=Math.cos(ang),sa=Math.sin(ang);
+    var x0=x-ca*len*0.5,y0=y-sa*len*0.5;
+    var x1=x+ca*len*0.5,y1=y+sa*len*0.5;
+
+    ctx.beginPath();
+    ctx.moveTo(x0,y0);
+    ctx.lineTo(x1,y1);
+    // Punta freccia minimale
+    ctx.lineTo(x1-ca*3.4+sa*2.1,y1-sa*3.4-ca*2.1);
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x1-ca*3.4-sa*2.1,y1-sa*3.4+ca*2.1);
+    ctx.stroke();
    }
-   for(var k=upper.length-1;k>=0;k--){
-    var pt0=toPt(upper[k][0],upper[k][1]);
-    ctx.lineTo(pt0[0],pt0[1]);
-   }
-   ctx.closePath();
-   ctx.fillStyle='rgba('+col+','+((dark?0.12:0.075)*fade).toFixed(3)+')';
-   ctx.fill();
   }
 
-  // Contorno profilo NACA 2412
-  ctx.beginPath();
-  for(var k=0;k<upper.length;k++){
-   var pt=toPt(upper[k][0],upper[k][1]);
-   if(k===0)ctx.moveTo(pt[0],pt[1]);else ctx.lineTo(pt[0],pt[1]);
-  }
-  for(var k=lower.length-1;k>=0;k--){
-   var pt=toPt(lower[k][0],lower[k][1]);
-   ctx.lineTo(pt[0],pt[1]);
-  }
-  ctx.closePath();
-  ctx.fillStyle='rgba('+col+','+((dark?0.10:0.065)*fade).toFixed(3)+')';
-  ctx.fill();
-  ctx.strokeStyle='rgba('+col+','+((dark?0.45:0.34)*fade).toFixed(3)+')';
-  ctx.lineWidth=1.4;
-  ctx.stroke();
+  // Punto di ristagno / Sonda di Pitot
+  ctx.strokeStyle='rgba('+col+','+(dark?0.42:0.32)+')';
+  ctx.fillStyle='rgba('+col+','+(dark?0.16:0.10)+')';
+  ctx.lineWidth=1.2;
+  ctx.beginPath();ctx.arc(probe.x,probe.y,11,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba('+col+','+(dark?0.75:0.65)+')';
+  ctx.beginPath();ctx.arc(probe.x,probe.y,2.3,0,Math.PI*2);ctx.fill();
   ctx.restore();
  }
 
- function syncHud(){
-  aEl.textContent=(alpha>=0?'+':'')+alpha.toFixed(1)+'°';
-  clEl.textContent=getCl(alpha).toFixed(2);
+ function syncHud(sampleX,sampleY){
+  var uv=velAt(sampleX,sampleY);
+  var ratio=Math.min(1.85,Math.hypot(uv[0],uv[1]));
+  var v=V0*ratio;
+  var q=0.5*RHO*v*v;
+  vEl.textContent=v.toFixed(1)+' m/s';
+  qEl.textContent=Math.round(q)+' Pa';
  }
 
  function loop(){
   if(!vis){raf=0;return}
-  alpha+=(targetAlpha-alpha)*0.16;
-  if(!still)phase=(phase+0.55)%280;
-  syncHud();
-  draw();
-  if(!still||Math.abs(targetAlpha-alpha)>0.02){
+  var dx=probe.tx-probe.x,dy=probe.ty-probe.y;
+  if(Math.hypot(dx,dy)>0.25){
+   probe.x+=dx*0.14;
+   probe.y+=dy*0.14;
+   draw();
    raf=requestAnimationFrame(loop);
-  }else{raf=0}
+  }else{
+   probe.x=probe.tx;probe.y=probe.ty;
+   draw();
+   raf=0;
+  }
  }
 
- function clampA(v){return Math.max(-6,Math.min(15,v))}
+ sec.addEventListener('pointermove',function(e){
+  if(e.pointerType!=='mouse')return;
+  var r=sec.getBoundingClientRect();
+  var mx=e.clientX-r.left,my=e.clientY-r.top;
+  probe.active=true;
+  probe.tx=mx;probe.ty=my;
+  // Campiona la velocità appena sopra la sonda (zona di accelerazione)
+  syncHud(mx,Math.max(12,my-48));
+  if(still){probe.x=mx;probe.y=my;draw()}
+  else if(!raf)raf=requestAnimationFrame(loop);
+ },{passive:true});
 
  sec.addEventListener('pointerdown',function(e){
-  if(e.button!==0&&e.pointerType==='mouse')return;
-  if(e.target.closest('a,button,p,h2,.wt-hud'))return;
-  e.preventDefault();
-  dragging=true;
-  startY=e.clientY;
-  startAlpha=targetAlpha;
-  document.body.classList.add('no-sel');
- });
- addEventListener('pointermove',function(e){
-  if(!dragging)return;
-  targetAlpha=clampA(startAlpha+(startY-e.clientY)*0.08);
-  if(!raf)raf=requestAnimationFrame(loop);
+  if(e.target.closest('a,button'))return;
+  var r=sec.getBoundingClientRect();
+  var mx=e.clientX-r.left,my=e.clientY-r.top;
+  probe.active=true;
+  probe.tx=mx;probe.ty=my;
+  syncHud(mx,Math.max(12,my-48));
+  if(still){probe.x=mx;probe.y=my;draw()}
+  else if(!raf)raf=requestAnimationFrame(loop);
  },{passive:true});
- function stopDrag(){
-  if(!dragging)return;
-  dragging=false;
-  document.body.classList.remove('no-sel');
- }
- addEventListener('pointerup',stopDrag,{passive:true});
- addEventListener('pointercancel',stopDrag,{passive:true});
 
- dn.addEventListener('click',function(){
-  targetAlpha=clampA(Math.round(targetAlpha)-2);
-  if(!raf)raf=requestAnimationFrame(loop);
- });
- up.addEventListener('click',function(){
-  targetAlpha=clampA(Math.round(targetAlpha)+2);
-  if(!raf)raf=requestAnimationFrame(loop);
- });
+ sec.addEventListener('pointerleave',function(){
+  probe.active=false;
+  probe.tx=W*0.24;probe.ty=H*0.72;
+  vEl.textContent=V0.toFixed(1)+' m/s';
+  qEl.textContent=Math.round(0.5*RHO*V0*V0)+' Pa';
+  if(!still&&!raf)raf=requestAnimationFrame(loop);
+ },{passive:true});
 
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(sec);
@@ -732,7 +694,7 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
   },{threshold:0.05}).observe(sec);
  }else{vis=true}
  addEventListener('load',resize);
- resize();syncHud();
+ resize();
 })();
 
 /* Mesh 2D interattiva con campo degli sforzi in #servizi */
@@ -926,22 +888,14 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  sec.addEventListener('pointerdown',function(e){
   if(e.button!==0&&e.pointerType==='mouse')return;
   if(e.target.closest('a,button,.svc>div'))return;
-  e.preventDefault();
   load.dragging=true;
-  document.body.classList.add('no-sel');
   applyLoad(e.clientX,e.clientY);
  });
  addEventListener('pointermove',function(e){
   if(!load.dragging)return;
   applyLoad(e.clientX,e.clientY);
  },{passive:true});
- function stopFemDrag(){
-  if(!load.dragging)return;
-  load.dragging=false;
-  document.body.classList.remove('no-sel');
- }
- addEventListener('pointerup',stopFemDrag,{passive:true});
- addEventListener('pointercancel',stopFemDrag,{passive:true});
+ addEventListener('pointerup',function(){load.dragging=false},{passive:true});
 
  clr.addEventListener('click',function(e){
   e.stopPropagation();
