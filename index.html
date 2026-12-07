@@ -133,7 +133,7 @@ h2{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.02em;margi
 /* Riquadri interattivi doppia foto (una visibile alla volta) */
 .photo-swap{position:relative;overflow:hidden;border-radius:20px;background:var(--ph);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .side-swap{aspect-ratio:4/5;max-width:360px;margin-top:32px}
-#chi-sono .two{align-items:center}
+#chi-sono .two{align-items:start}
 .mini-facts{margin-top:34px;gap:14px}
 .mini-facts>div{padding:20px 22px 22px}
 .mini-facts dd{font-size:18px}
@@ -479,6 +479,8 @@ header.open .mb .x{display:block}
  .rk-go{padding:13px 14px;font-size:12px;border-radius:10px}
  .rk-res{font-size:11px;margin-top:8px;min-height:2.6em}
 }
+.hero-one{position:relative;overflow:hidden;background:var(--ph);margin:0}
+.hero-one img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body class="draft">
@@ -534,11 +536,7 @@ header.open .mb .x{display:block}
 
   <div class="w hc">
    <div class="hero-bento">
-    <figure class="hero-photo photo-swap rv" tabindex="0" role="button" aria-label="Passa con il mouse o clicca per alternare tra simulatore e gara">
-     <img class="main-img" src="img/cockpit-simulatore.jpeg" alt="Andrea Borgianni nel cockpit di un simulatore Boeing 737" style="object-position:center 35%">
-     <img class="alt-img" src="img/gara-foto.jpeg" decoding="async" alt="Andrea Borgianni in gara" style="object-position:center 30%">
-     <span class="swap-dots" aria-hidden="true"><i></i><i></i></span>
-    </figure>
+    <figure class="hero-photo hero-one rv"><img src="img/eteam-vettura.jpg" alt="Il team E-Team Squadra Corse attorno alla monoposto ET18" style="object-position:center 60%"></figure>
     <dl class="facts">
      <div class="rv"><dt>Formazione</dt><dd>Ingegneria Aeronautica<small>Laurea magistrale in corso, Università di Pisa</small></dd></div>
      <div class="rv"><dt>Certificazione</dt><dd>CSWP<small>Certified SOLIDWORKS Design Professional</small></dd></div>
@@ -554,11 +552,6 @@ header.open .mb .x{display:block}
    <div class="rv">
     <span class="kick"><i>01</i>Chi sono</span>
     <h2>Ingegneria imparata sul campo.</h2>
-    <figure class="photo-swap side-swap" tabindex="0" role="button" aria-label="Passa con il mouse o clicca per alternare le due foto del team E-Team Squadra Corse">
-     <img class="main-img" src="img/eteam-vettura.jpg" loading="lazy" decoding="async" alt="Team E-Team Squadra Corse attorno alla monoposto ET18" style="object-position:center 58%">
-     <img class="alt-img" src="img/eteam-officina.jpg" loading="lazy" decoding="async" alt="Andrea Borgianni al lavoro in officina" style="object-position:center 12%">
-     <span class="swap-dots" aria-hidden="true"><i></i><i></i></span>
-    </figure>
    </div>
    <div class="rv">
     <p class="lead">Studio <b>Ingegneria Aeronautica all’Università di Pisa</b> e lavoro nei team universitari di <b>Formula Student</b> e di <b>razzi da competizione</b>, dove un progetto si misura in pista o al lancio.</p>
@@ -624,6 +617,27 @@ header.open .mb .x{display:block}
   </div>
  </section>
 
+ <section class="sec" id="hangar">
+  <div class="w">
+   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Un minigioco dal mio lavoro con StarPi.</p></div>
+   <div class="rk rv" id="rk">
+    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
+    <div class="rk-c">
+     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
+     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore, rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
+     <div class="rk-rd">
+      <div><b id="rk-h">0</b><span>ALT · m</span></div>
+      <div><b id="rk-m">0.00</b><span>MACH</span></div>
+      <div><b id="rk-p">0</b><span>APO · prev</span></div>
+     </div>
+     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
+     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
+     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
+    </div>
+   </div>
+  </div>
+ </section>
+
  <section class="sec alt fem-sec" id="servizi">
   <canvas id="fem-cv" aria-hidden="true"></canvas>
   <div class="w">
@@ -655,27 +669,6 @@ header.open .mb .x{display:block}
  </section>
 
 
-
- <section class="sec" id="hangar">
-  <div class="w">
-   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Un minigioco dal mio lavoro con StarPi.</p></div>
-   <div class="rk rv" id="rk">
-    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
-    <div class="rk-c">
-     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
-     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore, rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
-     <div class="rk-rd">
-      <div><b id="rk-h">0</b><span>ALT · m</span></div>
-      <div><b id="rk-m">0.00</b><span>MACH</span></div>
-      <div><b id="rk-p">0</b><span>APO · prev</span></div>
-     </div>
-     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
-     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
-     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
-    </div>
-   </div>
-  </div>
- </section>
 
  <section class="sec alt ct" id="contatti">
   <div class="w c rv">
