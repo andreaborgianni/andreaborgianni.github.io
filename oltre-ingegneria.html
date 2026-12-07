@@ -438,14 +438,13 @@ html[data-theme=dark] .pf-hero{background:radial-gradient(circle at 85% 0,rgba(2
 #dark .chan{background:linear-gradient(135deg,rgba(245,122,31,.28),rgba(138,52,0,.3));border:1px solid rgba(255,149,72,.35)}
 #dark .chan-ic{background:#F57A1F}
 #dark .chan:hover{background:linear-gradient(135deg,rgba(245,122,31,.4),rgba(138,52,0,.4))}
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bento .vid{grid-column:span 2}
+.bento .vid:nth-child(n+4){grid-column:span 3}
 .bento .vid{display:flex;border-radius:22px;background:#000;overflow:hidden;border:1px solid rgba(255,149,72,.2);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .5s}
 .bento .vid .ph{flex:1;aspect-ratio:16/9;border-radius:0;background:linear-gradient(135deg,#2a170a,#120a05)}
-.bento .vid:first-child{grid-column:span 2;grid-row:span 2}
-.bento .vid:first-child .ph{aspect-ratio:auto}
-.bento .vid .play{background:#F57A1F;color:#fff;opacity:1;width:60px;height:60px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.bento .vid:first-child .play{width:84px;height:84px}
-.bento .vid:first-child .play svg{width:28px;height:28px}
+.bento .vid .play{background:#F57A1F;color:#fff;opacity:1;width:46px;height:46px;right:14px;bottom:14px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.bento .vid .play svg{width:17px;height:17px}
 .bento .vid .ph figcaption{color:#BDAEA3}
 .yt.on .play{background:#F57A1F}
 @media(hover:hover){.bento .vid:hover{transform:translateY(-4px);border-color:rgba(255,149,72,.7);box-shadow:0 24px 50px -24px rgba(245,122,31,.55)}.bento .vid:hover .play{transform:scale(1.1)}}
@@ -463,11 +462,10 @@ footer{margin-top:0}
  .pr .ph,.pr:nth-child(even) .ph{order:0;border-radius:18px}
  .pr .tx,.pr:nth-child(even) .tx{order:0}
  #dark{border-radius:32px 32px 0 0}
- .bento{grid-template-columns:1fr 1fr;gap:10px}
- .bento .vid:first-child{grid-column:1/-1;grid-row:auto}
- .bento .vid:first-child .ph{aspect-ratio:16/9}
- .bento .vid .play{width:44px;height:44px}
- .bento .vid:first-child .play{width:64px;height:64px}
+ .bento{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px;scrollbar-width:none}
+ .bento::-webkit-scrollbar{display:none}
+ .bento .vid,.bento .vid:nth-child(n+4){flex:0 0 82%;scroll-snap-align:center}
+ .bento .vid .play{width:40px;height:40px;right:10px;bottom:10px}
  .bento .vid .ph figcaption{display:none}
 }
 
