@@ -133,6 +133,9 @@ h2{font-size:clamp(34px,4.8vw,54px);line-height:1.08;letter-spacing:-.02em;margi
 .photo-swap{position:relative;overflow:hidden;border-radius:20px;background:var(--ph);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .side-swap{aspect-ratio:4/5;max-width:360px;margin-top:32px}
 #chi-sono .two{align-items:center}
+.mini-facts{margin-top:34px;gap:14px}
+.mini-facts>div{padding:20px 22px 22px}
+.mini-facts dd{font-size:18px}
 .photo-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .photo-swap img.alt-img{opacity:0;transform:scale(1.03)}
 .photo-swap:hover img.alt-img,.photo-swap.show-alt img.alt-img{opacity:1;transform:scale(1)}
@@ -433,6 +436,13 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
    <div class="rv">
     <p class="lead">Studio <b>Ingegneria Aeronautica all’Università di Pisa</b> e lavoro nei team universitari di <b>Formula Student</b> e di <b>razzi da competizione</b>, dove un progetto si misura in pista o al lancio.</p>
     <p>Fuori dallo studio faccio triathlon<span class="todo"> [una distanza o un risultato]</span>: pianificare per mesi, misurare i dati e arrivare pronto al giorno che conta è lo stesso metodo che porto nei progetti.</p>
+
+    <dl class="facts mini-facts">
+     <div><dt>Formula Student</dt><dd>E-Team Squadra Corse<small>Driver interface e sistemi pneumatici ASB/EBS</small></dd></div>
+     <div><dt>Razzi</dt><dd>StarPi Rocketry · EuRoC<small>Divisione strutture e compositi</small></dd></div>
+     <div><dt>Triennale</dt><dd>Ingegneria Aerospaziale<small>Università di Pisa</small></dd></div>
+     <div><dt>Video</dt><dd>80+ montati<small>Canale YouTube Triathlon Italia</small></dd></div>
+    </dl>
    </div>
   </div>
  </section>
