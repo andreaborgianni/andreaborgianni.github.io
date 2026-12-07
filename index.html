@@ -486,6 +486,28 @@ header.open .mb .x{display:block}
 .hs-dots{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:6px;padding:6px 8px;border-radius:99px;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
 .hs-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .3s}
 .hs-dots i.on{background:#fff;width:16px;border-radius:4px}
+
+/* Chi sono: provino che si snerva a forza di colpi */
+.yd-sec{position:relative;overflow:hidden;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.yd-sec .w{position:relative;z-index:1}
+#yd-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.yd-hud{margin-top:30px;max-width:360px;display:grid;gap:10px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--tile) 84%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--ln);font:400 11.5px/1.3 var(--mono);color:var(--mu);cursor:auto}
+.yd-st{display:flex;align-items:center;gap:8px;color:var(--tx)}
+.yd-st i{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;transition:background .3s,box-shadow .3s}
+.yd-hud[data-s="1"] .yd-st i{background:#eab308;box-shadow:0 0 10px #eab308}
+.yd-hud[data-s="2"] .yd-st i{background:#ef4444;box-shadow:0 0 12px #ef4444;animation:ydp .6s ease-in-out infinite alternate}
+@keyframes ydp{to{opacity:.35}}
+.yd-row{display:flex;gap:16px;flex-wrap:wrap}
+.yd-row b{color:var(--tx);font-weight:500;font-variant-numeric:tabular-nums}
+.yd-bar{position:relative;height:6px;border-radius:99px;background:var(--hov);overflow:visible}
+.yd-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22c55e,#eab308 55%,#ef4444);background-size:360px 100%;transition:width .25s}
+.yd-bar em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--tx);opacity:.35}
+.yd-rp{justify-self:start;border:0;background:var(--hov);color:var(--tx);font:500 11px/1 var(--mono);padding:6px 9px;border-radius:7px;cursor:pointer;display:none}
+.yd-hud[data-s="2"] .yd-rp,.yd-hud[data-s="1"] .yd-rp{display:inline-block}
+.yd-sec.shk{animation:ydsh .28s linear}
+@keyframes ydsh{25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}}
+@media(max-width:860px){.yd-hud{margin-top:20px;max-width:none}}
+@media(prefers-reduced-motion:reduce){.yd-sec.shk{animation:none}}
 </style>
 </head>
 <body class="draft">
@@ -557,11 +579,18 @@ header.open .mb .x{display:block}
   </div>
  </section>
 
- <section class="sec alt" id="chi-sono">
+ <section class="sec alt yd-sec" id="chi-sono">
+  <canvas id="yd-cv" aria-hidden="true"></canvas>
   <div class="w two">
    <div class="rv">
     <span class="kick"><i>01</i>Chi sono</span>
     <h2>Ingegneria imparata sul campo.</h2>
+    <div class="yd-hud" id="yd-hud">
+     <span class="yd-st" id="yd-st"><i></i>Provino integro · tocca lo sfondo per caricarlo</span>
+     <span class="yd-row"><span>Cicli <b id="yd-n">0</b></span><span>σ<sub>max</sub> <b id="yd-s">0 MPa</b></span><span>ε<sub>pl</sub> <b id="yd-e">0.0%</b></span></span>
+     <span class="yd-bar"><i id="yd-b"></i><em style="left:62%"></em></span>
+     <button type="button" class="yd-rp" id="yd-rp">Nuovo provino</button>
+    </div>
    </div>
    <div class="rv">
     <p class="lead">Studio <b>Ingegneria Aeronautica all’Università di Pisa</b> e lavoro nei team universitari di <b>Formula Student</b> e di <b>razzi da competizione</b>, dove un progetto si misura in pista o al lancio.</p>
@@ -1101,6 +1130,64 @@ f.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:tr
 f.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40){go(n+(d<0?1:-1));auto();e.preventDefault()}});
 f.addEventListener('mouseenter',function(){clearInterval(t)});f.addEventListener('mouseleave',auto);
 auto()})();
+</script>
+<script>
+/* Provino a fatica: ogni tocco è un ciclo di carico, la deformazione plastica si accumula fino alla rottura */
+(function(){var sec=document.getElementById('chi-sono'),cv=document.getElementById('yd-cv');if(!sec||!cv||!cv.getContext)return;
+var cx=cv.getContext('2d'),hud=document.getElementById('yd-hud'),stE=document.getElementById('yd-st'),nE=document.getElementById('yd-n'),sE=document.getElementById('yd-s'),eE=document.getElementById('yd-e'),bE=document.getElementById('yd-b'),rp=document.getElementById('yd-rp');
+var W=0,H=0,dpr=1,N=[],T=[],hits=[],cracks=[],frags=[],pulse=0,cyc=0,state=0,raf=0,R=150;
+var STOPS=[[0,[29,78,216]],[.25,[6,182,212]],[.5,[34,197,94]],[.75,[234,179,8]],[1,[239,68,68]]];
+function col(t){t=Math.max(0,Math.min(1,t));for(var i=0;i<4;i++){var a=STOPS[i],b=STOPS[i+1];if(t<=b[0]){var u=(t-a[0])/(b[0]-a[0]);return[0,1,2].map(function(k){return Math.round(a[1][k]+(b[1][k]-a[1][k])*u)})}}return STOPS[4][1]}
+function build(){var r=sec.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;R=Math.max(110,Math.min(W,H)*.3);
+ var s=W<640?40:50,h=s*Math.sqrt(3)/2,cols=Math.ceil(W/s)+2,rows=Math.ceil(H/h)+2;N=[];T=[];
+ for(var j=0;j<rows;j++)for(var i=0;i<cols;i++)N.push({bx:(i-.5)*s+(j%2?s/2:0),by:j*h-h/2,x:0,y:0,p:0,s:0});
+ for(var j=0;j<rows-1;j++)for(var i=0;i<cols-1;i++){var a=j*cols+i,b=a+1,c=a+cols,d=c+1;if(j%2===0)T.push([a,b,c],[b,d,c]);else T.push([a,d,c],[a,b,d])}
+ T=T.map(function(t){return{n:t,dead:0}});field();draw()}
+/* campo: somma dei contributi di ogni colpo, con incrudimento */
+function field(){for(var i=0;i<N.length;i++){var n=N[i],p=0,el=0,dx=0,dy=0;
+ for(var k=0;k<hits.length;k++){var q=hits[k],rx=n.bx-q.x,ry=n.by-q.y,d=Math.hypot(rx,ry),f=1/(1+Math.pow(d/R,3.2));
+  p+=f*q.w;el+=f*q.e;if(d>0){dx+=rx/d*f*q.w;dy+=ry/d*f*q.w}}
+ n.p=p;n.s=Math.min(1.25,el*.55+p*1.05);var m=Math.min(28,p*10);n.x=n.bx+dx*m*.35;n.y=n.by+dy*m*.35+p*6}}
+function maxP(){var m=0;for(var i=0;i<N.length;i++)if(N[i].p>m)m=N[i].p;return m}
+function draw(){cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);var dk=document.documentElement.getAttribute('data-theme')==='dark';
+ for(var k=0;k<T.length;k++){var t=T[k];if(t.dead>=1)continue;var a=N[t.n[0]],b=N[t.n[1]],c=N[t.n[2]],v=(a.s+b.s+c.s)/3,pl=(a.p+b.p+c.p)/3;
+  cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.lineTo(c.x,c.y);cx.closePath();
+  if(v>.18){var g=col(v),al=(dk?.07:.05)+Math.min(1,v)*(dk?.3:.24);cx.fillStyle='rgba('+g+','+al.toFixed(3)+')';cx.fill();cx.strokeStyle='rgba('+g+','+(al*1.4).toFixed(3)+')'}
+  else cx.strokeStyle=dk?'rgba(255,255,255,.055)':'rgba(0,0,0,.055)';
+  cx.lineWidth=pl>.62?1.4:1;cx.stroke();
+  if(pl>.62){cx.save();cx.clip();cx.strokeStyle=dk?'rgba(255,120,60,.35)':'rgba(200,60,20,.28)';cx.lineWidth=1;var x0=Math.min(a.x,b.x,c.x),y0=Math.min(a.y,b.y,c.y);for(var z=-60;z<60;z+=6){cx.beginPath();cx.moveTo(x0+z,y0);cx.lineTo(x0+z+50,y0+50);cx.stroke()}cx.restore()}}
+ /* frammenti che cadono */
+ for(var f=0;f<frags.length;f++){var q=frags[f];cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.globalAlpha=Math.max(0,q.l);cx.fillStyle=dk?'rgba(239,68,68,.55)':'rgba(220,38,38,.45)';cx.beginPath();cx.moveTo(q.p[0][0],q.p[0][1]);cx.lineTo(q.p[1][0],q.p[1][1]);cx.lineTo(q.p[2][0],q.p[2][1]);cx.closePath();cx.fill();cx.restore()}
+ /* cricche */
+ cx.strokeStyle=dk?'rgba(255,255,255,.85)':'rgba(20,20,20,.8)';cx.lineWidth=1.6;cx.lineJoin='round';
+ cracks.forEach(function(cr){var L=Math.floor(cr.pts.length*Math.min(1,cr.g));if(L<2)return;cx.beginPath();cx.moveTo(cr.pts[0][0],cr.pts[0][1]);for(var i=1;i<L;i++)cx.lineTo(cr.pts[i][0],cr.pts[i][1]);cx.stroke()});
+ /* impatto */
+ if(pulse>0&&hits.length){var h=hits[hits.length-1];cx.strokeStyle='rgba(229,91,0,'+pulse.toFixed(2)+')';cx.lineWidth=2;cx.beginPath();cx.arc(h.x,h.y,(1-pulse)*60+6,0,7);cx.stroke()}}
+function crack(x,y){for(var b=0;b<3+Math.floor(Math.random()*2);b++){var a=Math.random()*Math.PI*2,px=x,py=y,pts=[[x,y]],len=R*(1.1+Math.random()*.9);
+ for(var d=0;d<len;d+=12){a+=(Math.random()-.5)*.7;px+=Math.cos(a)*12;py+=Math.sin(a)*12;pts.push([px,py])}cracks.push({pts:pts,g:0})}
+ for(var k=0;k<T.length;k++){var t=T[k],a=N[t.n[0]],b=N[t.n[1]],c=N[t.n[2]],mx=(a.x+b.x+c.x)/3,my=(a.y+b.y+c.y)/3,d=Math.hypot(mx-x,my-y);
+  if(d<R*.42&&Math.random()<.55){t.dead=1;frags.push({x:mx,y:my,vx:(mx-x)*.02+(Math.random()-.5)*1.5,vy:-1.5-Math.random()*2,r:0,vr:(Math.random()-.5)*.2,l:1,p:[[a.x-mx,a.y-my],[b.x-mx,b.y-my],[c.x-mx,c.y-my]]})}}}
+function hudUp(){var m=maxP(),mpa=Math.round(m<.62?m/.62*355:355+(m-.62)*190);
+ nE.textContent=cyc;sE.textContent=(state===2?'—':mpa+' MPa');eE.textContent=(Math.max(0,m-.62)*3.2).toFixed(1)+'%';bE.style.width=Math.min(100,m/1*100)+'%';
+ hud.dataset.s=state;stE.lastChild.textContent=state===0?(cyc?'Campo elastico · continua a caricare':'Provino integro · tocca lo sfondo per caricarlo'):state===1?'Snervato · deformazione permanente':'Rottura! Il provino ha ceduto'}
+function loop(){raf=0;var go=false;if(pulse>0){pulse=Math.max(0,pulse-.05);go=true}
+ hits.forEach(function(h){if(h.e>0.001){h.e*=.9;go=true}else h.e=0});
+ cracks.forEach(function(c){if(c.g<1){c.g+=.08;go=true}});
+ frags.forEach(function(q){q.vy+=.25;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;q.l-=.015});frags=frags.filter(function(q){return q.l>0&&q.y<H+40});if(frags.length)go=true;
+ field();draw();if(go)raf=requestAnimationFrame(loop)}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+function hit(cxp,cyp){if(state===2)return;var r=sec.getBoundingClientRect(),x=cxp-r.left,y=cyp-r.top;
+ /* incrudimento: il colpo vicino a uno precedente si somma */
+ var near=null;hits.forEach(function(h){if(Math.hypot(h.x-x,h.y-y)<R*.35)near=h});
+ if(near){near.w+=.13;near.e=.9;near.x=near.x*.7+x*.3;near.y=near.y*.7+y*.3;hits.push(hits.splice(hits.indexOf(near),1)[0])}else hits.push({x:x,y:y,w:.13,e:.9});
+ cyc++;pulse=1;field();var m=maxP();
+ if(m>=1.05){state=2;var h=hits[hits.length-1];crack(h.x,h.y);sec.classList.remove('shk');void sec.offsetWidth;sec.classList.add('shk');if(navigator.vibrate)try{navigator.vibrate([40,30,80])}catch(e){}}
+ else if(m>.62){if(state===0&&navigator.vibrate)try{navigator.vibrate(25)}catch(e){}state=1}
+ hudUp();kick()}
+sec.addEventListener('pointerdown',function(e){if(e.button!==0&&e.pointerType==='mouse')return;if(e.target.closest('a,button,.yd-hud'))return;hit(e.clientX,e.clientY)});
+rp.addEventListener('click',function(e){e.stopPropagation();hits=[];cracks=[];frags=[];cyc=0;state=0;T.forEach(function(t){t.dead=0});hudUp();field();draw()});
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if('ResizeObserver' in window)new ResizeObserver(function(){build()}).observe(sec);build();hudUp()})();
 </script>
 </body>
 </html>
