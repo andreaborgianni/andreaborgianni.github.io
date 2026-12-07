@@ -438,9 +438,7 @@ html[data-theme=dark] .pf-hero{background:radial-gradient(circle at 85% 0,rgba(2
 #dark .chan{background:linear-gradient(135deg,rgba(245,122,31,.28),rgba(138,52,0,.3));border:1px solid rgba(255,149,72,.35)}
 #dark .chan-ic{background:#F57A1F}
 #dark .chan:hover{background:linear-gradient(135deg,rgba(245,122,31,.4),rgba(138,52,0,.4))}
-.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.bento .vid{grid-column:span 2}
-.bento .vid:nth-child(n+4){grid-column:span 3}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .bento .vid{display:flex;border-radius:22px;background:#000;overflow:hidden;border:1px solid rgba(255,149,72,.2);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .5s}
 .bento .vid .ph{flex:1;aspect-ratio:16/9;border-radius:0;background:linear-gradient(135deg,#2a170a,#120a05)}
 .bento .vid .play{background:#F57A1F;color:#fff;opacity:1;width:46px;height:46px;right:14px;bottom:14px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
@@ -567,11 +565,6 @@ header.open .mb .x{display:block}
    <!-- Per ogni video: incolla l’ID di YouTube (11 caratteri dopo v= nel link) in data-yt; per partire da un punto aggiungi data-start="secondi".
         Il primo video è quello grande. Per aggiungerne altri, copia un blocco <article>. -->
    <div class="bento">
-    <article class="vid rv">
-     <figure class="ph yt" data-yt="ScKPUAIvckc"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
-      <figcaption>Anteprima automatica da YouTube</figcaption>
-     </figure>
-    </article>
     <article class="vid rv">
      <figure class="ph yt" data-yt="n3h41av9ZZA" data-start="183"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span>
       <figcaption>Anteprima automatica da YouTube</figcaption>
