@@ -382,6 +382,16 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
  .svc .ic{margin-bottom:14px}
 }
 
+.pcard{text-decoration:none;color:inherit}
+.pcard .ph{aspect-ratio:16/9}
+.pcard .cb{padding:20px 22px 22px}
+.pcard h3{font-size:20px;margin:6px 0 14px}
+.pc-go{margin-top:auto;font-size:14px;font-weight:500;color:var(--lk);display:inline-flex;gap:6px}
+.pc-go i{font-style:normal;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pc-go i{transform:translate(2px,-2px)}
+.grid{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.pcard{flex:0 0 72%!important}.pcard h3{font-size:18px;margin-bottom:10px}.pcard .cb{padding:16px 18px 18px}}
+
 .brand{white-space:nowrap}
 .mb{display:none;width:36px;height:36px;border:0;background:transparent;color:var(--tx);border-radius:50%;cursor:pointer;place-items:center;-webkit-tap-highlight-color:transparent}
 .mb svg{width:20px;height:20px}
@@ -519,71 +529,26 @@ header.open .mb .x{display:block}
   <div class="w">
    <div class="sh rv"><span class="kick"><i>03</i>Progetti</span><h2>Lavori selezionati</h2></div>
    <div class="grid">
-
-    <article class="card rv">
-     <figure class="ph"><!-- <img src="img/pedaliera.jpg" alt="Pedaliera della vettura Formula Student"> --><figcaption><b>Immagine del progetto</b>img/pedaliera.jpg · 1600×1000</figcaption></figure>
-     <div class="cb">
-      <span class="meta">E-Team Squadra Corse · Formula Student</span>
-      <h3>Pedaliera e sistema di frenata d’emergenza</h3>
-      <dl class="cs">
-       <div><dt>Problema</dt><dd>Una vettura driverless deve potersi fermare da sola e in sicurezza: il regolamento richiede un sistema di frenata d’emergenza autonomo, integrato con la pedaliera.</dd></div>
-       <div><dt>Approccio</dt><dd>Pedaliera progettata in SOLIDWORKS e verificata in ANSYS Mechanical sotto i carichi di frenata d’emergenza; circuito pneumatico ASB/EBS a due bombole (300 e 150 bar) dimensionato in MATLAB.</dd></div>
-       <div><dt>Risultato</dt><dd class="todo">[Un numero o un fatto verificabile: massa, rigidezza, coefficiente di sicurezza, esito delle verifiche tecniche.]</dd></div>
-      </dl>
-      <ul class="tags"><li>SOLIDWORKS</li><li>ANSYS Mechanical</li><li>MATLAB</li></ul>
-     </div>
-    </article>
-
-    <article class="card rv" id="card-ogiva">
-     <figure class="ph">
-      <img id="ogiva-img" src="img/ogiva-cad.png" loading="lazy" decoding="async" alt="Modello CAD dell'ogiva in composito e punta in Onyx">
-      <video id="ogiva-vid" src="img/lancio-euroc.mp4" poster="img/ogiva-cad.png" preload="none" muted loop playsinline controls hidden></video>
-      <div class="media-sw" role="group" aria-label="Vista progetto ogiva">
-       <button type="button" class="on" data-view="img">Render CAD</button>
-       <button type="button" data-view="vid">Lancio EuRoC</button>
-      </div>
-      <figcaption><b>Immagine del progetto</b>img/ogiva-cad.png</figcaption>
-     </figure>
-     <div class="cb">
-      <span class="meta">StarPi University Rocketry Team · EuRoC</span>
-      <h3>Ogiva in composito</h3>
-      <dl class="cs">
-       <div><dt>Problema</dt><dd>La punta dell’ogiva è stampata in PA12 caricato fibra di carbonio (Onyx): bisogna verificare che il materiale regga temperature e carichi del volo.</dd></div>
-       <div><dt>Approccio</dt><dd>Simulazione in ANSYS del flusso a Mach 0,9 e del riscaldamento della punta (CFD e analisi termica); verifica di rigidezza, interfacce di giunzione e tolleranze per l’European Rocketry Challenge.</dd></div>
-       <div><dt>Risultato</dt><dd class="todo">[Un numero o un fatto verificabile: temperatura massima, margine sul materiale, esito del lancio.]</dd></div>
-      </dl>
-      <ul class="tags"><li>ANSYS Fluent</li><li>Analisi termica</li><li>PA12-CF</li></ul>
-     </div>
-    </article>
-
-    <article class="card rv">
-     <figure class="ph"><!-- <img src="img/aeropod.jpg" alt="Prototipo AeroPod"> --><figcaption><b>Immagine del progetto</b>img/aeropod.jpg · 1600×1000</figcaption></figure>
-     <div class="cb">
-      <span class="meta">Progetto personale · Aerodinamica applicata</span>
-      <h3>AeroPod, stima della resistenza su strada</h3>
-      <dl class="cs">
-       <div><dt>Problema</dt><dd>Misurare la resistenza aerodinamica di un ciclista o di un veicolo di solito richiede una galleria del vento.</dd></div>
-       <div><dt>Approccio</dt><dd>Prototipo con tubo di Pitot e trasduttori di pressione differenziale; modello fisico per stimare il CdA in tempo reale, con post-processing in MATLAB.</dd></div>
-       <div><dt>Risultato</dt><dd class="todo">[Un numero o un fatto verificabile: errore della stima, confronto con un riferimento, prove svolte.]</dd></div>
-      </dl>
-      <ul class="tags"><li>Acquisizione dati</li><li>MATLAB</li></ul>
-     </div>
-    </article>
-
-    <article class="card rv">
-     <figure class="ph"><!-- <img src="img/tesi.jpg" alt="Risultati della tesi"> --><figcaption><b>Immagine del progetto</b>img/tesi.jpg · 1600×1000</figcaption></figure>
-     <div class="cb">
-      <span class="meta">Università di Pisa · Tesi triennale</span>
-      <h3>Elementi finiti per strutture monodimensionali</h3>
-      <dl class="cs">
-       <div><dt>Problema</dt><dd>Capire quando un modello agli elementi finiti descrive in modo esatto travi e longheroni aeronautici.</dd></div>
-       <div><dt>Approccio</dt><dd>Implementazione in MATLAB di elementi finiti per la trave di Eulero–Bernoulli e studio dell’esattezza nodale.</dd></div>
-       <div><dt>Risultato</dt><dd class="todo">[Un risultato verificabile: confronto con la soluzione esatta, errore ottenuto, esito della tesi.]</dd></div>
-      </dl>
-      <ul class="tags"><li>MATLAB</li><li>Metodo degli elementi finiti</li></ul>
-     </div>
-    </article>
-
+    <a class="card pcard rv" href="portfolio.html#p-cinture">
+     <figure class="ph"><img src="img/spallaccio-confronto.jpg" alt="Attacco cinture, pezzo nuovo e pezzo vecchio" loading="lazy" decoding="async"></figure>
+     <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Attacco cinture e antisub</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+    </a>
+    <a class="card pcard rv" href="portfolio.html#p-ogiva">
+     <figure class="ph"><img src="img/ogiva-render.jpg" alt="Ogiva in composito, render CAD" loading="lazy" decoding="async"></figure>
+     <div class="cb"><span class="meta">StarPi University Rocketry Team · EuRoC</span><h3>Ogiva in composito e corpo del razzo</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+    </a>
+    <a class="card pcard rv" href="portfolio.html#p-pedaliera">
+     <figure class="ph"><figcaption><b>Immagine</b>in arrivo</figcaption></figure>
+     <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Pedaliera e frenata d’emergenza</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+    </a>
+    <a class="card pcard rv" href="portfolio.html#p-aeropod">
+     <figure class="ph"><figcaption><b>Immagine</b>in arrivo</figcaption></figure>
+     <div class="cb"><span class="meta">Progetto personale</span><h3>AeroPod, resistenza su strada</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+    </a>
+    <a class="card pcard rv" href="portfolio.html#p-tesi">
+     <figure class="ph"><figcaption><b>Immagine</b>in arrivo</figcaption></figure>
+     <div class="cb"><span class="meta">Università di Pisa · Tesi triennale</span><h3>Elementi finiti per strutture monodimensionali</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+    </a>
    </div>
    <a class="pfl rv" href="portfolio.html">
     <span class="pfl-tx">

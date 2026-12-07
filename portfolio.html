@@ -576,6 +576,7 @@ header.open .mb .x{display:block}
  .mp a.nav-x{color:var(--lk)}
  .mp a.nav-x:after{content:" ↗";font-size:15px}
 }
+.pj{scroll-margin-top:84px}
 </style>
 </head>
 <body class="draft">
@@ -612,7 +613,7 @@ header.open .mb .x{display:block}
    <div class="grp rv"><div><span class="kick"><i>01</i>Squadre universitarie</span><h2>Squadre universitarie</h2></div><p>Progetti svolti in team, con regolamenti, scadenze e componenti che finiscono su un veicolo vero. Quelli di E-Team sono della stagione passata.</p></div>
    <!-- Per aggiungere un progetto, copia uno dei blocchi <article> qui sotto e cambia il numero -->
    <h3 class="grp-sub rv">E-Team Squadra Corse</h3>
-   <article class="pj rv">
+   <article class="pj rv" id="p-cinture">
     <div class="pj-top">
      <span class="no" aria-hidden="true">01</span>
      <div><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Attacco cinture e antisub</h3></div>
@@ -634,7 +635,7 @@ header.open .mb .x{display:block}
      <div class="pj-cmp"><figure><img src="img/spallaccio-confronto.jpg" alt="Attacco cinture: pezzo nuovo in alto, pezzo vecchio in basso" loading="lazy" decoding="async"><figcaption>Attacco cinture · pezzo nuovo (sopra) e pezzo vecchio (sotto)</figcaption></figure><figure><img src="img/antisub-confronto.jpg" alt="Antisub: pezzo dell’anno scorso in alto, di quest’anno in basso" loading="lazy" decoding="async"><figcaption>Antisub · anno scorso (sopra) e quest’anno (sotto)</figcaption></figure></div>
     </div>
    </article>
-   <article class="pj rv">
+   <article class="pj rv" id="p-pedaliera">
     <div class="pj-top">
      <span class="no" aria-hidden="true">02</span>
      <div><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Pedaliera e sistema di frenata d’emergenza</h3></div>
@@ -650,7 +651,7 @@ header.open .mb .x{display:block}
     <article class="mini rv"><figure class="ph"><img src="img/poggiatesta.jpg" alt="Poggiatesta nel modello CAD" loading="lazy" decoding="async"></figure><div><span class="meta">Ergonomia</span><h4>Poggiatesta</h4></div><ul><li>Spostato indietro su richiesta dei piloti.</li><li>Riprogettato rispetto all’anno scorso.</li></ul></article>
    </div>
    <h3 class="grp-sub rv">StarPi University Rocketry Team</h3>
-   <article class="pj rv">
+   <article class="pj rv" id="p-ogiva">
     <div class="pj-top">
      <span class="no" aria-hidden="true">03</span>
      <div><span class="meta">StarPi University Rocketry Team · EuRoC</span><h3>Ogiva in composito e corpo del razzo</h3></div>
@@ -680,7 +681,7 @@ header.open .mb .x{display:block}
  <section class="pf-sec" id="personali">
   <div class="w">
    <div class="grp rv"><div><span class="kick"><i>02</i>Personali e di studio</span><h2>Progetti personali e di studio</h2></div><p>Lavori nati da un’idea mia o da un corso, svolti dall’inizio alla fine.</p></div>
-   <article class="pj rv">
+   <article class="pj rv" id="p-aeropod">
     <div class="pj-top">
      <span class="no" aria-hidden="true">04</span>
      <div><span class="meta">Progetto personale</span><h3>AeroPod, stima della resistenza su strada</h3></div>
@@ -693,7 +694,7 @@ header.open .mb .x{display:block}
      <div><h4>Risultato</h4><p class="todo">[Un numero o un fatto verificabile.]</p></div>
     </div>
    </article>
-   <article class="pj rv">
+   <article class="pj rv" id="p-tesi">
     <div class="pj-top">
      <span class="no" aria-hidden="true">05</span>
      <div><span class="meta">Università di Pisa · Tesi triennale</span><h3>Elementi finiti per strutture monodimensionali</h3></div>
