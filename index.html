@@ -409,6 +409,36 @@ header.open .mb .x{display:block}
  .mp a.nav-x{color:var(--lk)}
  .mp a.nav-x:after{content:" ↗";font-size:15px}
 }
+
+/* Widget: angolo d'attacco */
+.aoa{background:var(--tile);border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;max-width:1000px;margin:0 auto}
+.aoa-cv{position:relative;border-radius:18px;background:#0B0B0D;overflow:hidden;aspect-ratio:2/1}
+.aoa-cv svg{display:block;width:100%;height:100%}
+.aoa-cv .sl{fill:none;stroke:#FF9A55;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 11;opacity:.8;animation:aoaflow var(--sp,1.1s) linear infinite}
+.aoa-cv .sl.t{stroke:#FF5A3C;stroke-dasharray:2 6;animation-duration:.45s}
+@keyframes aoaflow{to{stroke-dashoffset:-28}}
+.aoa-cv .wing{fill:#F5F5F7;stroke:#FF9A55;stroke-width:1.5;transition:transform .12s linear}
+.aoa-cv .lift{stroke:#4ADE80;stroke-width:4;stroke-linecap:round;transition:all .12s linear}
+.aoa-cv .lifth{fill:#4ADE80;transition:all .12s linear}
+.aoa.st .aoa-cv{animation:aoashake .12s linear infinite}
+.aoa.st .lift,.aoa.st .lifth{stroke:#FF5A3C;fill:#FF5A3C}
+.aoa.sw .aoa-cv{box-shadow:0 0 0 2px #4ADE80,0 0 34px -4px rgba(74,222,128,.7)}
+@keyframes aoashake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}100%{transform:translate(0,0)}}
+.aoa-bd{position:absolute;left:12px;top:12px;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.1);color:#E8E8ED;transition:background .2s,color .2s}
+.aoa.sw .aoa-bd{background:#4ADE80;color:#052e16}
+.aoa.st .aoa-bd{background:#FF5A3C;color:#fff}
+.aoa-ct h3{font-size:24px;letter-spacing:-.015em;margin-bottom:6px}
+.aoa-ct>p{color:var(--mu);font-size:15px;line-height:1.5;margin-bottom:20px}
+.aoa-rd{display:flex;gap:22px;margin-bottom:14px}
+.aoa-rd b{display:block;font:600 30px/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.aoa-rd span{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);display:block;margin-top:6px}
+.aoa-bar{height:8px;border-radius:99px;background:var(--ph);overflow:hidden;margin-bottom:20px}
+.aoa-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--o400),var(--o600));transition:width .12s linear,background .2s}
+.aoa.st .aoa-bar i{background:#FF5A3C}
+.aoa input[type=range]{width:100%;accent-color:var(--ac);height:28px;cursor:pointer}
+.aoa-hint{font:500 12px/1.4 var(--mono);color:var(--mu2);margin-top:6px}
+@media(max-width:860px){.aoa{grid-template-columns:1fr;padding:18px;gap:18px;border-radius:22px}.aoa-ct h3{font-size:21px}.aoa-rd b{font-size:26px}.aoa-cv{aspect-ratio:3/2}.aoa-bd{font-size:9.5px;padding:6px 9px;left:8px;top:8px}}
+@media(prefers-reduced-motion:reduce){.aoa-cv .sl,.aoa.st .aoa-cv{animation:none}}
 </style>
 </head>
 <body class="draft">
@@ -584,6 +614,32 @@ header.open .mb .x{display:block}
   </div>
  </section>
 
+
+
+ <section class="sec" id="hangar">
+  <div class="w">
+   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Quanto puoi inclinare un’ala?</h2></div>
+   <div class="aoa rv" id="aoa">
+    <div class="aoa-cv">
+     <svg viewBox="0 0 600 300" role="img" aria-label="Profilo alare con linee di flusso, inclinabile con il cursore">
+      <g id="aoa-sl"></g>
+      <g id="aoa-wg"><path class="wing" id="aoa-wp" d=""/></g>
+      <line class="lift" id="aoa-ln" x1="235" y1="150" x2="235" y2="150"/>
+      <path class="lifth" id="aoa-hd" d="M0 0"/>
+     </svg>
+     <span class="aoa-bd" id="aoa-bd">Portanza in crescita</span>
+    </div>
+    <div class="aoa-ct">
+     <h3>Trova il punto di stallo</h3>
+     <p>Alza il muso e la portanza cresce, ma solo fino a un limite. Oltre l’angolo critico il flusso si stacca e l’ala smette di sostenere.</p>
+     <div class="aoa-rd"><div><b id="aoa-a">0°</b><span>Angolo d’attacco</span></div><div><b id="aoa-cl">0.25</b><span>CL</span></div><div><b id="aoa-bs">0.25</b><span>Record</span></div></div>
+     <div class="aoa-bar"><i id="aoa-bar"></i></div>
+     <input id="aoa-in" type="range" min="-4" max="24" step="0.5" value="0" aria-label="Angolo d’attacco in gradi">
+     <div class="aoa-hint" id="aoa-ht">Trascina il cursore ↔</div>
+    </div>
+   </div>
+  </div>
+ </section>
 
  <section class="sec alt ct" id="contatti">
   <div class="w c rv">
@@ -917,6 +973,48 @@ b.addEventListener('click',function(){set(!h.classList.contains('open'))});
 p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 window.addEventListener('resize',function(){if(innerWidth>860)set(false)});
+})();
+</script>
+<script>
+(function(){var root=document.getElementById('aoa');if(!root)return;
+var $=function(i){return document.getElementById(i)},inp=$('aoa-in'),sl=$('aoa-sl'),wg=$('aoa-wg'),wp=$('aoa-wp'),ln=$('aoa-ln'),hd=$('aoa-hd'),bd=$('aoa-bd'),ra=$('aoa-a'),rc=$('aoa-cl'),rb=$('aoa-bs'),bar=$('aoa-bar'),ht=$('aoa-ht');
+var NS='http://www.w3.org/2000/svg',best=0,was=false,sweetSeen=false,stSeen=false;
+/* profilo NACA 2412 */
+(function(){var c=260,x0=105,pts=[],m=.02,p=.4,t=.12,U=[],L=[];
+for(var i=0;i<=40;i++){var x=(1-Math.cos(i/40*Math.PI))/2;
+var yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x*x*x-.1036*x*x*x*x);
+var yc=x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)*(1-p))*((1-2*p)+2*p*x-x*x);
+U.push([x0+x*c,150-(yc+yt)*c]);L.push([x0+x*c,150-(yc-yt)*c])}
+var d='M'+U.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'L'+L.reverse().map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join('L')+'Z';
+wp.setAttribute('d',d)})();
+function cl(a){if(a<=14)return .25+.1*a;if(a<=17)return 1.65-(a-14)*.25;return .9-.015*(a-17)}
+function sg(x){return 1/(1+Math.exp(-x))}
+function streams(a,stall){var h='';
+for(var k=-4;k<=4;k++){var y0=150+k*26,d='',tur=stall&&k<=0;
+for(var x=0;x<=600;x+=10){var dx=x-235,t=44*Math.exp(-Math.pow(dx/130,2)),side=k<0?-1:1,
+dy=side*t/(Math.abs(k)*.9+.8);
+if(k===0)dy=-t*.9;
+dy+=a*1.5*sg((x-300)/40)-a*.45*(1-sg((x-200)/50));
+if(tur&&x>250){dy+=Math.sin(x*.11+k*2)*(x-250)/12*(Math.abs(k)<3?1:.5)}
+d+=(x?'L':'M')+x+' '+(y0+dy).toFixed(1)}
+h+='<path class="sl'+(tur?' t':'')+'" d="'+d+'"/>'}
+sl.innerHTML=h}
+function upd(){var a=parseFloat(inp.value),c=cl(a),stall=a>17,sweet=a>=13&&a<=15;
+wg.setAttribute('transform','rotate('+(-a)+' 235 150)');
+var L=Math.max(6,c*52);ln.setAttribute('x2',235);ln.setAttribute('y2',150-L);
+hd.setAttribute('d','M235 '+(150-L-12)+'L227 '+(150-L+2)+'L243 '+(150-L+2)+'Z');
+streams(a,stall);
+var sp=Math.max(.45,1.2-(c*.35));root.style.setProperty('--sp',sp+'s');
+ra.textContent=a.toFixed(1).replace(/\.0$/,'')+'°';rc.textContent=c.toFixed(2);
+if(c>best){best=c;rb.textContent=best.toFixed(2)}
+bar.style.width=Math.max(4,Math.min(100,c/1.7*100))+'%';
+root.classList.toggle('st',stall);root.classList.toggle('sw',sweet);
+bd.textContent=stall?'STALL! flusso staccato':sweet?'Sweet spot · portanza massima':a<0?'Portanza ridotta':'Portanza in crescita';
+if(stall&&!stSeen){stSeen=true;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}ht.textContent='Hai trovato lo stallo. Ora torna indietro e recupera l’ala.'}
+if(!stall&&stSeen&&a<12){stSeen=false;ht.textContent='Recuperato. Riesci a fermarti a 14–15° senza stallare?'}
+if(sweet&&!sweetSeen){sweetSeen=true;if(navigator.vibrate)try{navigator.vibrate(20)}catch(e){}ht.textContent='Ecco il massimo: un grado in più e si stalla.'}
+if(!sweet)sweetSeen=false}
+inp.addEventListener('input',upd);upd();
 })();
 </script>
 </body>
