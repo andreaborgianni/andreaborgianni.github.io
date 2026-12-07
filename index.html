@@ -458,6 +458,27 @@ header.open .mb .x{display:block}
 .rk-go:disabled{opacity:.4}
 .rk-res{color:#6B7280}.rk-res b{color:#E8EAF0}
 @media(max-width:860px){.rk-c h3{font-size:34px}.rk-rd b{font-size:21px}}
+
+.rk{max-width:880px}
+.rk-c h3{font-size:38px}
+@media(max-width:860px){
+ #hangar.sec{padding:44px 0}
+ #hangar .sh{margin-bottom:18px}
+ #hangar .sh p{font-size:15px}
+ .rk{padding:12px;gap:12px;border-radius:20px}
+ .rk-v{aspect-ratio:16/10;border-radius:14px}
+ .rk-bd{font-size:9px;padding:5px 8px;left:8px;top:8px}
+ .rk-tag{font-size:9.5px;margin-bottom:6px}
+ .rk-c{padding:0 4px 4px}
+ .rk-c h3{font-size:26px;margin-bottom:8px}
+ .rk-c>p{font-size:13px;line-height:1.45;margin-bottom:12px}
+ .rk-rd{gap:6px 14px;margin-bottom:12px}
+ .rk-rd b{font-size:18px}
+ .rk-rd span{font-size:9px;margin-top:4px}
+ .rk-fu{height:7px;margin-bottom:12px}
+ .rk-go{padding:13px 14px;font-size:12px;border-radius:10px}
+ .rk-res{font-size:11px;margin-top:8px;min-height:2.6em}
+}
 </style>
 </head>
 <body class="draft">
@@ -524,27 +545,6 @@ header.open .mb .x{display:block}
      <div class="rv"><dt>Strumenti</dt><dd>SOLIDWORKS, ANSYS, MATLAB<small>Mechanical e Fluent, Simulink</small></dd></div>
      <div class="rv"><dt>Team</dt><dd>Formula Student e razzi<small>E-Team Squadra Corse, StarPi Rocketry</small></dd></div>
     </dl>
-   </div>
-  </div>
- </section>
-
- <section class="sec" id="hangar">
-  <div class="w">
-   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Un minigioco dal mio lavoro con StarPi.</p></div>
-   <div class="rk rv" id="rk">
-    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
-    <div class="rk-c">
-     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
-     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore e rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
-     <div class="rk-rd">
-      <div><b id="rk-h">0</b><span>ALT · m</span></div>
-      <div><b id="rk-m">0.00</b><span>MACH</span></div>
-      <div><b id="rk-p">0</b><span>APO · prev</span></div>
-     </div>
-     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
-     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
-     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
-    </div>
    </div>
   </div>
  </section>
@@ -655,6 +655,27 @@ header.open .mb .x{display:block}
  </section>
 
 
+
+ <section class="sec" id="hangar">
+  <div class="w">
+   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Un minigioco dal mio lavoro con StarPi.</p></div>
+   <div class="rk rv" id="rk">
+    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
+    <div class="rk-c">
+     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
+     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore, rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
+     <div class="rk-rd">
+      <div><b id="rk-h">0</b><span>ALT · m</span></div>
+      <div><b id="rk-m">0.00</b><span>MACH</span></div>
+      <div><b id="rk-p">0</b><span>APO · prev</span></div>
+     </div>
+     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
+     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
+     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
+    </div>
+   </div>
+  </div>
+ </section>
 
  <section class="sec alt ct" id="contatti">
   <div class="w c rv">
