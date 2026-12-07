@@ -429,6 +429,35 @@ header.open .mb .x{display:block}
 .rk-res{font:500 12.5px/1.45 var(--mono);color:var(--mu2);margin-top:10px;min-height:2.9em}
 .rk-res b{color:var(--tx)}
 @media(max-width:860px){.rk{grid-template-columns:1fr;padding:16px;gap:16px;border-radius:22px}.rk-c h3{font-size:21px}.rk-rd b{font-size:23px}.rk-rd{gap:8px 18px}}
+
+/* Widget razzo: stile HUD */
+#hangar .sh p{color:var(--mu)}
+.rk{position:relative;background:radial-gradient(120% 90% at 85% 0%,rgba(245,122,31,.16),transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(56,189,248,.10),transparent 60%),#07080c;border:1px solid rgba(255,154,85,.22);box-shadow:0 0 0 1px rgba(255,255,255,.03) inset,0 30px 80px -40px rgba(245,122,31,.55);color:#E8EAF0;overflow:hidden}
+.rk:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,200,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,200,255,.05) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;-webkit-mask:radial-gradient(circle at 70% 40%,#000,transparent 75%);mask:radial-gradient(circle at 70% 40%,#000,transparent 75%)}
+.rk>*{position:relative}
+.rk-v{border:1px solid rgba(120,200,255,.18);box-shadow:0 0 30px -10px rgba(56,189,248,.35) inset}
+.rk-v:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.rk-v i.cr{position:absolute;width:16px;height:16px;border:2px solid #FF9A55;pointer-events:none;opacity:.85}
+.rk-v i.cr:nth-of-type(1){left:8px;bottom:8px;border-right:0;border-top:0}
+.rk-v i.cr:nth-of-type(2){right:8px;bottom:8px;border-left:0;border-top:0}
+.rk-v i.cr:nth-of-type(3){right:8px;top:8px;border-left:0;border-bottom:0}
+.rk-bd{background:rgba(10,14,22,.7);border:1px solid rgba(120,200,255,.3);color:#9FDBFF;backdrop-filter:blur(6px)}
+.rk-bd.ok{background:rgba(74,222,128,.18);border-color:#4ADE80;color:#4ADE80;box-shadow:0 0 18px rgba(74,222,128,.45)}
+.rk-bd.hot{background:rgba(245,122,31,.2);border-color:#FF9A55;color:#FFB783;box-shadow:0 0 18px rgba(245,122,31,.5)}
+.rk-tag{display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#7DD3FC;margin-bottom:10px}
+.rk-c h3{font:600 44px/1 var(--mono);letter-spacing:-.02em;color:#fff;text-shadow:0 0 24px rgba(245,122,31,.55);margin-bottom:12px}
+.rk-c>p{color:#9AA0AE}
+.rk-rd>div{border-left:2px solid rgba(255,154,85,.55);padding-left:10px}
+.rk-rd b{font:600 26px/1 var(--mono);color:#FFB783;text-shadow:0 0 14px rgba(245,122,31,.6)}
+.rk-rd span{color:#6B7280}
+.rk-fu{height:10px;background:rgba(255,255,255,.06);border-radius:3px;position:relative}
+.rk-fu i{border-radius:2px;background:linear-gradient(90deg,#E55B00,#FFB783);box-shadow:0 0 14px rgba(245,122,31,.7)}
+.rk-fu:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#07080c 9% 10%)}
+.rk-go{background:linear-gradient(90deg,#E55B00,#F57A1F);border-radius:12px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;font-size:13.5px;box-shadow:0 0 0 1px rgba(255,183,131,.4) inset,0 10px 30px -10px rgba(245,122,31,.8)}
+.rk-go.on{background:#FF9A55;box-shadow:0 0 0 1px #fff inset,0 0 40px rgba(245,122,31,.9)}
+.rk-go:disabled{opacity:.4}
+.rk-res{color:#6B7280}.rk-res b{color:#E8EAF0}
+@media(max-width:860px){.rk-c h3{font-size:34px}.rk-rd b{font-size:21px}}
 </style>
 </head>
 <body class="draft">
@@ -495,6 +524,27 @@ header.open .mb .x{display:block}
      <div class="rv"><dt>Strumenti</dt><dd>SOLIDWORKS, ANSYS, MATLAB<small>Mechanical e Fluent, Simulink</small></dd></div>
      <div class="rv"><dt>Team</dt><dd>Formula Student e razzi<small>E-Team Squadra Corse, StarPi Rocketry</small></dd></div>
     </dl>
+   </div>
+  </div>
+ </section>
+
+ <section class="sec" id="hangar">
+  <div class="w">
+   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Un minigioco dal mio lavoro con StarPi.</p></div>
+   <div class="rk rv" id="rk">
+    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
+    <div class="rk-c">
+     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
+     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore e rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
+     <div class="rk-rd">
+      <div><b id="rk-h">0</b><span>ALT · m</span></div>
+      <div><b id="rk-m">0.00</b><span>MACH</span></div>
+      <div><b id="rk-p">0</b><span>APO · prev</span></div>
+     </div>
+     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
+     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
+     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
+    </div>
    </div>
   </div>
  </section>
@@ -605,27 +655,6 @@ header.open .mb .x{display:block}
  </section>
 
 
-
- <section class="sec" id="hangar">
-  <div class="w">
-   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2></div>
-   <div class="rk rv" id="rk">
-    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
-    <div class="rk-c">
-     <h3>Obiettivo: 3.000 m</h3>
-     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore e rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
-     <div class="rk-rd">
-      <div><b id="rk-h">0</b><span>Quota (m)</span></div>
-      <div><b id="rk-m">0.00</b><span>Mach</span></div>
-      <div><b id="rk-p">0</b><span>Apogeo prev.</span></div>
-     </div>
-     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
-     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
-     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
-    </div>
-   </div>
-  </div>
- </section>
 
  <section class="sec alt ct" id="contatti">
   <div class="w c rv">
@@ -970,10 +999,13 @@ for(var i=0;i<70;i++)stars.push([Math.random(),Math.random(),Math.random()*1.4+.
 function size(){var r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);draw()}
 function pred(h0,v0){var hh=h0,vv=v0,d=.05;if(vv<=0)return hh;for(var k=0;k<2000&&vv>0;k++){vv+=(-G-C*vv*vv)*d;hh+=vv*d}return hh}
 function fmt(n){return Math.round(n).toLocaleString('it-IT')}
+function ppmG(){return H/700}
 function draw(){if(!W)return;
 var alt=Math.min(1,h/6000);
-var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgb('+Math.round(28-24*alt)+','+Math.round(46-40*alt)+','+Math.round(84-70*alt)+')');g.addColorStop(1,'rgb('+Math.round(120-110*alt)+','+Math.round(80-70*alt)+','+Math.round(60-50*alt)+')');
+var g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgb('+Math.round(8-6*alt)+','+Math.round(14-10*alt)+','+Math.round(30-22*alt)+')');g.addColorStop(.75,'rgb('+Math.round(14-10*alt)+','+Math.round(22-16*alt)+','+Math.round(44-34*alt)+')');g.addColorStop(1,'rgb('+Math.round(70-62*alt)+','+Math.round(34-28*alt)+','+Math.round(20-14*alt)+')');
 cx.fillStyle=g;cx.fillRect(0,0,W,H);
+/* griglia HUD */
+cx.strokeStyle='rgba(120,200,255,.07)';cx.lineWidth=1;var gs=32,off=(h*ppmG()*.6)%gs;for(var gx=0;gx<W;gx+=gs){cx.beginPath();cx.moveTo(gx+.5,0);cx.lineTo(gx+.5,H);cx.stroke()}for(var gy2=off-gs;gy2<H;gy2+=gs){cx.beginPath();cx.moveTo(0,gy2+.5);cx.lineTo(W,gy2+.5);cx.stroke()}
 var ry=H*.58,ppm=H/700;
 /* stelle in quota */
 cx.fillStyle='rgba(255,255,255,'+(.15+alt*.8)+')';
@@ -981,20 +1013,23 @@ stars.forEach(function(s){var y=((s[1]*H+h*ppm*.25*s[2])%H);cx.fillRect(s[0]*W,y
 /* scala quota */
 cx.font='500 10px ui-monospace,monospace';cx.textAlign='right';
 for(var m=Math.floor((h-ry/ppm)/250)*250;m<h+(H-ry)/ppm+250;m+=250){if(m<0)continue;var y=ry-(m-h)*ppm;
- var t=m===TGT;cx.strokeStyle=t?'rgba(74,222,128,.9)':'rgba(255,255,255,.12)';cx.lineWidth=t?2:1;cx.setLineDash(t?[6,5]:[]);
+ var t=m===TGT;cx.shadowBlur=t?12:0;cx.shadowColor='#4ADE80';cx.strokeStyle=t?'rgba(74,222,128,.95)':'rgba(125,211,252,.18)';cx.lineWidth=t?2:1;cx.setLineDash(t?[6,5]:[]);
  cx.beginPath();cx.moveTo(t?0:W-46,y);cx.lineTo(W,y);cx.stroke();
  cx.fillStyle=t?'#4ADE80':'rgba(255,255,255,.45)';if(m%500===0||t)cx.fillText(t?'OBIETTIVO 3.000 m':fmt(m),W-8,y-5)}
-cx.setLineDash([]);
+cx.setLineDash([]);cx.shadowBlur=0;
 /* suolo e rampa */
 var gy=ry+h*ppm+34;if(gy<H+40){cx.fillStyle='#1a120c';cx.fillRect(0,gy,W,H);cx.strokeStyle='#555';cx.lineWidth=3;cx.beginPath();cx.moveTo(W*.5+14,gy);cx.lineTo(W*.5+14,gy-90);cx.stroke()}
 /* scia */
-cx.lineCap='round';for(var k=0;k<trail.length;k++){var p=trail[k],yy=ry-(p[0]-h)*ppm+30;cx.fillStyle='rgba(220,220,230,'+(p[1]*.35)+')';cx.beginPath();cx.arc(W*.5+(p[2]),yy,4+(1-p[1])*14,0,7);cx.fill()}
+cx.lineCap='round';for(var k=0;k<trail.length;k++){var p=trail[k],yy=ry-(p[0]-h)*ppm+30;cx.fillStyle='rgba(255,'+Math.round(140+p[1]*80)+','+Math.round(80+p[1]*80)+','+(p[1]*.3)+')';cx.beginPath();cx.arc(W*.5+(p[2]),yy,4+(1-p[1])*14,0,7);cx.fill()}
 /* paracadute */
 var x=W*.5,y=ry;
 if(chute>0){cx.save();cx.globalAlpha=Math.min(1,chute);cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1;cx.beginPath();cx.moveTo(x,y-34);cx.lineTo(x-26,y-86);cx.moveTo(x,y-34);cx.lineTo(x+26,y-86);cx.stroke();
  cx.fillStyle='#F57A1F';cx.beginPath();cx.arc(x,y-86,28*Math.min(1,chute),Math.PI,0);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y-86,28*Math.min(1,chute),Math.PI*1.4,Math.PI*1.6);cx.lineTo(x,y-86);cx.fill();cx.restore()}
 /* fiamma */
-if(on){var fl=18+Math.random()*16;var fg=cx.createLinearGradient(0,y+22,0,y+22+fl);fg.addColorStop(0,'#fff6c0');fg.addColorStop(.4,'#FF9A55');fg.addColorStop(1,'rgba(229,91,0,0)');cx.fillStyle=fg;cx.beginPath();cx.moveTo(x-6,y+22);cx.lineTo(x,y+22+fl);cx.lineTo(x+6,y+22);cx.fill()}
+if(on){cx.shadowBlur=24;cx.shadowColor='#FF9A55';var fl=18+Math.random()*16;var fg=cx.createLinearGradient(0,y+22,0,y+22+fl);fg.addColorStop(0,'#fff6c0');fg.addColorStop(.4,'#FF9A55');fg.addColorStop(1,'rgba(229,91,0,0)');cx.fillStyle=fg;cx.beginPath();cx.moveTo(x-6,y+22);cx.lineTo(x,y+22+fl);cx.lineTo(x+6,y+22);cx.fill();cx.shadowBlur=0}
+/* mirino */
+cx.strokeStyle=on?'rgba(255,154,85,.9)':'rgba(125,211,252,.6)';cx.lineWidth=1.5;var bx=24,by=34;[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){cx.beginPath();cx.moveTo(x+q[0]*bx,y+q[1]*by-q[1]*8+ (q[1]<0?-4:4));cx.lineTo(x+q[0]*bx,y+q[1]*(by+(q[1]<0?4:-4)+0)+(q[1]<0?-4:4));cx.lineTo(x+q[0]*(bx-8),y+q[1]*by+(q[1]<0?-4:4));cx.stroke()});
+cx.fillStyle='rgba(125,211,252,.75)';cx.font='500 9px ui-monospace,monospace';cx.textAlign='left';cx.fillText('V '+Math.round(Math.abs(v))+' m/s',x+bx+6,y-6);cx.fillText('ALT '+Math.round(Math.max(0,h)),x+bx+6,y+6);
 /* razzo */
 cx.fillStyle='#EDEDF0';cx.fillRect(x-6,y-14,12,36);
 cx.fillStyle='#2a2a2e';cx.beginPath();cx.moveTo(x-6,y-14);cx.quadraticCurveTo(x-5,y-30,x,y-38);cx.quadraticCurveTo(x+5,y-30,x+6,y-14);cx.fill();
@@ -1021,7 +1056,7 @@ function finish(){var e=Math.round(apo-TGT),ae=Math.abs(e);if(best===null||ae<be
  go.disabled=true;go.textContent='Recupero col paracadute…'}
 function start(){if(st==='down')return;if(st==='done'||st==='ready'&&h>0){h=0;v=0;burn=0;trail=[];chute=0}
  if(st!=='up'){st='up';h=0;v=0;burn=0;trail=[];chute=0;res.textContent='Rilascia quando l’apogeo previsto tocca i 3.000 m.'}
- if(burn>=FUEL)return;on=true;go.classList.add('on');go.textContent='Motore acceso · rilascia per spegnere';
+ if(burn>=FUEL)return;on=true;go.classList.add('on');go.textContent='Motore acceso · rilascia';
  if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
 function stop(){if(!on)return;on=false;go.classList.remove('on');go.textContent='Motore spento';go.disabled=true}
 go.addEventListener('pointerdown',function(e){e.preventDefault();try{go.setPointerCapture(e.pointerId)}catch(x){}start()});
