@@ -548,7 +548,7 @@
        PORTA DEL COCKPIT E FINALE
        ----------------------------------------------------------------- */
     cockpit: {
-      locked: 'Porta blindata. Il display dice: «Conoscenza richiesta 100%».',
+      locked: 'Porta blindata: si apre quando la Conoscenza arriva al 100%.',
       lockedShort: 'Accesso negato',
       title: 'Benvenuto in cockpit, comandante.',
       text: 'Hai raccolto tutti i timbri e ora conosci il pilota di questo volo. Il prossimo progetto può essere il tuo: scrivimi e parliamone.',

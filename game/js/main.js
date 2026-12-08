@@ -235,7 +235,7 @@
     setSub('arrived');
     pa('landing');
     setTimeout(function () { updateSigns(); }, 3000);
-    if (knowledge() >= 100 && !G.doorOpen) setTimeout(unlockDoor, 2600);
+    if (knowledge() >= 100 && !G.doorOpen) setTimeout(unlockDoor, 1000);
   }
 
   /* ---------- segnali cinture ---------- */
@@ -366,7 +366,6 @@
   function objective() {
     var O = ST.objectives;
     if (G.doorOpen) return G.cockpit ? O.done : O.cockpit;
-    if (knowledge() >= 100) return 'Obiettivo: il comandante sta per atterrare, resta al tuo posto';
     if (!G.items.boarding) return O.start;
     if (!G.items.magazine) return O.magazine;
     if (!G.items.backpack) return O.backpack;
@@ -1017,9 +1016,8 @@
      ================================================================= */
   function onComplete() {
     if (G.doorOpen) return;
-    toast('🏁', 'Conoscenza al 100%: il comandante prepara l’atterraggio');
-    if (!S.onGround && PHASE_OF[S.sub] !== 'landing') setTimeout(function () { setPhase('landing'); }, 2500);
-    else if (S.onGround && (S.sub === 'gate' || S.sub === 'arrived')) setTimeout(unlockDoor, 1500);
+    unlockDoor();
+    if (!S.onGround && PHASE_OF[S.sub] !== 'landing') setTimeout(function () { setPhase('landing'); }, 6000);
   }
   function unlockDoor() {
     if (G.doorOpen) return;
@@ -1037,7 +1035,9 @@
     var door = doc.querySelector('[data-hot="cockpit"]');
     door.classList.remove('denied'); void door.offsetWidth; door.classList.add('denied');
     sfx.deny();
-    toast('🔒', ST.cockpit.locked + ' Ora sei al ' + knowledge() + '%.');
+    var k = knowledge();
+    if (k >= 100) { unlockDoor(); return; }
+    toast('🔒', ST.cockpit.locked + ' Ora sei al ' + k + '%.');
   }
   var CK = { alt: 37000, gs: 488, pitch: 2.4, bank: 0, onGround: false, phase: 'cruise', sub: 'cruise', progress: 0.97, distX: 0, flap: 0, gear: 0, spoiler: 0, turb: 0, wingFlex: 0, rwyX: null, shakeY: 0 };
   var ckViews = null;
@@ -1205,6 +1205,7 @@
       lastObj = '';
       updateHUD();
       if (G.doorOpen) doc.querySelector('[data-hot="cockpit"]').classList.add('unlocked');
+      else if (knowledge() >= 100) setTimeout(unlockDoor, 1200);
     }, reduce ? 50 : 750);
   }
   $('btnNew').addEventListener('click', function () { startGame(false); });
