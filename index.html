@@ -1197,7 +1197,7 @@ function hit(cxp,cyp){if(state===2)return;var r=sec.getBoundingClientRect(),x=cx
  var near=null;hits.forEach(function(h){if(Math.hypot(h.x-x,h.y-y)<R*.35)near=h});
  if(near){near.w+=.13;near.e=.9;near.x=near.x*.7+x*.3;near.y=near.y*.7+y*.3;hits.push(hits.splice(hits.indexOf(near),1)[0])}else hits.push({x:x,y:y,w:.13,e:.9});
  cyc++;pulse=1;field();var m=maxP();
- if(m>=1.05){state=2;var h=hits[hits.length-1];crack(h.x,h.y);sec.classList.remove('shk');void sec.offsetWidth;sec.classList.add('shk');if(navigator.vibrate)try{navigator.vibrate([40,30,80])}catch(e){}}
+ if(m>=1.05){state=2;var h=hits[hits.length-1];crack(h.x,h.y);try{window.cabinSnd&&cabinSnd.ap()}catch(x){}sec.classList.remove('shk');void sec.offsetWidth;sec.classList.add('shk');if(navigator.vibrate)try{navigator.vibrate([40,30,80])}catch(e){}}
  else if(m>.62){if(state===0&&navigator.vibrate)try{navigator.vibrate(25)}catch(e){}state=1}
  hudUp();kick()}
 sec.addEventListener('pointerdown',function(e){if(e.button!==0&&e.pointerType==='mouse')return;if(e.target.closest('a,button,.yd-hud'))return;hit(e.clientX,e.clientY)});
@@ -1213,7 +1213,7 @@ addEventListener('scroll',function(){requestAnimationFrame(spy)},{passive:true})
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(spy);spy()})();
 </script>
 <script>
-/* Suoni da cabina sintetizzati (nessun file): click d'interruttore, chime e "ding-dong" delle cinture */
+/* Suoni da cabina: chime PA e disinserimento autopilota (file in suoni/), click d'interruttore sintetizzato */
 (function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=null,last=0;
 function C(){if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();return ctx}
 function bell(f,t,vol,dur){var c=C(),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();
@@ -1225,12 +1225,16 @@ function click(t){var c=C(),n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,
  for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
  var s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=b;hp.type='bandpass';hp.frequency.value=2600;hp.Q.value=1.2;g.gain.value=.35;
  s.connect(hp).connect(g).connect(c.destination);s.start(t)}
+var A={},rm=matchMedia('(prefers-reduced-motion:reduce)');
+function play(k,vol){var a=A[k];if(!a){a=A[k]=new Audio('suoni/'+k+'.mp3');a.preload='auto'}var p=a.cloneNode();p.volume=vol;var r=p.play();if(r&&r.catch)r.catch(function(){})}
 var snd={
  sw:function(){click(C().currentTime)},
- ding:function(){var t=C().currentTime;click(t);bell(1175,t+.02,.07,1.1)},
- dong:function(){var t=C().currentTime;bell(880,t,.08,1.3);bell(698,t+.42,.08,1.6)}
+ ding:function(){play('chime-pa',.35)},
+ dong:function(){play('chime-pa',.45)},
+ ap:function(){play('autopilot-off',.3)}
 };
-var MAP=[['.tg,.mb,.yd-rp,.hs-dots,#hs','sw'],['.nsel a,.mp a:not(.nav-x),.fl-wp','ding'],['a.btn,nav a.nav-x,.mp a.nav-x,.pfl,.pcard,.rk-go','dong']];
+window.cabinSnd=snd;
+var MAP=[['.tg','ap'],['.mb,.yd-rp,.hs-dots,#hs','sw'],['.nsel a,.mp a:not(.nav-x),.fl-wp','ding'],['a.btn,nav a.nav-x,.mp a.nav-x,.pfl,.pcard,.rk-go','dong']];
 document.addEventListener('pointerdown',function(e){var now=performance.now();if(now-last<120)return;
  for(var i=0;i<MAP.length;i++){if(e.target.closest(MAP[i][0])){last=now;try{snd[MAP[i][1]]()}catch(x){}return}}},true);
 })();
