@@ -1234,7 +1234,7 @@ var snd={
  ap:function(){play('autopilot-off',.3)}
 };
 window.cabinSnd=snd;
-var MAP=[['.tg','ap'],['.mb,.yd-rp,.hs-dots,#hs','sw'],['.nsel a,.mp a:not(.nav-x),.fl-wp','ding'],['a.btn,nav a.nav-x,.mp a.nav-x,.pfl,.pcard,.rk-go','dong']];
+var MAP=[['.tg','ap'],['.mb,.yd-rp,.hs-dots,#hs','sw'],['.nsel a,.mp a:not(.nav-x),.fl-wp','ding'],['a.btn,nav a.nav-x,.mp a.nav-x,.pfl,.pcard','dong']];
 document.addEventListener('pointerdown',function(e){var now=performance.now();if(now-last<120)return;
  for(var i=0;i<MAP.length;i++){if(e.target.closest(MAP[i][0])){last=now;try{snd[MAP[i][1]]()}catch(x){}return}}},true);
 })();
