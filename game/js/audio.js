@@ -12,15 +12,15 @@
    Effetti: ding-dong di chiamata, segnale cinture, tendina, tavolino,
    timbro, oggetto trovato, successo, accesso negato, tuono, carrello,
    atterraggio, sobbalzi di turbolenza, porta del cockpit.
-   Voce: annunci del comandante e dell'equipaggio con Web Speech API.
+   Annunci: solo il ding-dong; il testo compare a schermo.
    ===================================================================== */
 (function () {
   'use strict';
 
   var A = {
     ctx: null, master: null, amb: null, sfx: null, nodes: {},
-    enabled: true, voice: true, speaking: false,
-    noise: {}, voices: [], queue: []
+    enabled: true,
+    noise: {}
   };
 
   function now() { return A.ctx.currentTime; }
@@ -119,7 +119,6 @@
     loop(A.noise.white, 0.97).connect(N.rainF);
 
     ramp(A.amb.gain, 0.85, 1.6);
-    loadVoices();
     document.addEventListener('visibilitychange', function () {
       if (!A.ctx) return;
       if (document.hidden) A.ctx.suspend(); else A.ctx.resume();
@@ -336,63 +335,21 @@
     }
   };
 
-  /* ---------------- voce (Web Speech API) ---------------- */
-  function loadVoices() {
-    if (!('speechSynthesis' in window)) return;
-    var pick = function () {
-      var all = window.speechSynthesis.getVoices() || [];
-      A.voices = all.filter(function (v) { return /^it/i.test(v.lang); });
-    };
-    pick();
-    if (window.speechSynthesis.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = pick;
-  }
-  function voiceFor(who) {
-    if (!A.voices.length) return null;
-    var male = /luca|diego|cosimo|giorgio|paolo|male|uomo/i, female = /alice|elsa|federica|paola|emma|isabella|female|donna/i;
-    var want = who === 'crew' ? female : male;
-    for (var i = 0; i < A.voices.length; i++) if (want.test(A.voices[i].name)) return A.voices[i];
-    return A.voices[who === 'crew' ? A.voices.length - 1 : 0];
-  }
-  function speak(text, who) {
-    if (!A.voice || !A.enabled || !('speechSynthesis' in window) || !text) return false;
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'it-IT';
-    var v = voiceFor(who); if (v) u.voice = v;
-    u.rate = who === 'crew' ? 1.03 : 0.97;
-    u.pitch = who === 'crew' ? 1.12 : 0.88;
-    u.volume = 0.95;
-    u.onstart = function () { A.speaking = true; if (A.ambDuck) ramp(A.ambDuck.gain, 0.5, 0.3); };
-    u.onend = u.onerror = function () { A.speaking = false; if (A.ambDuck) ramp(A.ambDuck.gain, 1, 0.6); };
-    window.speechSynthesis.speak(u);
-    return true;
-  }
-  /* annuncio: ding-dong, poi la voce del comandante */
-  function announce(text, who) {
-    SFX.dingDong();
-    if (!A.voice) return;
-    setTimeout(function () { speak(text, who || 'captain'); }, A.ctx ? 1500 : 0);
-  }
-  function stopVoice() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
+  /* ---------------- annunci: solo il ding-dong, il testo compare a schermo ---------------- */
+  function announce() { SFX.dingDong(); }
 
   function setEnabled(on) {
     A.enabled = !!on;
     if (A.master) ramp(A.master.gain, on ? 0.9 : 0, 0.15);
-    if (!on) stopVoice();
   }
-  function setVoice(on) { A.voice = !!on; if (!on) stopVoice(); }
 
   window.CabinAudio = {
     init: init,
     setFlight: setFlight,
     setEnabled: setEnabled,
-    setVoice: setVoice,
-    speak: speak,
     announce: announce,
-    stopVoice: stopVoice,
     sfx: SFX,
     get enabled() { return A.enabled; },
-    get voice() { return A.voice; },
-    get ready() { return !!A.ctx; },
-    get hasSpeech() { return 'speechSynthesis' in window; }
+    get ready() { return !!A.ctx; }
   };
 })();

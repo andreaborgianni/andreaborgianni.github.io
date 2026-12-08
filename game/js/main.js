@@ -34,7 +34,7 @@
     return {
       v: ST.meta.saveVersion, stamps: {}, items: {}, legs: {}, crew: {}, quiz: {}, quizDone: false,
       night: false, nightIdx: 0, doorOpen: false, cockpit: false, playMs: 0, callIdx: 0, bagSeen: {},
-      settings: settings || { sound: true, voice: true, auto: true, time: 'day', weather: 'clear' }
+      settings: settings || { sound: true, auto: true, time: 'day', weather: 'clear' }
     };
   }
   function load() {
@@ -89,7 +89,7 @@
   function pa(key) {
     var txt = ST.announcements[key];
     if (!txt) return;
-    if (AU) AU.announce(txt, 'captain');
+    if (AU) AU.announce();
     toast('📢', txt, 'pa');
   }
 
@@ -1106,14 +1106,12 @@
     $('hudSound').setAttribute('aria-pressed', on);
     $('optSound').checked = on;
   }
-  function setVoice(on) { G.settings.voice = on; save(); if (AU) AU.setVoice(on); $('optVoice').checked = on; }
   function openMenu() {
     var ph = S.phase;
     qsa('#segPhase button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === ph); });
     qsa('#segTime button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === G.settings.time); });
     qsa('#segWeather button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-v') === G.settings.weather); });
-    $('optSound').checked = G.settings.sound; $('optVoice').checked = G.settings.voice; $('optAuto').checked = G.settings.auto;
-    $('optVoice').disabled = !(AU && AU.hasSpeech);
+    $('optSound').checked = G.settings.sound; $('optAuto').checked = G.settings.auto;
     resetArm(false);
     openOv('ovMenu');
   }
@@ -1128,7 +1126,6 @@
   segHandler('segTime', function (v) { setTime(v); });
   segHandler('segWeather', function (v) { setWeather(v); });
   $('optSound').addEventListener('change', function () { setSound(this.checked); });
-  $('optVoice').addEventListener('change', function () { setVoice(this.checked); });
   $('optAuto').addEventListener('change', function () { G.settings.auto = this.checked; save(); });
   var resetArmed = 0;
   function resetArm(on) {
@@ -1183,7 +1180,7 @@
     if (!resume) {
       var keep = G.settings; G = blank(keep); lastK = 0; saveNow();
     }
-    setSound(audioOn); setVoice(audioOn && G.settings.voice !== false);
+    setSound(audioOn);
     var gate = $('screen-gate');
     gate.classList.add('leaving');
     setTimeout(function () {

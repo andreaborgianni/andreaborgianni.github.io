@@ -28,7 +28,7 @@ Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 │   ├── css/ui-game.css      HUD, passaporto, dialoghi, IFE, cockpit
 │   └── js/
 │       ├── story-data.js    Testi, timbri, dialoghi, quiz, oggetti
-│       ├── audio.js         Audio procedurale (Web Audio API) e voce (Web Speech API)
+│       ├── audio.js         Audio procedurale (Web Audio API)
 │       ├── sky-engine.js    Vista dal finestrino su Canvas 2D: ala, nuvole, meteo, giorno/notte
 │       └── main.js          Game loop, fasi del volo, salvataggio, finale in cockpit
 └── README.md
