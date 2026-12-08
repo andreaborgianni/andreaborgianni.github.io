@@ -71,7 +71,7 @@ body.time-night{
 }
 
 /* ---------- schermo cabina e palcoscenico ---------- */
-#screen-cabin{position:fixed;inset:0;overflow:hidden;background:var(--c-ink);isolation:isolate}
+#screen-cabin{position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--c-ink);isolation:isolate}
 #cabinShake{position:absolute;inset:0;will-change:transform}
 #cabinScene{
   --px:0;--py:0;
@@ -174,7 +174,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
     repeating-linear-gradient(90deg,var(--c-floor) 0 6px,color-mix(in srgb,var(--c-floor) 85%,#000) 6px 7px)}
 .aisle-path{position:absolute;left:48%;width:4%;top:66%;bottom:0;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
   background:repeating-linear-gradient(180deg,rgba(255,205,120,.9) 0 6px,transparent 6px 22px);opacity:.55}
-.time-night .aisle-path{opacity:1;filter:drop-shadow(0 0 4px #ffbd59)}
+.time-night .aisle-path{opacity:1;background:repeating-linear-gradient(180deg,rgba(255,215,140,1) 0 6px,transparent 6px 22px)}
 .aisle-side{clip-path:polygon(76% 24%,100% 0,100% 100%,76% 66%);
   background:linear-gradient(90deg,color-mix(in srgb,var(--c-wall2) 70%,var(--c-ink)),var(--c-wall1))}
 /* poggiatesta della colonna centrale che si allontanano verso prua */
@@ -249,7 +249,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
 .win-fog{opacity:var(--fog);background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(255,255,255,.55) 100%);transition:opacity 2s}
 .win-refl{background:
   linear-gradient(115deg,transparent 18%,rgba(255,255,255,.18) 24%,transparent 30%,transparent 62%,rgba(255,255,255,.08) 66%,transparent 70%);
-  mix-blend-mode:screen}
+}
 .win-breather{inset:auto !important;left:48% !important;bottom:7% !important;width:4%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:0 1px 0 rgba(255,255,255,.3)}
 .win-glass:hover{filter:brightness(1.05)}
 
@@ -287,7 +287,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
 #wNac stop:nth-child(3){stop-color:var(--w3)}
 .w-top{fill:url(#wTop)}
 .w-le{fill:none;stroke:color-mix(in srgb,var(--w1) 70%,#fff);stroke-width:.7;stroke-linecap:round;opacity:.9}
-.w-sheen{fill:#fff;opacity:.16;mix-blend-mode:screen}
+.w-sheen{fill:#fff;opacity:.14}
 .time-dusk .w-sheen,.time-golden .w-sheen{fill:#ffb36b;opacity:.32}
 .time-night .w-sheen{opacity:0}
 .w-spoilers path{fill:color-mix(in srgb,var(--w2) 85%,#000);stroke:rgba(0,0,0,.2);stroke-width:.15;transform-box:fill-box;transform-origin:0 100%;transition:transform .7s var(--ease)}
@@ -301,7 +301,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
 @keyframes fan{to{stroke-dashoffset:-3}}
 .phase-gate .w-fan{animation-duration:2.4s}
 .w-nav{fill:#ff3b30}
-.w-nav-glow{fill:#ff3b30;opacity:.12;filter:blur(1.4px)}
+.w-nav-glow{fill:url(#wNavGlow);opacity:.25}
 .time-night .w-nav-glow,.time-dusk .w-nav-glow{opacity:.55}
 .w-strobe{fill:#fff;opacity:0;animation:strobe 1.6s steps(1) infinite}
 .w-strobe-glow{opacity:0;animation:strobe 1.6s steps(1) infinite}
@@ -323,7 +323,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
 /* messaggi segreti tra le stelle, visibili solo di notte */
 .win-msg{inset:auto !important;left:8% !important;right:8% !important;top:13% !important;text-align:center;
   font:600 clamp(9px,1.05vw,15px)/1.45 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:#f4f6ff;
-  text-shadow:0 0 6px #b9c6ff,0 0 16px #6f86ff;opacity:0;transition:opacity 2.2s ease;filter:blur(.2px)}
+  text-shadow:0 0 6px #b9c6ff,0 0 16px #6f86ff;opacity:0;transition:opacity 2.2s ease}
 .time-night .win-msg.show{opacity:.95;animation:twinkle 4s ease-in-out infinite}
 body:not(.time-night) .win-msg{opacity:0 !important}
 @keyframes twinkle{50%{opacity:.6;letter-spacing:.31em}}
@@ -446,17 +446,19 @@ body.tray-open .tray-items{opacity:1;pointer-events:auto;transform:none;transiti
   background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.42) 100%)}
 .time-night .cab-light{background:radial-gradient(ellipse 85% 75% at 50% 50%,transparent 40%,rgba(0,0,10,.7) 100%)}
 .cab-door-light{position:absolute;right:0;top:0;width:40%;height:100%;pointer-events:none;z-index:2;
-  background:radial-gradient(ellipse 40% 50% at 66% 44%,rgba(255,226,170,.16),transparent 70%);mix-blend-mode:screen;opacity:.5}
+  background:radial-gradient(ellipse 40% 50% at 66% 44%,rgba(255,226,170,.12),transparent 70%);opacity:.5}
 .time-night .cab-door-light{opacity:1}
 .lightning{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;
-  background:radial-gradient(ellipse 50% 70% at 22% 45%,rgba(215,225,255,.75),rgba(200,210,255,.15) 60%,transparent 80%);mix-blend-mode:screen}
+  background:radial-gradient(ellipse 50% 70% at 22% 45%,rgba(215,225,255,.75),rgba(200,210,255,.15) 60%,transparent 80%)}
+.lightning.flash{mix-blend-mode:screen}
 .lightning.flash{animation:flash .6s ease-out}
 @keyframes flash{0%{opacity:0}8%{opacity:1}16%{opacity:.2}24%{opacity:.85}100%{opacity:0}}
 
 .reading-beam{position:absolute;left:50%;top:96px;width:min(52vw,640px);height:calc(100% - 96px);transform:translateX(-50%);pointer-events:none;z-index:3;
   clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);
   background:linear-gradient(180deg,rgba(255,236,190,.5),rgba(255,236,190,.12) 60%,rgba(255,236,190,0));
-  mix-blend-mode:screen;opacity:0;transition:opacity .35s}
+  opacity:0;transition:opacity .35s}
+body.reading-on .reading-beam{mix-blend-mode:screen}
 body.reading-on .reading-beam{opacity:1}
 body.reading-on.time-night .reading-beam{background:linear-gradient(180deg,rgba(255,230,170,.75),rgba(255,230,170,.2) 60%,rgba(255,230,170,0))}
 
@@ -558,3 +560,16 @@ body.vent-on .vent-flow{opacity:1}
   .tray-panel,body.tray-open .tray-panel{transition:transform .2s}
   .w-strobe,.w-strobe-glow{animation-duration:3s}
 }
+
+/* =====================================================================
+   AGGANCI PER main.js
+   ===================================================================== */
+/* vibrazioni e flessione dell'ala calcolate in JS (sincronizzate tra loro) */
+body.js-shake #cabinShake,body.js-shake .wing-flex{animation:none !important}
+/* pioggia sul vetro: canvas sopra l'ala */
+.win-rain{width:100%;height:100%;display:block}
+/* luce del sole o della luna che entra dal finestrino e cade su schienale e tavolino */
+.sunpatch{position:absolute;left:0;top:0;width:20%;height:34%;border-radius:50%/38%;pointer-events:none;z-index:4;
+  opacity:0;transform-origin:0 50%;will-change:transform,opacity}
+/* oscuramento della cabina con la tendina abbassata o nel temporale */
+.cab-light{box-shadow:inset 0 0 0 200vmax rgba(6,8,16,var(--dark,0))}

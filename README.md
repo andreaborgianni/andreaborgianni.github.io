@@ -5,7 +5,7 @@ Sito personale di **Andrea Borgianni**, studente di Ingegneria Aeronautica all�
 La home è un hub con due percorsi:
 
 1. **Sito professionale** (`professionale.html`): percorso, progetti, servizi e contatti.
-2. **Conoscimi attraverso un gioco** (`game/`): un’avventura punta e clicca a bordo di un Boeing 787. Il visitatore esplora la cabina, raccoglie 6 timbri sul passaporto e sblocca la cabina di pilotaggio.
+2. **Conoscimi attraverso un gioco** (`game/`): un’avventura punta e clicca a bordo di un Boeing 787. Il visitatore esplora la cabina, porta la barra **Conoscenza** al 100% raccogliendo oggetti, timbri, racconti e risposte del quiz; a quel punto l’aereo atterra e si apre la cabina di pilotaggio con i contatti.
 
 Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 
@@ -67,9 +67,13 @@ Importa il repository, scegli il preset **Other**, lascia vuoti build command e 
 
 Le foto vengono lette da `img/` nella radice, così sito e gioco usano gli stessi file.
 
+## Segnaposto da compilare
+
+In `game/js/story-data.js` alcuni testi contengono `[INSERISCI QUI ...]`. Finché restano così, il gioco non li mostra: usa un testo di riserva oppure salta la riga. Basta sostituirli con il testo vero e fare il push.
+
 ## Salvataggio dei progressi
 
-Il gioco salva in automatico nel `localStorage` del browser con la chiave `ab2026-save`: timbri, oggetti, dialoghi visti, risposte del quiz, impostazioni e sblocco del cockpit. L’hub legge la stessa chiave per mostrare "Riprendi il volo". Dal menu del gioco, **Ricomincia da capo** cancella il salvataggio.
+Il gioco salva in automatico nel `localStorage` del browser con la chiave `ab2026-save`: timbri, oggetti, dialoghi visti, risposte del quiz, impostazioni e sblocco del cockpit. L’hub legge la stessa chiave per mostrare "Riprendi il volo". Dal menu del gioco, **Reset progressi** (da confermare con un secondo clic) cancella il salvataggio.
 
 ## Accessibilità
 
