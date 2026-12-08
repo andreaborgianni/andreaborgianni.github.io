@@ -520,11 +520,11 @@ header.open .mb .x{display:block}
 /* Barra: voci con spia da cockpit (minimale) */
 .nsel{display:inline-flex;align-items:center;gap:22px}
 .nsel a{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding-top:1px;color:var(--mu);transition:color .25s}
-.nsel a:before{content:"";width:14px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--tx) 10%,transparent);transition:background .3s,box-shadow .3s}
+.nsel a:before{content:"";width:12px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--tx) 6%,transparent);transition:background .3s,box-shadow .3s}
 .nsel a:hover{color:var(--tx)}
-.nsel a:hover:before{background:color-mix(in srgb,var(--tx) 22%,transparent)}
-.nsel a.on{color:var(--tx)}
-.nsel a.on:before{background:#34D27B;box-shadow:0 0 5px rgba(52,210,123,.45)}
+.nsel a:hover:before{background:color-mix(in srgb,var(--tx) 14%,transparent)}
+.nsel a.on{color:color-mix(in srgb,var(--tx) 82%,var(--mu))}
+.nsel a.on:before{width:14px;background:var(--lk);opacity:.85;box-shadow:0 0 4px color-mix(in srgb,var(--lk) 40%,transparent)}
 .nsel-pl{display:none}
 @media(max-width:860px){.nsel{display:none}}
 </style>
