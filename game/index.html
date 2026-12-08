@@ -9,26 +9,36 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/cabin.css">
 <link rel="stylesheet" href="./css/ui-game.css">
 </head>
-<body class="state-gate">
+<body class="state-gate time-day wx-clear phase-gate">
 
 <!-- =====================================================================
      STRUTTURA DEL GIOCO
      #screen-gate     schermata d'imbarco (nuova partita / riprendi)
-     #screen-cabin    cabina esplorabile: finestrino, PSU, schienale con IFE,
-                      tavolino, tasca del sedile, cappelliera, galley, porta cockpit
-     #screen-cockpit  stanza segreta finale
-     Overlay:         dialoghi, passaporto, IFE a schermo intero, quiz,
-                      oggetto ispezionato, menu, notifiche
-     Gli id e gli attributi data-* sono letti da js/main.js.
+     #screen-cabin    cabina esplorabile: finestrino con tendina, ala, PSU,
+                      schienale con IFE, tasca, tavolino, cappelliera,
+                      corridoio con galley e porta del cockpit
+     #screen-cockpit  stanza segreta, si apre con Conoscenza al 100%
+     Classi di stato sul <body> (gestite da js/main.js):
+       state-gate | state-cabin | state-cockpit
+       time-dawn | time-day | time-golden | time-dusk | time-night
+       wx-clear | wx-cloudy | wx-storm
+       phase-gate | phase-takeoff | phase-cruise | phase-turbulence | phase-landing
+       turb-light | turb-strong      vibrazioni della cabina
+       tray-open                      tavolino aperto
+       reading-on | call-on | vent-on luci e comandi del PSU
+       hints-on                       evidenzia i punti interattivi
      ===================================================================== -->
 
 <!-- ================= IMBARCO ================= -->
 <section class="screen" id="screen-gate" aria-labelledby="gateTitle">
  <div class="gate-bg" aria-hidden="true">
-  <div class="gate-window"><canvas id="gateSky"></canvas></div>
+  <div class="gate-window"><canvas id="gateSky"></canvas><span class="gate-mullion"></span></div>
   <div class="gate-board">
    <div class="fids-row fids-head"><span>Volo</span><span>Destinazione</span><span>Gate</span><span>Stato</span></div>
    <div class="fids-row is-me"><span>AB2026</span><span>TUO PROGETTO</span><span>01</span><span class="blink">IMBARCO</span></div>
@@ -38,9 +48,9 @@
   </div>
  </div>
  <div class="gate-panel">
-  <p class="gate-kick">Gate 01 · Boeing 787-9 · Posto 1A</p>
+  <p class="gate-kick">Gate 01 · Boeing 787-9 · Posto 23A</p>
   <h1 id="gateTitle">Volo AB2026</h1>
-  <p class="gate-lead">Esplora la cabina, parla con l’equipaggio e raccogli <b>6 timbri</b> sul passaporto per scoprire chi è Andrea Borgianni. Con tutti i timbri si apre la porta della cabina di pilotaggio.</p>
+  <p class="gate-lead">Esplora la cabina, parla con l’equipaggio e porta la tua <b>Conoscenza</b> di Andrea al 100%. Ogni scoperta vale un timbro sul passaporto: con tutti e 6 si apre la porta della cabina di pilotaggio.</p>
   <div class="gate-actions">
    <button class="btn primary" id="btnNew" type="button">Imbarcati</button>
    <button class="btn ghost" id="btnContinue" type="button" hidden>Riprendi il volo <span id="continueInfo"></span></button>
@@ -55,83 +65,140 @@
  <div id="cabinShake">
   <div id="cabinScene">
 
-   <!-- parete e luce ambiente -->
-   <div class="cab-layer" id="layerWall" data-depth="0.15"><div class="wall"></div></div>
+   <!-- parete laterale, soffitto, cappelliera, luci d'atmosfera -->
+   <div class="cab-layer" id="layerWall" data-depth="0.15">
+    <div class="wall">
+     <span class="ceiling"></span>
+     <span class="sidewall"><i class="seam s1"></i><i class="seam s2"></i><i class="seam s3"></i></span>
+     <span class="dado"></span>
+     <span class="mood-strip"></span>
+    </div>
+    <button class="hot bin" type="button" data-hot="bin" aria-label="Cappelliera: apri lo zaino">
+     <span class="bin-door"><i class="bin-logo">AB</i></span><span class="bin-handle"></span>
+     <span class="hint">Cappelliera</span>
+    </button>
+   </div>
 
-   <!-- cappelliera (hotspot) -->
-   <button class="hot bin" type="button" data-hot="bin" aria-label="Cappelliera: apri lo zaino">
-    <span class="bin-door"></span><span class="bin-handle"></span>
-    <span class="hint">Cappelliera</span>
-   </button>
+   <!-- corridoio verso prua: galley, porta del cockpit, cartello EXIT -->
+   <div class="cab-layer" id="layerAisle" data-depth="0.25">
+    <div class="aisle">
+     <span class="aisle-ceil"><i class="aisle-led"></i></span>
+     <span class="aisle-floor"><i class="aisle-path"></i></span>
+     <span class="aisle-side"></span>
+     <span class="aisle-seats"><i></i><i></i><i></i><i></i></span>
+     <span class="bulkhead"></span>
+     <span class="exit-sign">EXIT</span>
+     <button class="hot galley" type="button" data-hot="galley" aria-label="Galley: parla con l’assistente di volo">
+      <span class="curtain-l"></span><span class="curtain-r"></span>
+      <span class="crew" aria-hidden="true"><i class="crew-head"></i><i class="crew-body"></i></span>
+      <span class="hint">Galley</span>
+     </button>
+     <button class="hot cockpit-door" type="button" data-hot="cockpit" aria-label="Porta della cabina di pilotaggio">
+      <span class="door-panel"><i class="door-peep"></i></span>
+      <span class="door-screen" id="doorScreen">0%</span>
+      <span class="door-keypad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="door-led" id="doorLed"></span>
+      <span class="hint">Cockpit</span>
+     </button>
+    </div>
+   </div>
 
-   <!-- finestrino 787 -->
+   <!-- finestrino 787 con tendina parasole, ala e messaggi notturni -->
    <div class="cab-layer" id="layerWindow" data-depth="0.35">
     <div class="win" id="win">
      <div class="win-frame"></div>
      <div class="win-bezel"></div>
      <button class="hot win-glass" type="button" data-hot="window" aria-label="Guarda fuori dal finestrino">
       <canvas id="sky"></canvas>
+      <svg class="wing" id="wing" viewBox="0 0 70 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+       <defs>
+        <linearGradient id="wTop" x1="0" y1="0" x2="0.35" y2="1">
+         <stop offset="0" stop-color="#eef1f5"/><stop offset=".55" stop-color="#c9d0d9"/><stop offset="1" stop-color="#8c96a3"/>
+        </linearGradient>
+        <linearGradient id="wLet" x1="0" y1="0" x2="1" y2="1">
+         <stop offset="0" stop-color="#3e5f8a"/><stop offset="1" stop-color="#1d324f"/>
+        </linearGradient>
+        <linearGradient id="wNac" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0" stop-color="#e9ecf0"/><stop offset=".6" stop-color="#a9b1bc"/><stop offset="1" stop-color="#5d6672"/>
+        </linearGradient>
+        <radialGradient id="wGlow"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+       </defs>
+       <g class="wing-flex">
+        <path class="w-engine-pylon" d="M58 88 L66 80 L71 82 L64 92 Z"/>
+        <ellipse class="w-nacelle" cx="66" cy="96" rx="11" ry="7.5"/>
+        <ellipse class="w-intake" cx="73" cy="95" rx="3.4" ry="6"/>
+        <path class="w-fan" d="M73 89.5 a3.3 5.8 0 0 1 0 11"/>
+        <path class="w-top" d="M82 83 L13 56.5 L7 59 L-14 95 L-14 112 L82 112 Z"/>
+        <path class="w-le" d="M82 83 L13 56.5"/>
+        <path class="w-sheen" d="M70 82 L20 62 L17 64 L62 86 Z"/>
+        <g class="w-spoilers"><path d="M30 79 L40 74.6 L41.5 76.2 L31.5 80.8 Z"/><path d="M42 74 L50 70.6 L51.3 72 L43.4 75.6 Z"/></g>
+        <path class="w-flap" d="M-14 97 L3 68 L7.6 69.6 L-9 101 Z"/>
+        <path class="w-aileron" d="M3.4 67.4 L6.6 61.6 L9.6 62.4 L7.8 68.6 Z"/>
+        <path class="w-winglet" d="M13 56.5 L11.4 42 L9.6 41.6 L7 59 Z"/>
+        <circle class="w-nav" cx="11" cy="56.8" r="0.9"/>
+        <circle class="w-nav-glow" cx="11" cy="56.8" r="5"/>
+        <circle class="w-strobe" cx="9.4" cy="43.4" r="0.8"/>
+        <circle class="w-strobe-glow" cx="9.4" cy="43.4" r="9" fill="url(#wGlow)"/>
+       </g>
+      </svg>
+      <span class="win-msg" id="winMsg"></span>
       <span class="win-fog" id="winFog"></span>
       <span class="win-dim" id="winDim"></span>
+      <span class="win-shade" id="winShade"><i class="shade-ribs"></i><i class="shade-grip"></i></span>
       <span class="win-refl"></span>
       <span class="win-breather"></span>
      </button>
-     <div class="ec" role="group" aria-label="Oscuramento elettrocromico">
-      <button type="button" id="ecDown" aria-label="Schiarisci il finestrino">−</button>
+     <div class="ec" role="group" aria-label="Tendina e oscuramento">
+      <button type="button" id="ecDown" aria-label="Alza la tendina">▲</button>
       <span class="ec-dots" id="ecDots"><i></i><i></i><i></i><i></i><i></i></span>
-      <button type="button" id="ecUp" aria-label="Oscura il finestrino">+</button>
+      <button type="button" id="ecUp" aria-label="Abbassa la tendina">▼</button>
      </div>
     </div>
    </div>
 
-   <!-- galley e porta del cockpit, a sinistra in fondo al corridoio -->
-   <div class="cab-layer" id="layerAisle" data-depth="0.25">
-    <button class="hot galley" type="button" data-hot="galley" aria-label="Galley: parla con l’assistente di volo">
-     <span class="curtain-l"></span><span class="curtain-r"></span>
-     <span class="crew" aria-hidden="true"></span>
-     <span class="hint">Galley</span>
-    </button>
-    <button class="hot cockpit-door" type="button" data-hot="cockpit" aria-label="Porta della cabina di pilotaggio">
-     <span class="door-panel"></span>
-     <span class="door-keypad" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-     <span class="door-led" id="doorLed"></span>
-     <span class="hint">Cockpit</span>
-    </button>
-   </div>
-
-   <!-- schienale davanti, schermo IFE, tasca, tavolino -->
+   <!-- schienale davanti: IFE, tavolino, tasca -->
    <div class="cab-layer" id="layerSeat" data-depth="0.6">
     <div class="seat">
-     <div class="seat-back"></div>
+     <div class="seat-back"><span class="seat-cover"><i>AB</i></span><span class="seat-seam"></span></div>
      <button class="hot ife-mini" type="button" data-hot="ife" aria-label="Schermo di intrattenimento">
       <span class="ife-mini-top"><b>AB2026</b> PSA → TUO</span>
       <span class="ife-mini-map"><canvas id="miniMap"></canvas></span>
+      <span class="ife-mini-bar"><i id="miniProgress"></i></span>
       <span class="hint">Schermo</span>
      </button>
-     <button class="hot pocket" type="button" data-hot="pocket" aria-label="Tasca del sedile: rivista di bordo">
-      <span class="pocket-mag"></span>
-      <span class="hint">Tasca</span>
-     </button>
      <button class="hot tray-latch" type="button" data-hot="tray" aria-label="Apri o chiudi il tavolino">
-      <span class="hint">Tavolino</span>
+      <i></i><span class="hint">Tavolino</span>
      </button>
      <div class="tray" id="tray">
-      <div class="tray-top"></div>
-      <div class="tray-items" id="trayItems">
-       <button class="hot item boarding" type="button" data-hot="boarding" aria-label="Carta d’imbarco">
-        <span class="bp-head"><b>BOARDING PASS</b><b>AB2026</b></span>
-        <span class="bp-name" id="bpName">BORGIANNI / ANDREA</span>
-        <span class="bp-route"><b>PSA</b><i>✈</i><b>TUO</b></span>
-       </button>
-       <button class="hot item passport-item" type="button" data-hot="passport" aria-label="Passaporto">
-        <span>PASSAPORTO</span>
-       </button>
-       <div class="item drink" id="drink" hidden>
-        <span class="cup"><span class="liquid" id="liquid"><i></i></span></span>
-        <span class="steam"><i></i><i></i><i></i></span>
-       </div>
+      <div class="tray-panel">
+       <span class="tray-face under"><i class="tray-label">Allacciare le cinture quando seduti</i></span>
+       <span class="tray-face top"><i class="tray-cup"></i></span>
       </div>
+      <span class="tray-arm l"></span><span class="tray-arm r"></span>
      </div>
+     <button class="hot pocket" type="button" data-hot="pocket" aria-label="Tasca del sedile: rivista di bordo">
+      <span class="pocket-mag"><b>IN VOLO</b><i>n. 26</i></span>
+      <span class="pocket-card"></span>
+      <span class="pocket-mesh"></span>
+      <span class="hint">Tasca</span>
+     </button>
+    </div>
+   </div>
+
+   <!-- oggetti sul tavolino aperto (fuori dal piano 3D per restare leggibili) -->
+   <div class="tray-items" id="trayItems">
+    <button class="hot item boarding" type="button" data-hot="boarding" aria-label="Carta d’imbarco">
+     <span class="bp-head"><b>BOARDING PASS</b><b>AB2026</b></span>
+     <span class="bp-name" id="bpName">BORGIANNI / ANDREA</span>
+     <span class="bp-route"><b>PSA</b><i>✈</i><b>TUO</b></span>
+     <span class="bp-seat">POSTO <b>23A</b> · GATE <b>01</b></span>
+    </button>
+    <button class="hot item passport-item" type="button" data-hot="passport" aria-label="Passaporto">
+     <span class="pi-emblem"></span><span>PASSAPORTO</span>
+    </button>
+    <div class="item drink" id="drink" hidden>
+     <span class="cup"><span class="liquid" id="liquid"><i></i></span></span>
+     <span class="steam"><i></i><i></i><i></i></span>
     </div>
    </div>
   </div>
@@ -139,18 +206,19 @@
   <!-- luci di cabina sopra la scena -->
   <div class="cab-light" id="cabLight" aria-hidden="true"></div>
   <div class="cab-door-light" aria-hidden="true"></div>
+  <div class="lightning" id="lightning" aria-hidden="true"></div>
   <div class="reading-beam" id="readBeam" aria-hidden="true"></div>
 
   <!-- PSU: pannello sopra il sedile -->
   <div class="psu" id="psu">
    <div class="psu-g">
-    <span class="psu-row">1 A</span>
-    <button class="psu-vent" id="psuVent" type="button" aria-label="Bocchetta dell’aria"><i></i></button>
-    <div class="vent-flow" id="ventFlow" aria-hidden="true"></div>
+    <span class="psu-row">23 A</span>
+    <button class="psu-vent" id="psuVent" type="button" aria-pressed="false" aria-label="Bocchetta dell’aria"><i></i></button>
+    <div class="vent-flow" id="ventFlow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
    </div>
    <div class="psu-g">
-    <span class="sign" id="signBelt" title="Allacciare le cinture"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="7" r="3.2" fill="#fff" stroke="none"/><path d="M11 30V18a5 5 0 0 1 10 0v12"/><path d="M6 22h20" stroke-width="2.6"/><rect x="13.5" y="19.6" width="5" height="4.8" rx="1" fill="#fff" stroke="none"/></svg></span>
-    <span class="sign on" id="signSmoke" title="Vietato fumare"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M7.5 7.5l17 17"/><rect x="7" y="17" width="15" height="3.6" fill="#fff" stroke="none"/></svg></span>
+    <span class="sign" id="signBelt" title="Allacciare le cinture"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="7" r="3.2" fill="currentColor" stroke="none"/><path d="M11 30V18a5 5 0 0 1 10 0v12"/><path d="M6 22h20" stroke-width="2.6"/><rect x="13.5" y="19.6" width="5" height="4.8" rx="1" fill="currentColor" stroke="none"/></svg></span>
+    <span class="sign on" id="signSmoke" title="Vietato fumare"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="12.5"/><path d="M7.5 7.5l17 17"/><rect x="7" y="17" width="15" height="3.6" fill="currentColor" stroke="none"/></svg></span>
    </div>
    <div class="psu-g">
     <button class="psu-btn" id="psuLight" type="button" aria-pressed="false" aria-label="Luce di lettura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
@@ -163,19 +231,26 @@
  <div class="hud" id="hud">
   <div class="hud-left">
    <button class="hud-btn" id="hudPassport" type="button" aria-label="Apri il passaporto">
-    <span class="hud-ico" aria-hidden="true">🛂</span>
+    <span class="hud-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M9 16h6"/></svg></span>
     <span class="hud-txt">Timbri <b id="stampCount">0</b>/6</span>
    </button>
    <button class="hud-btn" id="hudBag" type="button" aria-label="Apri l’inventario">
-    <span class="hud-ico" aria-hidden="true">🎒</span>
-    <span class="hud-txt">Oggetti <b id="itemCount">0</b></span>
+    <span class="hud-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"/></svg></span>
+    <span class="hud-txt">Oggetti <b id="itemCount">0</b>/5</span>
    </button>
   </div>
-  <div class="hud-obj" id="objective" aria-live="polite">Obiettivo: esplora la cabina</div>
+  <div class="hud-mid">
+   <div class="know" id="know" role="progressbar" aria-label="Conoscenza di Andrea" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="know-lbl">Conoscenza</span>
+    <span class="know-bar"><i class="know-fill" id="knowFill"></i><i class="know-ticks"></i></span>
+    <b class="know-pct" id="knowPct">0%</b>
+   </div>
+   <div class="hud-obj" id="objective" aria-live="polite">Obiettivo: esplora la cabina</div>
+  </div>
   <div class="hud-right">
    <span class="hud-phase" id="hudPhase">GATE · 0 ft</span>
-   <button class="hud-btn icon" id="hudSound" type="button" aria-pressed="true" aria-label="Audio"><span aria-hidden="true">🔊</span></button>
-   <button class="hud-btn icon" id="hudMenu" type="button" aria-label="Menu"><span aria-hidden="true">☰</span></button>
+   <button class="hud-btn icon" id="hudSound" type="button" aria-pressed="true" aria-label="Audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="snd-w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+   <button class="hud-btn icon" id="hudMenu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
  <div class="hint-toggle"><button type="button" id="hudHints" aria-pressed="false">Mostra punti interattivi</button></div>
@@ -183,14 +258,15 @@
 
 <!-- ================= COCKPIT (stanza segreta) ================= -->
 <section class="screen" id="screen-cockpit" aria-labelledby="cockpitTitle" hidden>
- <div class="ck-windshield"><canvas id="ckSky"></canvas><span class="ck-frame"></span></div>
+ <div class="ck-windshield"><canvas id="ckSky"></canvas><span class="ck-frame"></span><span class="ck-wiper"></span></div>
+ <div class="ck-glare" aria-hidden="true"><span>AB2026</span></div>
  <div class="ck-panel" aria-hidden="true">
   <div class="ck-display"><canvas id="ckPfd"></canvas></div>
   <div class="ck-display"><canvas id="ckNd"></canvas></div>
   <div class="ck-mcp"><span>SPD <b id="ckSpd">488</b></span><span>HDG <b>312</b></span><span>ALT <b id="ckAlt">37000</b></span><span class="ap">A/P</span></div>
  </div>
  <div class="ck-card">
-  <p class="ck-kick">Cabina di pilotaggio · accesso autorizzato</p>
+  <p class="ck-kick">Cabina di pilotaggio · Conoscenza 100%</p>
   <h2 id="cockpitTitle">Benvenuto in cockpit, comandante.</h2>
   <p id="ckText">Hai raccolto tutti i timbri. Ora conosci il pilota di questo volo: il prossimo progetto può essere il tuo.</p>
   <ul class="ck-stats" id="ckStats"></ul>
@@ -198,17 +274,22 @@
    <a class="btn primary" href="mailto:borgianni2003@gmail.com?subject=Volo%20AB2026%20-%20parliamo%20del%20mio%20progetto">Scrivi ad Andrea</a>
    <a class="btn ghost" href="../cv-andrea-borgianni.pdf" target="_blank" rel="noopener">Scarica il CV</a>
    <a class="btn ghost" href="https://www.linkedin.com/in/andrea-borgianni" target="_blank" rel="noopener">LinkedIn</a>
-   <a class="btn ghost" href="../professionale.html">Sito professionale</a>
+   <a class="btn ghost" href="../professionale.html">Sito personale</a>
   </div>
   <button class="ck-back" id="ckBack" type="button">← Torna in cabina</button>
+ </div>
+ <!-- apertura della porta blindata quando si entra -->
+ <div class="ck-intro" id="ckIntro" aria-hidden="true">
+  <span class="ck-door l"></span><span class="ck-door r"></span>
+  <p class="ck-access"><i></i>Accesso autorizzato</p>
  </div>
 </section>
 
 <!-- ================= OVERLAY ================= -->
 
-<!-- dialoghi con personaggi -->
+<!-- dialoghi con l'assistente di volo -->
 <div class="dialog" id="dialog" role="dialog" aria-modal="false" aria-labelledby="dlgName" hidden>
- <div class="dlg-portrait" id="dlgPortrait" aria-hidden="true"></div>
+ <div class="dlg-portrait" id="dlgPortrait" aria-hidden="true"><i class="pt-hair"></i><i class="pt-face"></i><i class="pt-hat"></i><i class="pt-scarf"></i></div>
  <div class="dlg-body">
   <p class="dlg-name" id="dlgName">Assistente di volo</p>
   <p class="dlg-text" id="dlgText"></p>
@@ -217,29 +298,34 @@
  <button class="dlg-next" id="dlgNext" type="button" aria-label="Continua">▸</button>
 </div>
 
-<!-- passaporto -->
+<!-- passaporto sfogliabile -->
 <div class="overlay" id="ovPassport" role="dialog" aria-modal="true" aria-labelledby="ppTitle" hidden>
  <div class="passport">
   <button class="ov-x" type="button" data-close aria-label="Chiudi">✕</button>
-  <div class="pp-page pp-left">
-   <p class="pp-kick">Repubblica Italiana · Passaporto</p>
-   <h2 id="ppTitle">Dati del titolare</h2>
-   <div class="pp-id">
-    <img src="../img/profilo-andrea.jpg" alt="Foto di Andrea Borgianni">
-    <dl>
-     <div><dt>Cognome</dt><dd>BORGIANNI</dd></div>
-     <div><dt>Nome</dt><dd>ANDREA</dd></div>
-     <div><dt>Professione</dt><dd>Studente di Ingegneria Aeronautica</dd></div>
-     <div><dt>Base</dt><dd>Pisa, Italia</dd></div>
-    </dl>
+  <div class="pp-book" id="ppBook">
+   <div class="pp-page pp-left">
+    <p class="pp-kick">Repubblica Italiana · Passaporto</p>
+    <h2 id="ppTitle">Dati del titolare</h2>
+    <div class="pp-id">
+     <img src="../img/profilo-andrea.jpg" alt="Foto di Andrea Borgianni">
+     <dl>
+      <div><dt>Cognome</dt><dd>BORGIANNI</dd></div>
+      <div><dt>Nome</dt><dd>ANDREA</dd></div>
+      <div><dt>Professione</dt><dd>Studente di Ingegneria Aeronautica</dd></div>
+      <div><dt>Base</dt><dd>Pisa, Italia</dd></div>
+     </dl>
+    </div>
+    <div class="pp-know"><span>Conoscenza</span><b id="ppKnow">0%</b></div>
+    <p class="pp-mrz">P&lt;ITABORGIANNI&lt;&lt;ANDREA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>AB2026PSA&lt;ENG&lt;&lt;CSWP&lt;&lt;FEM&lt;&lt;CAD&lt;&lt;&lt;</p>
    </div>
-   <p class="pp-mrz">P&lt;ITABORGIANNI&lt;&lt;ANDREA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>AB2026PSA&lt;ENG&lt;&lt;CSWP&lt;&lt;FEM&lt;&lt;CAD&lt;&lt;&lt;</p>
+   <!-- le pagine dei visti vengono generate da main.js dentro #ppLeaves:
+        ogni .pp-leaf ha due facce (.pp-front, .pp-back) e si gira con la classe .turned -->
+   <div class="pp-leaves" id="ppLeaves"></div>
   </div>
-  <div class="pp-page pp-right">
-   <p class="pp-kick">Visti · Visas</p>
-   <h2>Timbri di viaggio</h2>
-   <div class="pp-stamps" id="ppStamps"></div>
-   <p class="pp-note" id="ppNote"></p>
+  <div class="pp-nav">
+   <button type="button" id="ppPrev" aria-label="Pagina precedente">‹</button>
+   <span id="ppPage">Visti 1–2</span>
+   <button type="button" id="ppNext" aria-label="Pagina successiva">›</button>
   </div>
  </div>
 </div>
@@ -248,7 +334,7 @@
 <div class="overlay" id="ovBag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
  <div class="panel bag">
   <button class="ov-x" type="button" data-close aria-label="Chiudi">✕</button>
-  <p class="pn-kick">Zaino · posto 1A</p>
+  <p class="pn-kick">Zaino · posto 23A</p>
   <h2 id="bagTitle">Oggetti raccolti</h2>
   <div class="bag-grid" id="bagGrid"></div>
  </div>
@@ -272,6 +358,7 @@
 <div class="overlay" id="ovIfe" role="dialog" aria-modal="true" aria-label="Sistema di intrattenimento" hidden>
  <div class="ife">
   <button class="ov-x" type="button" data-close aria-label="Chiudi">✕</button>
+  <div class="ife-status"><span>AB2026 · PSA → TUO</span><span id="ifeClock">--:--</span></div>
   <nav class="ife-tabs" role="tablist">
    <button type="button" role="tab" data-tab="map" class="on">Mappa</button>
    <button type="button" role="tab" data-tab="cams">Telecamere</button>
@@ -281,15 +368,19 @@
   </nav>
   <div class="ife-body">
    <div class="ife-pane on" data-pane="map">
-    <canvas id="ifeMap"></canvas>
-    <div class="ife-tele" id="ifeTele">
-     <div><small>Altitudine</small><b id="tAlt">0 ft</b><i id="tAltM">0 m</i></div>
-     <div><small>Mach</small><b id="tMach">0.00</b></div>
-     <div><small>Velocità al suolo</small><b id="tGs">0 km/h</b></div>
-     <div><small>Vento in coda</small><b id="tWind">—</b></div>
-     <div><small>Temperatura esterna</small><b id="tOat">15 °C</b></div>
-     <div><small>Distanza rimanente</small><b id="tDist">1 240 km</b></div>
-    </div>
+    <div class="map-wrap"><canvas id="ifeMap"></canvas></div>
+    <aside class="map-side">
+     <div class="ife-tele" id="ifeTele">
+      <div><small>Altitudine</small><b id="tAlt">0 ft</b><i id="tAltM">0 m</i></div>
+      <div><small>Mach</small><b id="tMach">0.00</b></div>
+      <div><small>Velocità al suolo</small><b id="tGs">0 km/h</b></div>
+      <div><small>Vento in coda</small><b id="tWind">—</b></div>
+      <div><small>Temperatura esterna</small><b id="tOat">15 °C</b></div>
+      <div><small>Distanza rimanente</small><b id="tDist">—</b></div>
+     </div>
+     <h3 class="legs-title">Tappe della rotta</h3>
+     <ol class="ife-legs" id="ifeLegs"></ol>
+    </aside>
    </div>
    <div class="ife-pane" data-pane="cams">
     <canvas id="ifeCam"></canvas>
@@ -298,7 +389,7 @@
    </div>
    <div class="ife-pane" data-pane="service">
     <div class="svc-grid" id="svcGrid"></div>
-    <p class="svc-status" id="svcStatus">Ordina dal menu: il carrello arriverà al posto 1A.</p>
+    <p class="svc-status" id="svcStatus">Ordina dal menu: il carrello arriverà al posto 23A.</p>
    </div>
    <div class="ife-pane" data-pane="films">
     <div class="films" id="films"></div>
@@ -351,9 +442,9 @@
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <!-- animazione del timbro sul passaporto -->
-<div class="stamp-fx" id="stampFx" aria-hidden="true" hidden><span id="stampFxInk"></span></div>
+<div class="stamp-fx" id="stampFx" aria-hidden="true" hidden><span class="stamp big" id="stampFxInk"></span></div>
 
-<noscript><p class="nojs">Il gioco richiede JavaScript. Puoi visitare il <a href="../professionale.html">sito professionale</a>.</p></noscript>
+<noscript><p class="nojs">Il gioco richiede JavaScript. Puoi visitare il <a href="../professionale.html">sito personale</a>.</p></noscript>
 
 <script src="./js/story-data.js" defer></script>
 <script src="./js/audio.js" defer></script>
