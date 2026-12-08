@@ -358,10 +358,10 @@
        Personaggio di fantasia che racconta Andrea ai passeggeri.
        ----------------------------------------------------------------- */
     crew: {
-      name: 'Giulia',
+      name: '',
       role: 'Assistente di volo',
       greeting: [
-        'Buongiorno e benvenuto a bordo del volo AB2026! Io sono Giulia.',
+        'Buongiorno e benvenuto a bordo del volo AB2026! Sono l’assistente di volo di questa cabina.',
         'Il comandante oggi è un passeggero speciale: per conoscerlo esplora la cabina. Ogni scoperta vale un timbro sul passaporto.'
       ],
       greetingAgain: 'Bentornato in galley! Cosa ti racconto?',

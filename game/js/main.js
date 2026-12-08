@@ -373,7 +373,7 @@
     if (!G.items.headphones) return O.headphones;
     if (!G.crew.studi || ANEDDOTI.some(function (id) { return !G.crew[id]; })) return O.crew;
     if (count(G.quiz) < ST.quiz.length) return O.quiz;
-    if (!G.items.wings) return 'Obiettivo: passa in galley a ritirare il regalo di Giulia';
+    if (!G.items.wings) return 'Obiettivo: passa in galley a ritirare il regalo dell’assistente di volo';
     if (!G.night) return O.night;
     return O.map;
   }
@@ -575,7 +575,7 @@
     var p2 = '<p class="pp-kick">Visti · Visas</p><h2>Timbri di viaggio</h2>' + grid(st.slice(4)) +
       (G.doorOpen ? '<div class="pp-stamps" style="margin-top:18px">' + stampHTML({ code: 'CKPT', label: 'Cockpit', small: 'Accesso autorizzato', shape: 'rect', ink: '#1f9e55', r: -6 }, false) + '</div>' : '<p class="pp-note">Con tutti i timbri e la Conoscenza al 100% qui comparirà il visto del cockpit.</p>');
     var rows = [['Oggetti trovati', count(G.items) + ' / ' + ST.items.length], ['Tappe scoperte', count(G.legs) + ' / ' + ST.legs.length],
-      ['Quiz di bordo', count(G.quiz) + ' / ' + ST.quiz.length], ['Racconti di Giulia', ANEDDOTI.filter(function (id) { return G.crew[id]; }).length + ' / ' + ANEDDOTI.length],
+      ['Quiz di bordo', count(G.quiz) + ' / ' + ST.quiz.length], ['Racconti dell’equipaggio', ANEDDOTI.filter(function (id) { return G.crew[id]; }).length + ' / ' + ANEDDOTI.length],
       ['Messaggio tra le stelle', G.night ? 'trovato' : 'da trovare'], ['Conoscenza', knowledge() + '%']];
     var p3 = '<p class="pp-kick">Registro di volo</p><h2>Diario del passeggero</h2><div class="pp-id" style="grid-template-columns:1fr"><dl>' +
       rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl></div>';
@@ -650,7 +650,7 @@
     var d = $('dialog');
     DLG.open = true; DLG.lines = o.lines.filter(ST.isFilled); DLG.i = 0; DLG.choices = o.choices || null; DLG.after = o.after || null; DLG.onClose = o.onClose || DLG.onClose;
     if (!DLG.lines.length) DLG.lines = ['…'];
-    $('dlgName').textContent = o.name || (ST.crew.name + ' · ' + ST.crew.role);
+    $('dlgName').textContent = o.name || (ST.crew.name ? ST.crew.name + ' · ' + ST.crew.role : ST.crew.role);
     $('dlgPortrait').classList.toggle('andrea', o.portrait === 'andrea');
     d.hidden = false; body.classList.add('dlg-open');
     typeLine();
@@ -969,7 +969,7 @@
     if (QZ.i < 0) {
       var n = count(G.quiz);
       box.innerHTML = '<div class="quiz-end"><div class="score">' + n + '/' + ST.quiz.length + '</div><h3 class="quiz-q">Quiz completato!</h3><p>' +
-        (G.items.wings ? 'La spilla con le ali è già nel tuo zaino.' : 'Passa in galley: Giulia ha un regalo per te.') + '</p>' +
+        (G.items.wings ? 'La spilla con le ali è già nel tuo zaino.' : 'Passa in galley: l’assistente di volo ha un regalo per te.') + '</p>' +
         '<div class="quiz-actions" style="justify-content:center"><button type="button" class="btn ghost" data-qz="replay">Rivedi le domande</button>' +
         (G.items.wings ? '' : '<button type="button" class="btn primary" data-qz="galley">Vai in galley</button>') + '</div></div>';
       return;
@@ -984,7 +984,7 @@
     var c = e.target.closest('[data-qz]');
     if (c) {
       var what = c.getAttribute('data-qz');
-      if (what === 'next') { QZ.i = nextOpen(); if (QZ.i < 0) { G.quizDone = true; updateHUD(); toast('🪽', 'Quiz completato: Giulia ti aspetta in galley'); } renderQuiz(); }
+      if (what === 'next') { QZ.i = nextOpen(); if (QZ.i < 0) { G.quizDone = true; updateHUD(); toast('🪽', 'Quiz completato: l’assistente di volo ti aspetta in galley'); } renderQuiz(); }
       if (what === 'replay') { QZ.i = 0; renderReview(); }
       if (what === 'galley') { closeOv('ovIfe'); setTimeout(talkCrew, 300); }
       return;
