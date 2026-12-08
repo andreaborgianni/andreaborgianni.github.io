@@ -146,7 +146,7 @@
       e.preventDefault();
       var isGame = a.classList.contains('game');
       curtain.classList.toggle('game', isGame);
-      curtainTxt.textContent = isGame ? 'Imbarco in corso · volo AB2026' : 'Apertura del sito professionale';
+      curtainTxt.textContent = isGame ? 'Imbarco in corso · volo AB2026' : 'Apertura del sito personale';
       curtain.classList.add('on');
       setTimeout(function () { window.location.href = a.getAttribute('href'); }, 620);
     });
