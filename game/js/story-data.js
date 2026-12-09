@@ -37,7 +37,7 @@
       email: 'borgianni2003@gmail.com',
       linkedin: 'https://www.linkedin.com/in/andrea-borgianni',
       cv: '../cv-andrea-borgianni.pdf',
-      site: '../professionale.html',
+      site: '../index.html',
       portfolio: '../portfolio.html',
       saveKey: 'ab2026-save',
       saveVersion: 1

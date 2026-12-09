@@ -2,9 +2,9 @@
 
 Sito personale di **Andrea Borgianni**, studente di Ingegneria Aeronautica all’Università di Pisa.
 
-La home è un hub con due percorsi:
+La home è direttamente il sito personale; il gioco è nella barra in alto:
 
-1. **Sito professionale** (`professionale.html`): percorso, progetti, servizi e contatti.
+1. **Sito personale** (`index.html`, la pagina iniziale): percorso, progetti, servizi e contatti. Il gioco si apre dal link «Gioco» nella barra in alto.
 2. **Conoscimi attraverso un gioco** (`game/`): un’avventura punta e clicca a bordo di un Boeing 787. Il visitatore esplora la cabina, porta la barra **Conoscenza** al 100% raccogliendo oggetti, timbri, racconti e risposte del quiz; a quel punto l’aereo atterra e si apre la cabina di pilotaggio con i contatti.
 
 Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
@@ -13,10 +13,8 @@ Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 
 ```
 /
-├── index.html               Hub: "Ecco il mio sito personale" + 2 scelte
-├── css/hub.css              Stile dell'hub (dark, glassmorphism)
-├── js/hub.js                Cielo animato, parallasse, transizioni, lettura dei progressi del gioco
-├── professionale.html       Sito professionale (ex index.html)
+├── index.html               Sito personale (pagina iniziale)
+├── professionale.html       Rimanda a index.html (per i vecchi link)
 ├── portfolio.html           Portfolio di ingegneria
 ├── oltre-ingegneria.html    Video e altri lavori
 ├── cv-andrea-borgianni.pdf
@@ -40,7 +38,7 @@ Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 2. Su GitHub apri **Settings → Pages** e controlla che la sorgente sia **Deploy from a branch**, branch `main`, cartella `/ (root)`.
 3. Dopo uno o due minuti il sito è online su `https://andreaborgianni.github.io/`.
 
-Tutti i percorsi sono relativi (`./css/hub.css`, `./game/index.html`, `../img/...`), quindi il sito funziona anche in una sottocartella, su Vercel o aprendo i file in locale.
+Tutti i percorsi sono relativi (`./game/index.html`, `../img/...`), quindi il sito funziona anche in una sottocartella, su Vercel o aprendo i file in locale.
 
 ### Dominio personalizzato (borgianni.com)
 
@@ -58,8 +56,6 @@ Importa il repository, scegli il preset **Other**, lascia vuoti build command e 
 
 | Cosa | Dove |
 | --- | --- |
-| Testi e foto dell’hub | `index.html` |
-| Colori dell’hub | variabili in cima a `css/hub.css` |
 | Timbri, dialoghi, quiz, oggetti, pagine della rivista | `game/js/story-data.js` |
 | Rotta, quote e durata delle fasi del volo | costanti in cima a `game/js/main.js` |
 | Colori del cielo per ora del giorno | tabella `PALETTES` in `game/js/sky-engine.js` |
@@ -73,7 +69,7 @@ In `game/js/story-data.js` alcuni testi contengono `[INSERISCI QUI ...]`. Finch�
 
 ## Salvataggio dei progressi
 
-Il gioco salva in automatico nel `localStorage` del browser con la chiave `ab2026-save`: timbri, oggetti, dialoghi visti, risposte del quiz, impostazioni e sblocco del cockpit. L’hub legge la stessa chiave per mostrare "Riprendi il volo". Dal menu del gioco, **Reset progressi** (da confermare con un secondo clic) cancella il salvataggio.
+Il gioco salva in automatico nel `localStorage` del browser con la chiave `ab2026-save`: timbri, oggetti, dialoghi visti, risposte del quiz, impostazioni e sblocco del cockpit. Dal menu del gioco, **Reset progressi** (da confermare con un secondo clic) cancella il salvataggio.
 
 ## Accessibilità
 

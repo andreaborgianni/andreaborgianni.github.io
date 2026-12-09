@@ -1,6 +1,7 @@
 /* Dizionario del gioco: "frase italiana": [inglese, spagnolo, francese]. Quando sostituisci un [INSERISCI QUI ...] in story-data.js, aggiungi qui la stessa frase con le traduzioni. */
 window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "visita": ["visit", "visita", "visite"],
+"← Torna al sito": ["← Back to the website", "← Volver al sitio", "← Retour au site"],
 "Buon viaggio": ["Have a good trip", "Buen viaje", "Bon voyage"],
 "Questo passaporto si aggiorna da solo: ogni scoperta a bordo lascia un timbro. Il viaggio vero comincia quando scrivi ad Andrea.": ["This passport updates itself: every discovery on board leaves a stamp. The real journey begins when you write to Andrea.", "Este pasaporte se actualiza solo: cada descubrimiento a bordo deja un sello. El viaje de verdad empieza cuando escribes a Andrea.", "Ce passeport se met à jour tout seul : chaque découverte à bord laisse un tampon. Le vrai voyage commence quand tu écris à Andrea."],
 "visite": ["visits", "visitas", "visites"],
