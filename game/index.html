@@ -56,7 +56,8 @@
    <button class="btn ghost" id="btnContinue" type="button" hidden>Riprendi il volo <span id="continueInfo"></span></button>
   </div>
   <label class="gate-opt"><input type="checkbox" id="optAudio" checked> Audio di cabina</label>
-  <a class="gate-back" href="../index.html">← Torna alla scelta</a>
+  <div class="gate-foot"><a class="gate-back" href="../index.html">← Torna alla scelta</a><span class="gate-lang" data-lang-switch="up"></span></div>
+  <p class="gate-visits" data-visits hidden></p>
  </div>
 </section>
 
@@ -434,6 +435,7 @@
   <div class="menu-actions">
    <button class="btn ghost" id="btnReset" type="button">Reset progressi</button>
    <a class="btn ghost" href="../index.html">Esci dal gioco</a>
+   <span class="menu-lang" data-lang-switch="up"></span>
   </div>
  </div>
 </div>
@@ -447,8 +449,11 @@
 <noscript><p class="nojs">Il gioco richiede JavaScript. Puoi visitare il <a href="../professionale.html">sito personale</a>.</p></noscript>
 
 <script src="./js/story-data.js" defer></script>
+<script src="./i18n/game.js" defer></script>
+<script src="../js/i18n.js" defer></script>
 <script src="./js/audio.js" defer></script>
 <script src="./js/sky-engine.js" defer></script>
 <script src="./js/main.js" defer></script>
+<script src="../js/visits.js" defer></script>
 </body>
 </html>

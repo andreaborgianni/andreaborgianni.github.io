@@ -9,6 +9,8 @@
 (function () {
   'use strict';
 
+  var T = window.T || function (s) { return s; };
+  if (window.I18N && window.STORY && !window.STORY.__i18n) { window.I18N.deep(window.STORY); window.STORY.__i18n = true; }
   var ST = window.STORY, AU = window.CabinAudio, SKY = window.SkyEngine;
   if (!ST || !SKY) return;
   var K = ST.KNOWLEDGE;
@@ -82,8 +84,8 @@
 
   var PHASE_OF = { gate: 'gate', arrived: 'gate', taxi: 'takeoff', roll: 'takeoff', rotate: 'takeoff', climb: 'takeoff',
     cruise: 'cruise', turb: 'turbulence', descent: 'landing', approach: 'landing', flare: 'landing', rollout: 'landing', taxiIn: 'landing' };
-  var LABEL = { gate: 'GATE', arrived: 'ARRIVO', taxi: 'RULLAGGIO', roll: 'CORSA DI DECOLLO', rotate: 'ROTAZIONE', climb: 'SALITA',
-    cruise: 'CROCIERA', turb: 'TURBOLENZA', descent: 'DISCESA', approach: 'AVVICINAMENTO', flare: 'RICHIAMATA', rollout: 'ATTERRATO', taxiIn: 'RULLAGGIO' };
+  var LABEL = { gate: 'GATE', arrived: T('ARRIVO'), taxi: T('RULLAGGIO'), roll: T('CORSA DI DECOLLO'), rotate: T('ROTAZIONE'), climb: T('SALITA'),
+    cruise: T('CROCIERA'), turb: T('TURBOLENZA'), descent: T('DISCESA'), approach: T('AVVICINAMENTO'), flare: T('RICHIAMATA'), rollout: T('ATTERRATO'), taxiIn: T('RULLAGGIO') };
   var BELT_ON = { gate: 1, taxi: 1, roll: 1, rotate: 1, climb: 1, turb: 1, descent: 1, approach: 1, flare: 1, rollout: 1, taxiIn: 1 };
 
   function pa(key) {
@@ -372,7 +374,7 @@
     if (!G.items.headphones) return O.headphones;
     if (!G.crew.studi || ANEDDOTI.some(function (id) { return !G.crew[id]; })) return O.crew;
     if (count(G.quiz) < ST.quiz.length) return O.quiz;
-    if (!G.items.wings) return 'Obiettivo: passa in galley a ritirare il regalo dell’assistente di volo';
+    if (!G.items.wings) return T('Obiettivo: passa in galley a ritirare il regalo dell’assistente di volo');
     if (!G.night) return O.night;
     return O.map;
   }
@@ -400,7 +402,7 @@
     if (k > lastK) {
       bump($('know'));
       sfx.knowledge();
-      toast('✦', '+' + (k - lastK) + '% Conoscenza', 'know-t');
+      toast('✦', '+' + (k - lastK) + '% ' + T('Conoscenza'), 'know-t');
       if (k >= 100 && lastK < 100) setTimeout(onComplete, 1200);
     }
     lastK = k;
@@ -415,7 +417,7 @@
     if (gal) gal.classList.toggle('done', ANEDDOTI.every(function (id) { return G.crew[id]; }) && !!G.crew.studi);
     var door = doc.querySelector('[data-hot="cockpit"]');
     door.classList.toggle('unlocked', !!G.doorOpen);
-    if (G.doorOpen) { $('doorScreen').textContent = 'OPEN'; $('doorLed').title = 'Porta sbloccata'; }
+    if (G.doorOpen) { $('doorScreen').textContent = 'OPEN'; $('doorLed').title = T('Porta sbloccata'); }
     save();
   }
   function updatePhaseLabel() {
@@ -482,8 +484,8 @@
     $('insText').innerHTML = (p.tags && p.tags.length ? '<div class="tags">' + p.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
       p.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
     var nav = '';
-    if (INS.pages.length > 1) nav += '<button type="button" data-ins="-1" aria-label="Pagina precedente"' + (INS.i === 0 ? ' disabled' : '') + '>‹</button><span class="pg">' + (INS.i + 1) + ' / ' + INS.pages.length + '</span><button type="button" data-ins="1" aria-label="Pagina successiva"' + (INS.i === INS.pages.length - 1 ? ' disabled' : '') + '>›</button>';
-    if (p.link) nav += '<a class="btn ghost link" href="' + p.link + '" target="_blank" rel="noopener">' + (p.linkLabel || 'Apri nel portfolio') + ' ↗</a>';
+    if (INS.pages.length > 1) nav += '<button type="button" data-ins="-1" aria-label="' + T('Pagina precedente') + '"' + (INS.i === 0 ? ' disabled' : '') + '>‹</button><span class="pg">' + (INS.i + 1) + ' / ' + INS.pages.length + '</span><button type="button" data-ins="1" aria-label="' + T('Pagina successiva') + '"' + (INS.i === INS.pages.length - 1 ? ' disabled' : '') + '>›</button>';
+    if (p.link) nav += '<a class="btn ghost link" href="' + p.link + '" target="_blank" rel="noopener">' + (p.linkLabel || T('Apri nel portfolio')) + ' ↗</a>';
     $('insNav').innerHTML = nav;
     if (turn) {
       var box = doc.querySelector('.inspect');
@@ -513,7 +515,7 @@
     if (!G.items[id]) {
       G.items[id] = true;
       sfx.found();
-      toast(it.icon, 'Oggetto trovato: ' + it.name, 'stamp-t');
+      toast(it.icon, T('Oggetto trovato:') + ' ' + it.name, 'stamp-t');
       bump($('hudBag'));
       ST.legs.forEach(function (L) { if (L.unlock === 'item:' + id) queueLeg(L.id); });
       updateHUD();
@@ -533,7 +535,7 @@
     var s = ST.byId(ST.stamps, L.stamp);
     if (s) { G.stamps[s.id] = true; newStamps[s.id] = true; }
     stampFX(s, function () {
-      toast('🛂', 'Timbro: ' + (s ? s.label : L.title) + ' · tappa ' + L.wp + ' sulla mappa', 'stamp-t');
+      toast('🛂', T('Timbro: {s} · tappa {w} sulla mappa').replace('{s}', s ? s.label : L.title).replace('{w}', L.wp), 'stamp-t');
       bump($('hudPassport'));
       updateHUD();
       stampBusy = false;
@@ -567,18 +569,18 @@
   function ppPages() {
     var st = ST.stamps;
     function grid(list) {
-      return '<div class="pp-stamps">' + list.map(function (s) { return G.stamps[s.id] ? stampHTML(s, newStamps[s.id]) : '<div class="stamp empty">Da scoprire</div>'; }).join('') + '</div>';
+      return '<div class="pp-stamps">' + list.map(function (s) { return G.stamps[s.id] ? stampHTML(s, newStamps[s.id]) : '<div class="stamp empty">' + T('Da scoprire') + '</div>'; }).join('') + '</div>';
     }
     var nst = count(G.stamps);
-    var p1 = '<p class="pp-kick">Visti · Visas</p><h2>Timbri di viaggio</h2>' + grid(st.slice(0, 4)) + '<p class="pp-note">' + nst + ' di ' + st.length + ' timbri</p>';
-    var p2 = '<p class="pp-kick">Visti · Visas</p><h2>Timbri di viaggio</h2>' + grid(st.slice(4)) +
-      (G.doorOpen ? '<div class="pp-stamps" style="margin-top:18px">' + stampHTML({ code: 'CKPT', label: 'Cockpit', small: 'Accesso autorizzato', shape: 'rect', ink: '#1f9e55', r: -6 }, false) + '</div>' : '<p class="pp-note">Con tutti i timbri e la Conoscenza al 100% qui comparirà il visto del cockpit.</p>');
-    var rows = [['Oggetti trovati', count(G.items) + ' / ' + ST.items.length], ['Tappe scoperte', count(G.legs) + ' / ' + ST.legs.length],
-      ['Quiz di bordo', count(G.quiz) + ' / ' + ST.quiz.length], ['Racconti dell’equipaggio', ANEDDOTI.filter(function (id) { return G.crew[id]; }).length + ' / ' + ANEDDOTI.length],
-      ['Messaggio tra le stelle', G.night ? 'trovato' : 'da trovare'], ['Conoscenza', knowledge() + '%']];
-    var p3 = '<p class="pp-kick">Registro di volo</p><h2>Diario del passeggero</h2><div class="pp-id" style="grid-template-columns:1fr"><dl>' +
+    var p1 = '<p class="pp-kick">' + T('Visti · Visas') + '</p><h2>' + T('Timbri di viaggio') + '</h2>' + grid(st.slice(0, 4)) + '<p class="pp-note">' + T('{n} di {m} timbri').replace('{n}', nst).replace('{m}', st.length) + '</p>';
+    var p2 = '<p class="pp-kick">' + T('Visti · Visas') + '</p><h2>' + T('Timbri di viaggio') + '</h2>' + grid(st.slice(4)) +
+      (G.doorOpen ? '<div class="pp-stamps" style="margin-top:18px">' + stampHTML({ code: 'CKPT', label: 'Cockpit', small: T('Accesso autorizzato'), shape: 'rect', ink: '#1f9e55', r: -6 }, false) + '</div>' : '<p class="pp-note">' + T('Con tutti i timbri e la Conoscenza al 100% qui comparirà il visto del cockpit.') + '</p>');
+    var rows = [[T('Oggetti trovati'), count(G.items) + ' / ' + ST.items.length], [T('Tappe scoperte'), count(G.legs) + ' / ' + ST.legs.length],
+      [T('Quiz di bordo'), count(G.quiz) + ' / ' + ST.quiz.length], [T('Racconti dell’equipaggio'), ANEDDOTI.filter(function (id) { return G.crew[id]; }).length + ' / ' + ANEDDOTI.length],
+      [T('Messaggio tra le stelle'), G.night ? T('trovato') : T('da trovare')], [T('Conoscenza'), knowledge() + '%']];
+    var p3 = '<p class="pp-kick">' + T('Registro di volo') + '</p><h2>' + T('Diario del passeggero') + '</h2><div class="pp-id" style="grid-template-columns:1fr"><dl>' +
       rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl></div>';
-    var p4 = '<p class="pp-kick">Annotazioni</p><h2>Buon viaggio</h2><p style="font:500 14px/1.6 var(--sans);color:#4a4130">Questo passaporto si aggiorna da solo: ogni scoperta a bordo lascia un timbro. Il viaggio vero comincia quando scrivi ad Andrea.</p><p class="pp-note">' + ST.meta.email + '</p>';
+    var p4 = '<p class="pp-kick">' + T('Annotazioni') + '</p><h2>' + T('Buon viaggio') + '</h2><p style="font:500 14px/1.6 var(--sans);color:#4a4130">' + T('Questo passaporto si aggiorna da solo: ogni scoperta a bordo lascia un timbro. Il viaggio vero comincia quando scrivi ad Andrea.') + '</p><p class="pp-note">' + ST.meta.email + '</p>';
     return [p1, p2, p3, p4];
   }
   function openPassport() {
@@ -595,7 +597,7 @@
       PP.idx = clamp(PP.idx, 0, seq.length - 1);
       book.classList.toggle('show-id', PP.idx === 0);
       leaves.innerHTML = PP.idx === 0 ? '' : '<div class="pp-page pp-front' + (animate ? ' turn' : '') + '" style="position:absolute;inset:0">' + seq[PP.idx] + '</div>';
-      $('ppPage').textContent = 'Pagina ' + (PP.idx + 1) + ' di ' + seq.length;
+      $('ppPage').textContent = T('Pagina {n} di {m}').replace('{n}', PP.idx + 1).replace('{m}', seq.length);
       $('ppPrev').disabled = PP.idx === 0; $('ppNext').disabled = PP.idx === seq.length - 1;
       return;
     }
@@ -613,7 +615,7 @@
       lf.classList.toggle('turned', turned);
       lf.style.zIndex = turned ? (10 + i) : (10 + leafData.length - i);
     });
-    var labels = ['Visti 1–4', 'Visti 5–6 · Registro', 'Annotazioni'];
+    var labels = [T('Visti 1–4'), T('Visti 5–6 · Registro'), T('Annotazioni')];
     $('ppPage').textContent = labels[PP.idx];
     $('ppPrev').disabled = PP.idx === 0; $('ppNext').disabled = PP.idx === leafData.length;
   }
@@ -626,7 +628,7 @@
      ================================================================= */
   function openBag() {
     $('bagGrid').innerHTML = ST.items.map(function (it) {
-      if (!G.items[it.id]) return '<div class="bag-slot"><span><span class="ico" aria-hidden="true">?</span>Da trovare</span></div>';
+      if (!G.items[it.id]) return '<div class="bag-slot"><span><span class="ico" aria-hidden="true">?</span>' + T('Da trovare') + '</span></div>';
       var isNew = !G.bagSeen[it.id];
       return '<button type="button" class="bag-slot got' + (isNew ? ' new' : '') + '" data-item="' + it.id + '"><span><span class="ico" aria-hidden="true">' + it.icon + '</span>' + esc(it.name) + '</span></button>';
     }).join('');
@@ -704,9 +706,9 @@
   /* ---------- assistente di volo ---------- */
   function crewChoices() {
     var list = ST.crew.topics.map(function (t) { return { label: t.ask, seen: !!G.crew[t.id], fn: function () { sayTopic(t); } }; });
-    if (G.quizDone && !G.items.wings) list.unshift({ label: 'Hai un regalo per me?', fn: giveWings });
-    list.push({ label: 'Dammi un consiglio', fn: function () { showDialog({ lines: [ST.crew.hints[hintKey()]], choices: crewChoices() }); } });
-    list.push({ label: 'Grazie, a dopo', fn: closeDialog });
+    if (G.quizDone && !G.items.wings) list.unshift({ label: T('Hai un regalo per me?'), fn: giveWings });
+    list.push({ label: T('Dammi un consiglio'), fn: function () { showDialog({ lines: [ST.crew.hints[hintKey()]], choices: crewChoices() }); } });
+    list.push({ label: T('Grazie, a dopo'), fn: closeDialog });
     return list;
   }
   function sayTopic(t) {
@@ -772,7 +774,7 @@
     body.classList.toggle('tray-open', open);
     sfx.tray(open);
     if (open && pendingDrink) { var d = pendingDrink; pendingDrink = null; setTimeout(function () { serve(d); }, 900); }
-    if (!open && !G.items.boarding) toast('💡', 'Sul tavolino c’erano la carta d’imbarco e il passaporto');
+    if (!open && !G.items.boarding) toast('💡', T('Sul tavolino c’erano la carta d’imbarco e il passaporto'));
   }
   function serve(it) {
     var dr = $('drink');
@@ -830,7 +832,7 @@
   /* ---------- finestrino: messaggi notturni e descrizione ---------- */
   var msgTimer = 0;
   function windowClick() {
-    if (shade > 0.85) { toast('🪟', 'La tendina è abbassata: trascinala in su per guardare fuori'); return; }
+    if (shade > 0.85) { toast('🪟', T('La tendina è abbassata: trascinala in su per guardare fuori')); return; }
     var night = SKY.state.timeName === 'night';
     if (night) {
       var msgs = ST.nightMessages.filter(ST.isFilled);
@@ -840,16 +842,16 @@
       m.classList.remove('show'); void m.offsetWidth; m.classList.add('show');
       clearTimeout(msgTimer); msgTimer = setTimeout(function () { m.classList.remove('show'); }, 8000);
       sfx.knowledge();
-      if (!G.night) { G.night = true; toast('✨', 'Hai trovato un messaggio segreto tra le stelle'); }
+      if (!G.night) { G.night = true; toast('✨', T('Hai trovato un messaggio segreto tra le stelle')); }
       updateHUD();
       return;
     }
     var oat = Math.max(-56.5, 15 - 1.98 * S.alt / 1000);
     var lines = S.onGround
-      ? ['Il piazzale di ' + (S.progress >= 1 ? 'arrivo' : 'Pisa') + ' scorre lento. ' + (S.gs > 20 ? 'Si corre sulla pista.' : 'I carrelli dei bagagli fanno avanti e indietro.')]
-      : ['Fuori ci sono ' + Math.round(oat) + ' °C a ' + fmt(S.alt) + ' piedi.' + (SKY.state.weather === 'storm' ? ' Nuvole cariche di pioggia.' : ''),
-        'L’ala flette verso l’alto in volo: è il carico aerodinamico che la piega.',
-        'Di notte, da qui, le stelle raccontano altro.'];
+      ? [T(S.progress >= 1 ? 'Il piazzale di arrivo scorre lento.' : 'Il piazzale di Pisa scorre lento.') + ' ' + T(S.gs > 20 ? 'Si corre sulla pista.' : 'I carrelli dei bagagli fanno avanti e indietro.')]
+      : [T('Fuori ci sono {t} °C a {a} piedi.').replace('{t}', Math.round(oat)).replace('{a}', fmt(S.alt)) + (SKY.state.weather === 'storm' ? ' ' + T('Nuvole cariche di pioggia.') : ''),
+        T('L’ala flette verso l’alto in volo: è il carico aerodinamico che la piega.'),
+        T('Di notte, da qui, le stelle raccontano altro.')];
     toast('🪟', lines[(Math.random() * lines.length) | 0]);
   }
 
@@ -915,13 +917,13 @@
     $('ifeLegs').innerHTML = ST.legs.map(function (L) {
       var v = !!G.legs[L.id];
       return '<li class="' + (v ? 'visited' : 'locked') + (cur && cur.id === L.id ? ' current' : '') + '"><button type="button" data-leg="' + L.id + '"' + (v ? '' : ' aria-disabled="true"') + '>' +
-        '<span class="yr">' + esc(v ? ST.pick(L.year, L.yearFallback) : '') + '</span><span class="wp">' + L.wp + '</span><span class="tt">' + esc(v ? L.title : 'Tappa ' + L.wp) + '</span></button></li>';
+        '<span class="yr">' + esc(v ? ST.pick(L.year, L.yearFallback) : '') + '</span><span class="wp">' + L.wp + '</span><span class="tt">' + esc(v ? L.title : T('Tappa {w}').replace('{w}', L.wp)) + '</span></button></li>';
     }).join('');
   }
   $('ifeLegs').addEventListener('click', function (e) {
     var b = e.target.closest('[data-leg]'); if (!b) return;
     var L = ST.byId(ST.legs, b.getAttribute('data-leg'));
-    if (!G.legs[L.id]) { sfx.deny(); toast('🗺️', 'Tappa ' + L.wp + ': ancora da scoprire esplorando la cabina'); return; }
+    if (!G.legs[L.id]) { sfx.deny(); toast('🗺️', T('Tappa {w}: ancora da scoprire esplorando la cabina').replace('{w}', L.wp)); return; }
     IFE.selected = L.id;
     openInspect([legPage(L)]);
   });
@@ -949,14 +951,14 @@
 
   function renderFilms() {
     $('films').innerHTML = ST.films.map(function (f, i) {
-      return '<button type="button" class="film" data-film="' + i + '"><span class="th" style="background-image:url(\'' + f.img + '\')"></span>' + (f.wip ? '<span class="wip">In corso</span>' : '') +
+      return '<button type="button" class="film" data-film="' + i + '"><span class="th" style="background-image:url(\'' + f.img + '\')"></span>' + (f.wip ? '<span class="wip">' + T('In corso') + '</span>' : '') +
         '<span class="meta"><small>' + esc(f.team) + '</small><b>' + esc(f.title) + '</b></span></button>';
     }).join('');
   }
   $('films').addEventListener('click', function (e) {
     var b = e.target.closest('[data-film]'); if (!b) return;
     var f = ST.films[+b.getAttribute('data-film')];
-    openInspect([{ kicker: f.team, title: f.title, img: f.img, video: f.video, link: f.link, text: f.wip ? ['Progetto in corso: i risultati arriveranno a fine stagione.'] : ['Apri la scheda completa nel portfolio per foto, verifiche e risultati.'] }]);
+    openInspect([{ kicker: f.team, title: f.title, img: f.img, video: f.video, link: f.link, text: f.wip ? [T('Progetto in corso: i risultati arriveranno a fine stagione.')] : [T('Apri la scheda completa nel portfolio per foto, verifiche e risultati.')] }]);
   });
 
   /* ---------- quiz ---------- */
@@ -967,15 +969,15 @@
     if (QZ.i === null || G.quiz[QZ.i]) QZ.i = nextOpen();
     if (QZ.i < 0) {
       var n = count(G.quiz);
-      box.innerHTML = '<div class="quiz-end"><div class="score">' + n + '/' + ST.quiz.length + '</div><h3 class="quiz-q">Quiz completato!</h3><p>' +
-        (G.items.wings ? 'La spilla con le ali è già nel tuo zaino.' : 'Passa in galley: l’assistente di volo ha un regalo per te.') + '</p>' +
-        '<div class="quiz-actions" style="justify-content:center"><button type="button" class="btn ghost" data-qz="replay">Rivedi le domande</button>' +
-        (G.items.wings ? '' : '<button type="button" class="btn primary" data-qz="galley">Vai in galley</button>') + '</div></div>';
+      box.innerHTML = '<div class="quiz-end"><div class="score">' + n + '/' + ST.quiz.length + '</div><h3 class="quiz-q">' + T('Quiz completato!') + '</h3><p>' +
+        T(G.items.wings ? 'La spilla con le ali è già nel tuo zaino.' : 'Passa in galley: l’assistente di volo ha un regalo per te.') + '</p>' +
+        '<div class="quiz-actions" style="justify-content:center"><button type="button" class="btn ghost" data-qz="replay">' + T('Rivedi le domande') + '</button>' +
+        (G.items.wings ? '' : '<button type="button" class="btn primary" data-qz="galley">' + T('Vai in galley') + '</button>') + '</div></div>';
       return;
     }
     var q = ST.quiz[QZ.i];
     QZ.picked = {};
-    box.innerHTML = '<div class="quiz-top"><div class="quiz-dots">' + ST.quiz.map(function (x, i) { return '<i class="' + (G.quiz[i] ? 'ok' : i === QZ.i ? 'on' : '') + '"></i>'; }).join('') + '</div><span class="quiz-n">Domanda ' + (QZ.i + 1) + ' di ' + ST.quiz.length + '</span></div>' +
+    box.innerHTML = '<div class="quiz-top"><div class="quiz-dots">' + ST.quiz.map(function (x, i) { return '<i class="' + (G.quiz[i] ? 'ok' : i === QZ.i ? 'on' : '') + '"></i>'; }).join('') + '</div><span class="quiz-n">' + T('Domanda {n} di {m}').replace('{n}', QZ.i + 1).replace('{m}', ST.quiz.length) + '</span></div>' +
       '<h3 class="quiz-q">' + esc(q.q) + '</h3><div class="quiz-opts">' + q.options.map(function (o, i) { return '<button type="button" data-ans="' + i + '"><span class="k">' + 'ABCD'[i] + '</span>' + esc(o) + '</button>'; }).join('') + '</div><div id="quizFb"></div>';
   }
   $('quiz').addEventListener('click', function (e) {
@@ -983,7 +985,7 @@
     var c = e.target.closest('[data-qz]');
     if (c) {
       var what = c.getAttribute('data-qz');
-      if (what === 'next') { QZ.i = nextOpen(); if (QZ.i < 0) { G.quizDone = true; updateHUD(); toast('🪽', 'Quiz completato: l’assistente di volo ti aspetta in galley'); } renderQuiz(); }
+      if (what === 'next') { QZ.i = nextOpen(); if (QZ.i < 0) { G.quizDone = true; updateHUD(); toast('🪽', T('Quiz completato: l’assistente di volo ti aspetta in galley')); } renderQuiz(); }
       if (what === 'replay') { QZ.i = 0; renderReview(); }
       if (what === 'galley') { closeOv('ovIfe'); setTimeout(talkCrew, 300); }
       return;
@@ -996,17 +998,17 @@
       sfx.found();
       var first = !G.quiz[QZ.i];
       G.quiz[QZ.i] = true;
-      $('quizFb').innerHTML = '<p class="quiz-fb ok">' + esc(q.explain) + '</p><div class="quiz-actions"><button type="button" class="btn primary" data-qz="next">' + (nextOpen() < 0 ? 'Fine' : 'Avanti') + '</button></div>';
+      $('quizFb').innerHTML = '<p class="quiz-fb ok">' + esc(q.explain) + '</p><div class="quiz-actions"><button type="button" class="btn primary" data-qz="next">' + T(nextOpen() < 0 ? 'Fine' : 'Avanti') + '</button></div>';
       qsa('.quiz-dots i', $('quiz'))[QZ.i].className = 'ok';
       if (first) updateHUD();
       if (nextOpen() < 0) { G.quizDone = true; save(); }
     } else {
       a.classList.add('ko'); a.disabled = true; sfx.deny();
-      $('quizFb').innerHTML = '<p class="quiz-fb">Non proprio. Riprova con un’altra risposta.</p>';
+      $('quizFb').innerHTML = '<p class="quiz-fb">' + T('Non proprio. Riprova con un’altra risposta.') + '</p>';
     }
   });
   function renderReview() {
-    $('quiz').innerHTML = '<h3 class="quiz-q">Le risposte giuste</h3><div class="quiz-opts">' + ST.quiz.map(function (q) {
+    $('quiz').innerHTML = '<h3 class="quiz-q">' + T('Le risposte giuste') + '</h3><div class="quiz-opts">' + ST.quiz.map(function (q) {
       return '<button type="button" class="ok" disabled><span class="k">✓</span>' + esc(q.q) + ' · ' + esc(q.options[q.answer]) + '</button>';
     }).join('') + '</div>';
   }
@@ -1024,7 +1026,7 @@
     G.doorOpen = true;
     sfx.success();
     setTimeout(function () { pa('cockpitOpen'); }, 900);
-    toast('🔓', 'La porta del cockpit è aperta: vai in fondo al corridoio');
+    toast('🔓', T('La porta del cockpit è aperta: vai in fondo al corridoio'));
     var door = doc.querySelector('[data-hot="cockpit"]');
     door.classList.add('unlocked');
     updateHUD();
@@ -1037,7 +1039,7 @@
     sfx.deny();
     var k = knowledge();
     if (k >= 100) { unlockDoor(); return; }
-    toast('🔒', ST.cockpit.locked + ' Ora sei al ' + k + '%.');
+    toast('🔒', ST.cockpit.locked + ' ' + T('Ora sei al {k}%.').replace('{k}', k));
   }
   var CK = { alt: 37000, gs: 488, pitch: 2.4, bank: 0, onGround: false, phase: 'cruise', sub: 'cruise', progress: 0.97, distX: 0, flap: 0, gear: 0, spoiler: 0, turb: 0, wingFlex: 0, rwyX: null, shakeY: 0 };
   var ckViews = null;
@@ -1131,7 +1133,7 @@
   function resetArm(on) {
     var b = $('btnReset');
     clearTimeout(resetArmed);
-    b.textContent = on ? 'Conferma: cancella tutti i progressi' : 'Reset progressi';
+    b.textContent = T(on ? 'Conferma: cancella tutti i progressi' : 'Reset progressi');
     b.classList.toggle('primary', on); b.classList.toggle('ghost', !on);
     if (on) resetArmed = setTimeout(function () { resetArm(false); }, 4000);
     b.dataset.armed = on ? '1' : '';
@@ -1148,7 +1150,7 @@
   $('hudHints').addEventListener('click', function () {
     var on = !body.classList.contains('hints-on');
     body.classList.toggle('hints-on', on); this.setAttribute('aria-pressed', on);
-    this.textContent = on ? 'Nascondi punti interattivi' : 'Mostra punti interattivi';
+    this.textContent = T(on ? 'Nascondi punti interattivi' : 'Mostra punti interattivi');
   });
 
   /* =================================================================
@@ -1167,7 +1169,7 @@
     var k = knowledge();
     var has = k > 0 || count(G.items) > 0;
     $('btnContinue').hidden = !has;
-    if (has) { $('continueInfo').textContent = '· ' + k + '%'; $('btnNew').textContent = 'Nuovo volo'; $('btnNew').classList.replace('primary', 'ghost'); $('btnContinue').classList.replace('ghost', 'primary'); }
+    if (has) { $('continueInfo').textContent = '· ' + k + '%'; $('btnNew').textContent = T('Nuovo volo'); $('btnNew').classList.replace('primary', 'ghost'); $('btnContinue').classList.replace('ghost', 'primary'); }
     $('optAudio').checked = G.settings.sound;
     setTime(G.settings.time, true);
     setWeather(G.settings.weather, true);

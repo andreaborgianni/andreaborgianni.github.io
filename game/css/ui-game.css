@@ -564,3 +564,10 @@ body.dlg-open .hud-obj,body.dlg-open .hint-toggle{opacity:0;pointer-events:none}
   .ck-card{animation-delay:0s}
   .ife{animation:none}
 }
+
+/* Lingua e contatore visite */
+.gate-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.gate-foot .gate-back{margin-top:0}
+.gate-lang,.menu-lang{color:var(--ui-mu);--lsw-bg:#141a26;--lsw-tx:#f2f3f5}
+.menu-lang{margin-left:auto;align-self:center}
+.gate-visits{margin-top:14px;font-size:12px;letter-spacing:.04em;color:var(--ui-mu2);font-variant-numeric:tabular-nums}

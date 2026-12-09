@@ -81,3 +81,15 @@ Il gioco salva in automatico nel `localStorage` del browser con la chiave `ab202
 - Il pulsante "Mostra punti interattivi" evidenzia ciò che si può cliccare.
 - Con *riduci movimento* attivo nel sistema, parallasse, vibrazioni e animazioni continue si fermano.
 - Audio e voce partono solo dopo un clic e si spengono dal menu.
+
+## Lingue (italiano, inglese, spagnolo, francese)
+
+Il pulsante con il globo (in alto nelle pagine, nel menu su telefono e al gate del gioco) cambia lingua; la scelta resta salvata nel browser. Al primo accesso il sito usa la lingua del browser, e l’inglese se non è una delle quattro.
+
+- I testi restano scritti in italiano nelle pagine. Le traduzioni stanno in due dizionari: `i18n/site.js` (sito) e `game/i18n/game.js` (gioco). Ogni voce è `"frase italiana": ["inglese", "spagnolo", "francese"]`.
+- Se cambi una frase italiana, cambia anche la sua chiave nel dizionario, altrimenti nelle altre lingue resta in italiano.
+- Quando sostituisci un `[INSERISCI QUI …]` in `game/js/story-data.js`, aggiungi la tua frase al dizionario del gioco con le tre traduzioni.
+
+## Contatore delle visite
+
+`js/visits.js` conta una visita per sessione con il servizio gratuito CountAPI (countapi.mileshilliard.com, chiave `andreaborgianni-github-io-visite`) e mostra il totale in fondo alle pagine. Se il servizio non risponde, il numero resta nascosto.

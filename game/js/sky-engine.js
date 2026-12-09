@@ -1045,7 +1045,7 @@
       CITIES.forEach(function (ct) {
         var q = P(ct[1], ct[2]);
         x.fillStyle = 'rgba(160,190,220,.55)'; x.beginPath(); x.arc(q[0], q[1], 1.8 * dpr, 0, TAU); x.fill();
-        x.fillText(ct[0], q[0] + 5 * dpr, q[1] + 3 * dpr);
+        x.fillText((window.T || String)(ct[0]), q[0] + 5 * dpr, q[1] + 3 * dpr);
       });
     }
     var A = P(from.lat, from.lon), B = P(to.lat, to.lon);
@@ -1082,7 +1082,7 @@
     if (o.mini) return;
     var tz = E.pal.sunElev;
     x.fillStyle = 'rgba(160,190,220,.6)';
-    x.fillText(tz < -6 ? 'Notte sulla rotta' : tz < 12 ? 'Sole basso sull’orizzonte' : 'Giorno sulla rotta', 12 * dpr, H - 12 * dpr);
+    x.fillText((window.T || String)(tz < -6 ? 'Notte sulla rotta' : tz < 12 ? 'Sole basso sull’orizzonte' : 'Giorno sulla rotta'), 12 * dpr, H - 12 * dpr);
   }
 
   /* ------------------------------------------------------------------

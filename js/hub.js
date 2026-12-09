@@ -8,6 +8,7 @@
    ===================================================================== */
 (function () {
   'use strict';
+  var T = window.T || function (s) { return s; };
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var root = document.documentElement;
@@ -146,7 +147,7 @@
       e.preventDefault();
       var isGame = a.classList.contains('game');
       curtain.classList.toggle('game', isGame);
-      curtainTxt.textContent = isGame ? 'Imbarco in corso · volo AB2026' : 'Apertura del sito personale';
+      curtainTxt.textContent = isGame ? T('Imbarco in corso · volo AB2026') : T('Apertura del sito personale');
       curtain.classList.add('on');
       setTimeout(function () { window.location.href = a.getAttribute('href'); }, 620);
     });
@@ -163,13 +164,13 @@
       var info = document.getElementById('saveInfo');
       var go = document.querySelector('.card.game .go');
       if (save && save.cockpit) {
-        info.textContent = 'Cockpit sbloccato';
+        info.textContent = T('Cockpit sbloccato');
       } else if (n > 0) {
-        info.textContent = 'Timbri ' + n + '/6';
+        info.textContent = T('Timbri') + ' ' + n + '/6';
       }
       if (n > 0 || (save && save.cockpit)) {
         info.hidden = false;
-        go.firstChild.nodeValue = 'Riprendi il volo ';
+        go.firstChild.nodeValue = T('Riprendi il volo') + ' ';
       }
     }
   } catch (err) {

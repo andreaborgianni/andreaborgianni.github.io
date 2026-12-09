@@ -1,0 +1,1339 @@
+/* Dizionario del sito: "frase italiana": [inglese, spagnolo, francese]. Generato con cura: per correggere una traduzione modifica la voce qui. */
+window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
+"Simulazione del volo di un razzo": ["Rocket flight simulation", "Simulación del vuelo de un cohete", "Simulation du vol d’une fusée"],
+"Andrea Borgianni · Sito personale": [
+"Andrea Borgianni · Personal website",
+"Andrea Borgianni · Sitio personal",
+"Andrea Borgianni · Site personnel"
+],
+"Il sito personale di Andrea Borgianni, studente di Ingegneria Aeronautica a Pisa: scegli il sito professionale oppure conoscilo attraverso un gioco a bordo di un aereo.": [
+"The personal website of Andrea Borgianni, Aeronautical Engineering student in Pisa: choose the professional website or get to know him through a game aboard an airliner.",
+"El sitio personal de Andrea Borgianni, estudiante de Ingeniería Aeronáutica en Pisa: elige el sitio profesional o conócelo a través de un juego a bordo de un avión.",
+"Le site personnel d’Andrea Borgianni, étudiant en ingénierie aéronautique à Pise : choisissez le site professionnel ou découvrez-le à travers un jeu à bord d’un avion."
+],
+"Apri il sito <i aria-hidden=\"true\">→</i>": [
+"Open the website <i aria-hidden=\"true\">→</i>",
+"Abrir el sitio <i aria-hidden=\"true\">→</i>",
+"Ouvrir le site <i aria-hidden=\"true\">→</i>"
+],
+"Inizia il gioco <i aria-hidden=\"true\">✈</i>": [
+"Start the game <i aria-hidden=\"true\">✈</i>",
+"Empezar el juego <i aria-hidden=\"true\">✈</i>",
+"Commencer le jeu <i aria-hidden=\"true\">✈</i>"
+],
+"Vai alle due scelte": [
+"Skip to the two options",
+"Ir a las dos opciones",
+"Aller aux deux choix"
+],
+"Benvenuto": [
+"Welcome",
+"Bienvenido",
+"Bienvenue"
+],
+"Sono Andrea, studio Ingegneria Aeronautica all’Università di Pisa e lavoro nei team di Formula Student e razzi da competizione. Scegli come vuoi conoscermi.": [
+"I’m Andrea, I study Aeronautical Engineering at the University of Pisa and work in Formula Student and competition rocketry teams. Choose how you want to get to know me.",
+"Soy Andrea, estudio Ingeniería Aeronáutica en la Universidad de Pisa y trabajo en equipos de Formula Student y de cohetes de competición. Elige cómo quieres conocerme.",
+"Je suis Andrea, j’étudie l’ingénierie aéronautique à l’Université de Pise et je travaille dans des équipes de Formula Student et de fusées de compétition. Choisissez comment me découvrir."
+],
+"Sito personale": [
+"Personal website",
+"Sitio personal",
+"Site personnel"
+],
+"Il sito personale": [
+"The personal website",
+"El sitio personal",
+"Le site personnel"
+],
+"Percorso, progetti di ingegneria, servizi e contatti. Diretto e veloce, pensato per aziende, recruiter e collaborazioni.": [
+"Background, engineering projects, services and contact. Direct and fast, made for companies, recruiters and collaborations.",
+"Trayectoria, proyectos de ingeniería, servicios y contacto. Directo y rápido, pensado para empresas, reclutadores y colaboraciones.",
+"Parcours, projets d’ingénierie, services et contact. Direct et rapide, pensé pour les entreprises, les recruteurs et les collaborations."
+],
+"Conoscimi attraverso un gioco": [
+"Get to know me through a game",
+"Conóceme a través de un juego",
+"Découvrez-moi à travers un jeu"
+],
+"Imbarcati sul volo AB2026": [
+"Board flight AB2026",
+"Embarca en el vuelo AB2026",
+"Embarquez sur le vol AB2026"
+],
+"Un’avventura in prima persona a bordo di un aereo di linea: esplora la cabina, raccogli i timbri sul passaporto e sblocca la cabina di pilotaggio.": [
+"A first-person adventure aboard an airliner: explore the cabin, collect stamps in your passport and unlock the cockpit.",
+"Una aventura en primera persona a bordo de un avión de pasajeros: explora la cabina, reúne los sellos del pasaporte y desbloquea la cabina de mando.",
+"Une aventure à la première personne à bord d’un avion de ligne : explorez la cabine, collectionnez les tampons du passeport et débloquez le cockpit."
+],
+"Andrea Borgianni, home": [
+"Andrea Borgianni, home",
+"Andrea Borgianni, inicio",
+"Andrea Borgianni, accueil"
+],
+"Scegli un percorso": [
+"Choose a path",
+"Elige un camino",
+"Choisissez un parcours"
+],
+"Imbarco in corso · volo AB2026": [
+"Boarding now · flight AB2026",
+"Embarque en curso · vuelo AB2026",
+"Embarquement en cours · vol AB2026"
+],
+"Apertura del sito personale": [
+"Opening the personal website",
+"Abriendo el sitio personal",
+"Ouverture du site personnel"
+],
+"Cockpit sbloccato": [
+"Cockpit unlocked",
+"Cabina de mando desbloqueada",
+"Cockpit débloqué"
+],
+"Riprendi il volo": [
+"Resume the flight",
+"Retomar el vuelo",
+"Reprendre le vol"
+],
+"Timbri": [
+"Stamps",
+"Sellos",
+"Tampons"
+],
+"visita": [
+"visit",
+"visita",
+"visite"
+],
+"visite": [
+"visits",
+"visitas",
+"visites"
+],
+"Vai ai contenuti": [
+"Skip to content",
+"Ir al contenido",
+"Aller au contenu"
+],
+"Pisa": [
+"Pisa",
+"Pisa",
+"Pise"
+],
+"Scorri per decollare": [
+"Scroll to take off",
+"Desliza para despegar",
+"Faites défiler pour décoller"
+],
+"Chi sono": [
+"About me",
+"Sobre mí",
+"À propos"
+],
+"Percorso": [
+"Background",
+"Trayectoria",
+"Parcours"
+],
+"Progetti": [
+"Projects",
+"Proyectos",
+"Projets"
+],
+"Servizi": [
+"Services",
+"Servicios",
+"Services"
+],
+"progetto": [
+"project",
+"proyecto",
+"projet"
+],
+"Gioco": [
+"Game",
+"Juego",
+"Jeu"
+],
+"Contattami": [
+"Contact me",
+"Contáctame",
+"Contactez-moi"
+],
+"Sezioni": [
+"Sections",
+"Secciones",
+"Sections"
+],
+"Conoscimi attraverso un gioco a bordo del volo AB2026": [
+"Get to know me through a game aboard flight AB2026",
+"Conóceme a través de un juego a bordo del vuelo AB2026",
+"Découvrez-moi à travers un jeu à bord du vol AB2026"
+],
+"Modalità scura": [
+"Dark mode",
+"Modo oscuro",
+"Mode sombre"
+],
+"Passa alla modalità scura": [
+"Switch to dark mode",
+"Cambiar a modo oscuro",
+"Passer en mode sombre"
+],
+"Modalità chiara": [
+"Light mode",
+"Modo claro",
+"Mode clair"
+],
+"Passa alla modalità chiara": [
+"Switch to light mode",
+"Cambiar a modo claro",
+"Passer en mode clair"
+],
+"Apri il menu": [
+"Open the menu",
+"Abrir el menú",
+"Ouvrir le menu"
+],
+"Chiudi il menu": [
+"Close the menu",
+"Cerrar el menú",
+"Fermer le menu"
+],
+"Indice": [
+"Contents",
+"Índice",
+"Sommaire"
+],
+"Torna al sito": [
+"Back to the website",
+"Volver al sitio",
+"Retour au site"
+],
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa": [
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa",
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa",
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pise"
+],
+"Riproduci il video": [
+"Play the video",
+"Reproducir el vídeo",
+"Lire la vidéo"
+],
+"Video YouTube": [
+"YouTube video",
+"Vídeo de YouTube",
+"Vidéo YouTube"
+],
+"Andrea Borgianni — Progettazione meccanica e verifica strutturale": [
+"Andrea Borgianni — Mechanical design and structural analysis",
+"Andrea Borgianni — Diseño mecánico y verificación estructural",
+"Andrea Borgianni — Conception mécanique et vérification structurelle"
+],
+"Andrea Borgianni, studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Modellazione SOLIDWORKS (CSWP), verifiche FEM in ANSYS e calcolo in MATLAB.": [
+"Andrea Borgianni, master’s student in Aeronautical Engineering at the University of Pisa. SOLIDWORKS modelling (CSWP), FEM analysis in ANSYS and calculations in MATLAB.",
+"Andrea Borgianni, estudiante de máster en Ingeniería Aeronáutica en la Universidad de Pisa. Modelado en SOLIDWORKS (CSWP), verificaciones FEM en ANSYS y cálculo en MATLAB.",
+"Andrea Borgianni, étudiant en master d’ingénierie aéronautique à l’Université de Pise. Modélisation SOLIDWORKS (CSWP), vérifications FEM dans ANSYS et calcul dans MATLAB."
+],
+"<b>Foto</b>quadrata": [
+"<b>Photo</b>square",
+"<b>Foto</b>cuadrada",
+"<b>Photo</b>carrée"
+],
+"Ingegneria Aeronautica<small>Laurea magistrale in corso, Università di Pisa</small>": [
+"Aeronautical Engineering<small>Master’s degree in progress, University of Pisa</small>",
+"Ingeniería Aeronáutica<small>Máster en curso, Universidad de Pisa</small>",
+"Ingénierie aéronautique<small>Master en cours, Université de Pise</small>"
+],
+"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical e Fluent, Simulink</small>": [
+"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical and Fluent, Simulink</small>",
+"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical y Fluent, Simulink</small>",
+"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical et Fluent, Simulink</small>"
+],
+"Formula Student e razzi<small>E-Team Squadra Corse, StarPi Rocketry</small>": [
+"Formula Student and rockets<small>E-Team Squadra Corse, StarPi Rocketry</small>",
+"Formula Student y cohetes<small>E-Team Squadra Corse, StarPi Rocketry</small>",
+"Formula Student et fusées<small>E-Team Squadra Corse, StarPi Rocketry</small>"
+],
+"<i>01</i>Chi sono": [
+"<i>01</i>About me",
+"<i>01</i>Sobre mí",
+"<i>01</i>À propos"
+],
+"<i></i>Provino integro · tocca lo sfondo per caricarlo": [
+"<i></i>Intact specimen · tap the background to load it",
+"<i></i>Probeta intacta · toca el fondo para cargarla",
+"<i></i>Éprouvette intacte · touchez le fond pour la charger"
+],
+"Provino integro · tocca lo sfondo per caricarlo": [
+"Intact specimen · tap the background to load it",
+"Probeta intacta · toca el fondo para cargarla",
+"Éprouvette intacte · touchez le fond pour la charger"
+],
+"Cicli <b id=\"yd-n\">0</b>": [
+"Cycles <b id=\"yd-n\">0</b>",
+"Ciclos <b id=\"yd-n\">0</b>",
+"Cycles <b id=\"yd-n\">0</b>"
+],
+"Studio <b>Ingegneria Aeronautica all’Università di Pisa</b> e lavoro nei team universitari di <b>Formula Student</b> e di <b>razzi da competizione</b>, dove un progetto si misura in pista o al lancio.": [
+"I study <b>Aeronautical Engineering at the University of Pisa</b> and work in the university <b>Formula Student</b> and <b>competition rocketry</b> teams, where a design is measured on the track or at launch.",
+"Estudio <b>Ingeniería Aeronáutica en la Universidad de Pisa</b> y trabajo en los equipos universitarios de <b>Formula Student</b> y de <b>cohetes de competición</b>, donde un proyecto se mide en la pista o en el lanzamiento.",
+"J’étudie <b>l’ingénierie aéronautique à l’Université de Pise</b> et je travaille dans les équipes universitaires de <b>Formula Student</b> et de <b>fusées de compétition</b>, où un projet se mesure sur la piste ou au lancement."
+],
+"<i>02</i>Percorso": [
+"<i>02</i>Background",
+"<i>02</i>Trayectoria",
+"<i>02</i>Parcours"
+],
+"<i>03</i>Progetti": [
+"<i>03</i>Projects",
+"<i>03</i>Proyectos",
+"<i>03</i>Projets"
+],
+"Vedi il progetto <i>↗</i>": [
+"See the project <i>↗</i>",
+"Ver el proyecto <i>↗</i>",
+"Voir le projet <i>↗</i>"
+],
+"Apri il portfolio <i>↗</i>": [
+"Open the portfolio <i>↗</i>",
+"Abrir el portfolio <i>↗</i>",
+"Ouvrir le portfolio <i>↗</i>"
+],
+"<i>★</i>Pausa in hangar": [
+"<i>★</i>Hangar break",
+"<i>★</i>Pausa en el hangar",
+"<i>★</i>Pause au hangar"
+],
+"<i>04</i>Servizi": [
+"<i>04</i>Services",
+"<i>04</i>Servicios",
+"<i>04</i>Services"
+],
+"<span class=\"dot\" style=\"display:inline-block;margin-right:8px;vertical-align:middle\"></span>MESH 2D · Clicca sullo sfondo per applicare un carico": [
+"<span class=\"dot\" style=\"display:inline-block;margin-right:8px;vertical-align:middle\"></span>2D MESH · Click the background to apply a load",
+"<span class=\"dot\" style=\"display:inline-block;margin-right:8px;vertical-align:middle\"></span>MALLA 2D · Haz clic en el fondo para aplicar una carga",
+"<span class=\"dot\" style=\"display:inline-block;margin-right:8px;vertical-align:middle\"></span>MAILLAGE 2D · Cliquez sur le fond pour appliquer une charge"
+],
+"<b>Consegna:</b> file nativi, STEP e tavole in PDF": [
+"<b>Delivery:</b> native files, STEP and PDF drawings",
+"<b>Entrega:</b> archivos nativos, STEP y planos en PDF",
+"<b>Livrable :</b> fichiers natifs, STEP et plans en PDF"
+],
+"<b>Consegna:</b> report sintetico dei risultati": [
+"<b>Delivery:</b> concise results report",
+"<b>Entrega:</b> informe resumido de los resultados",
+"<b>Livrable :</b> rapport synthétique des résultats"
+],
+"<b>Consegna:</b> script documentati e riutilizzabili": [
+"<b>Delivery:</b> documented, reusable scripts",
+"<b>Entrega:</b> scripts documentados y reutilizables",
+"<b>Livrable :</b> scripts documentés et réutilisables"
+],
+"<i>05</i>Contatti": [
+"<i>05</i>Contact",
+"<i>05</i>Contacto",
+"<i>05</i>Contact"
+],
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa <span class=\"mono\">43°43′ N 10°24′ E</span>": [
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa <span class=\"mono\">43°43′ N 10°24′ E</span>",
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa <span class=\"mono\">43°43′ N 10°24′ E</span>",
+"© <span id=\"yr\">2026</span> Andrea Borgianni · Pise <span class=\"mono\">43°43′ N 10°24′ E</span>"
+],
+"Studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Nei team universitari di Formula Student e razzi da competizione progetto componenti in SOLIDWORKS e li verifico agli elementi finiti in ANSYS.": [
+"Master’s student in Aeronautical Engineering at the University of Pisa. In the university Formula Student and competition rocketry teams I design parts in SOLIDWORKS and verify them with finite element analysis in ANSYS.",
+"Estudiante de máster en Ingeniería Aeronáutica en la Universidad de Pisa. En los equipos universitarios de Formula Student y de cohetes de competición diseño componentes en SOLIDWORKS y los verifico por elementos finitos en ANSYS.",
+"Étudiant en master d’ingénierie aéronautique à l’Université de Pise. Dans les équipes universitaires de Formula Student et de fusées de compétition, je conçois des pièces dans SOLIDWORKS et je les vérifie par éléments finis dans ANSYS."
+],
+"Vedi i progetti": [
+"See the projects",
+"Ver los proyectos",
+"Voir les projets"
+],
+"Formazione": [
+"Education",
+"Formación",
+"Formation"
+],
+"Certificazione": [
+"Certification",
+"Certificación",
+"Certification"
+],
+"Strumenti": [
+"Tools",
+"Herramientas",
+"Outils"
+],
+"Team": [
+"Teams",
+"Equipos",
+"Équipes"
+],
+"Ingegneria imparata sul campo.": [
+"Engineering learned in the field.",
+"Ingeniería aprendida sobre el terreno.",
+"L’ingénierie apprise sur le terrain."
+],
+"Nuovo provino": [
+"New specimen",
+"Nueva probeta",
+"Nouvelle éprouvette"
+],
+"Fuori dallo studio faccio triathlon: pianificare per mesi, misurare i dati e arrivare pronto al giorno che conta è lo stesso metodo che porto nei progetti.": [
+"Outside my studies I do triathlon: planning for months, measuring the data and being ready on the day that counts is the same method I bring to my projects.",
+"Fuera de los estudios hago triatlón: planificar durante meses, medir los datos y llegar preparado al día que cuenta es el mismo método que aplico en los proyectos.",
+"En dehors des études, je fais du triathlon : planifier pendant des mois, mesurer les données et arriver prêt le jour qui compte, c’est la même méthode que j’applique à mes projets."
+],
+"Formazione ed esperienze": [
+"Education and experience",
+"Formación y experiencia",
+"Formation et expériences"
+],
+"Laurea magistrale in Ingegneria Aeronautica": [
+"Master’s degree in Aeronautical Engineering",
+"Máster en Ingeniería Aeronáutica",
+"Master en ingénierie aéronautique"
+],
+"Università di Pisa": [
+"University of Pisa",
+"Universidad de Pisa",
+"Université de Pise"
+],
+"In corso": [
+"In progress",
+"En curso",
+"En cours"
+],
+"Laurea triennale in Ingegneria Aerospaziale": [
+"Bachelor’s degree in Aerospace Engineering",
+"Grado en Ingeniería Aeroespacial",
+"Licence en ingénierie aérospatiale"
+],
+"Conseguita": [
+"Completed",
+"Obtenido",
+"Obtenue"
+],
+"Driver interface e sistemi pneumatici ASB/EBS": [
+"Driver interface and ASB/EBS pneumatic systems",
+"Interfaz del piloto y sistemas neumáticos ASB/EBS",
+"Interface pilote et systèmes pneumatiques ASB/EBS"
+],
+"Team universitario": [
+"University team",
+"Equipo universitario",
+"Équipe universitaire"
+],
+"Divisione strutture e compositi": [
+"Structures and composites division",
+"División de estructuras y materiales compuestos",
+"Division structures et composites"
+],
+"Dassault Systèmes · anche CSWA": [
+"Dassault Systèmes · also CSWA",
+"Dassault Systèmes · también CSWA",
+"Dassault Systèmes · aussi CSWA"
+],
+"Scarica il CV (PDF)": [
+"Download the CV (PDF)",
+"Descargar el CV (PDF)",
+"Télécharger le CV (PDF)"
+],
+"Lavori selezionati": [
+"Selected work",
+"Trabajos seleccionados",
+"Travaux sélectionnés"
+],
+"Attacco cinture e antisub": [
+"Harness and anti-submarine mounts",
+"Anclajes de cinturones y antisubmarino",
+"Fixations de harnais et anti-sous-marinage"
+],
+"Ogiva in composito e corpo del razzo": [
+"Composite nose cone and rocket body",
+"Ojiva de material compuesto y cuerpo del cohete",
+"Ogive en composite et corps de la fusée"
+],
+"Progetto in corso": [
+"Project in progress",
+"Proyecto en curso",
+"Projet en cours"
+],
+"Pedaliera e frenata d’emergenza": [
+"Pedal box and emergency braking",
+"Pedalera y frenado de emergencia",
+"Pédalier et freinage d’urgence"
+],
+"Progetto personale": [
+"Personal project",
+"Proyecto personal",
+"Projet personnel"
+],
+"AeroPod, resistenza su strada": [
+"AeroPod, on-road drag",
+"AeroPod, resistencia en carretera",
+"AeroPod, traînée sur route"
+],
+"Università di Pisa · Tesi triennale": [
+"University of Pisa · Bachelor’s thesis",
+"Universidad de Pisa · Trabajo de fin de grado",
+"Université de Pise · Mémoire de licence"
+],
+"Elementi finiti per strutture monodimensionali": [
+"Finite elements for one-dimensional structures",
+"Elementos finitos para estructuras unidimensionales",
+"Éléments finis pour structures unidimensionnelles"
+],
+"Portfolio · si apre in un’altra pagina": [
+"Portfolio · opens in another page",
+"Portfolio · se abre en otra página",
+"Portfolio · s’ouvre dans une autre page"
+],
+"Vedi tutti i miei lavori": [
+"See all my work",
+"Ver todos mis trabajos",
+"Voir tous mes travaux"
+],
+"Progetti di ingegneria e lavori oltre l’ingegneria": [
+"Engineering projects and work beyond engineering",
+"Proyectos de ingeniería y trabajos más allá de la ingeniería",
+"Projets d’ingénierie et travaux au-delà de l’ingénierie"
+],
+"Centra l’apogeo.": [
+"Hit the apogee.",
+"Acierta el apogeo.",
+"Visez l’apogée."
+],
+"Un minigioco dal mio lavoro con StarPi.": [
+"A mini-game from my work with StarPi.",
+"Un minijuego de mi trabajo con StarPi.",
+"Un mini-jeu tiré de mon travail avec StarPi."
+],
+"Pronto al lancio": [
+"Ready for launch",
+"Listo para el lanzamiento",
+"Prêt au lancement"
+],
+"// Missione EuRoC · target": [
+"// EuRoC mission · target",
+"// Misión EuRoC · objetivo",
+"// Mission EuRoC · cible"
+],
+"3.000 m": [
+"3,000 m",
+"3.000 m",
+"3 000 m"
+],
+"Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore, rilascia quando l’apogeo previsto tocca i 3.000 m.": [
+"At EuRoC the winner is whoever gets closest to the target altitude. Hold to fire the motor, release when the predicted apogee reaches 3,000 m.",
+"En la EuRoC gana quien llega más cerca de la altitud objetivo. Mantén pulsado para encender el motor y suelta cuando el apogeo previsto llegue a 3.000 m.",
+"À l’EuRoC, gagne celui qui s’approche le plus de l’altitude cible. Maintenez appuyé pour allumer le moteur, relâchez quand l’apogée prévu atteint 3 000 m."
+],
+"APO · prev": [
+"APO · pred",
+"APO · prev",
+"APO · prév"
+],
+"Tieni premuto per accendere": [
+"Hold to ignite",
+"Mantén pulsado para encender",
+"Maintenez pour allumer"
+],
+"Il motore brucia per al massimo 4 secondi.": [
+"The motor burns for 4 seconds at most.",
+"El motor arde como máximo 4 segundos.",
+"Le moteur brûle 4 secondes au maximum."
+],
+"Come posso aiutarti": [
+"How I can help",
+"Cómo puedo ayudarte",
+"Comment je peux vous aider"
+],
+"Collaborazioni tecniche su attività ben definite, per officine, studi tecnici, startup e team universitari.": [
+"Technical collaborations on well-defined tasks, for workshops, engineering firms, startups and university teams.",
+"Colaboraciones técnicas en tareas bien definidas, para talleres, estudios técnicos, startups y equipos universitarios.",
+"Collaborations techniques sur des missions bien définies, pour ateliers, bureaux d’études, startups et équipes universitaires."
+],
+"Scarica": [
+"Unload",
+"Quitar carga",
+"Décharger"
+],
+"Modellazione 3D e tavole": [
+"3D modelling and drawings",
+"Modelado 3D y planos",
+"Modélisation 3D et plans"
+],
+"Modelli SOLIDWORKS parametrici a partire da schizzi, rilievi o file esistenti, con assiemi ordinati e tavole quotate.": [
+"Parametric SOLIDWORKS models from sketches, measurements or existing files, with tidy assemblies and dimensioned drawings.",
+"Modelos paramétricos de SOLIDWORKS a partir de bocetos, mediciones o archivos existentes, con ensamblajes ordenados y planos acotados.",
+"Modèles SOLIDWORKS paramétriques à partir de croquis, de relevés ou de fichiers existants, avec des assemblages ordonnés et des plans cotés."
+],
+"Verifica strutturale FEM": [
+"FEM structural analysis",
+"Verificación estructural FEM",
+"Vérification structurelle FEM"
+],
+"Analisi statiche e modali in ANSYS Mechanical su staffe, leveraggi e componenti meccanici, con indicazioni su dove alleggerire o rinforzare.": [
+"Static and modal analyses in ANSYS Mechanical of brackets, linkages and mechanical parts, with guidance on where to lighten or reinforce.",
+"Análisis estáticos y modales en ANSYS Mechanical de soportes, palancas y componentes mecánicos, con indicaciones sobre dónde aligerar o reforzar.",
+"Analyses statiques et modales dans ANSYS Mechanical de supports, de timoneries et de composants mécaniques, avec des indications sur où alléger ou renforcer."
+],
+"Calcolo e automazione": [
+"Calculation and automation",
+"Cálculo y automatización",
+"Calcul et automatisation"
+],
+"Script MATLAB per dimensionamenti ripetitivi, modelli fisici semplificati e analisi di dati sperimentali.": [
+"MATLAB scripts for repetitive sizing, simplified physical models and analysis of experimental data.",
+"Scripts de MATLAB para dimensionamientos repetitivos, modelos físicos simplificados y análisis de datos experimentales.",
+"Scripts MATLAB pour des dimensionnements répétitifs, des modèles physiques simplifiés et l’analyse de données expérimentales."
+],
+"Parliamo del tuo progetto": [
+"Let’s talk about your project",
+"Hablemos de tu proyecto",
+"Parlons de votre projet"
+],
+"Copia email": [
+"Copy email",
+"Copiar email",
+"Copier l’e-mail"
+],
+"Email copiata": [
+"Email copied",
+"Email copiado",
+"E-mail copié"
+],
+"Torna su": [
+"Back to top",
+"Volver arriba",
+"Retour en haut"
+],
+"Avanzamento nella pagina": [
+"Page progress",
+"Progreso en la página",
+"Progression dans la page"
+],
+"Vai a": [
+"Go to",
+"Ir a",
+"Aller à"
+],
+"Vai a Chi sono": [
+"Go to About me",
+"Ir a Sobre mí",
+"Aller à À propos"
+],
+"Vai a Percorso": [
+"Go to Background",
+"Ir a Trayectoria",
+"Aller à Parcours"
+],
+"Vai a Progetti": [
+"Go to Projects",
+"Ir a Proyectos",
+"Aller à Projets"
+],
+"Vai a Servizi": [
+"Go to Services",
+"Ir a Servicios",
+"Aller à Services"
+],
+"Andrea Borgianni al paddock con la polo E-Team Squadra Corse": [
+"Andrea Borgianni in the paddock wearing the E-Team Squadra Corse polo",
+"Andrea Borgianni en el paddock con el polo de E-Team Squadra Corse",
+"Andrea Borgianni dans le paddock avec le polo E-Team Squadra Corse"
+],
+"Foto: clicca o scorri per cambiare": [
+"Photos: click or swipe to change",
+"Fotos: haz clic o desliza para cambiar",
+"Photos : cliquez ou faites glisser pour changer"
+],
+"Andrea Borgianni nel cockpit di un simulatore Boeing 737": [
+"Andrea Borgianni in the cockpit of a Boeing 737 simulator",
+"Andrea Borgianni en la cabina de un simulador de Boeing 737",
+"Andrea Borgianni dans le cockpit d’un simulateur de Boeing 737"
+],
+"Il team E-Team Squadra Corse attorno alla monoposto ET18": [
+"The E-Team Squadra Corse team around the ET18 race car",
+"El equipo E-Team Squadra Corse alrededor del monoplaza ET18",
+"L’équipe E-Team Squadra Corse autour de la monoplace ET18"
+],
+"Andrea Borgianni in gara": [
+"Andrea Borgianni racing",
+"Andrea Borgianni en competición",
+"Andrea Borgianni en course"
+],
+"Andrea Borgianni con la corona d’alloro e la tesi, davanti al Duomo di Pisa": [
+"Andrea Borgianni with the laurel wreath and his thesis, in front of Pisa Cathedral",
+"Andrea Borgianni con la corona de laurel y la tesis, delante de la catedral de Pisa",
+"Andrea Borgianni avec la couronne de laurier et son mémoire, devant la cathédrale de Pise"
+],
+"Prova di trazione dell’attacco cinture": [
+"Tensile test of the harness mount",
+"Ensayo de tracción del anclaje de cinturones",
+"Essai de traction de la fixation de harnais"
+],
+"Ogiva in composito, render CAD": [
+"Composite nose cone, CAD render",
+"Ojiva de material compuesto, render CAD",
+"Ogive en composite, rendu CAO"
+],
+"Rimuovi carico": [
+"Remove load",
+"Quitar carga",
+"Retirer la charge"
+],
+"Rullaggio": [
+"Taxiing",
+"Rodaje",
+"Roulage"
+],
+"Decollo": [
+"Take-off",
+"Despegue",
+"Décollage"
+],
+"Crociera": [
+"Cruise",
+"Crucero",
+"Croisière"
+],
+"Avvicinamento": [
+"Approach",
+"Aproximación",
+"Approche"
+],
+"Atterraggio": [
+"Landing",
+"Aterrizaje",
+"Atterrissage"
+],
+"Atterrato": [
+"Landed",
+"Aterrizado",
+"Atterri"
+],
+"In salita": [
+"Climbing",
+"Subiendo",
+"En montée"
+],
+"Apogeo": [
+"Apogee",
+"Apogeo",
+"Apogée"
+],
+"Motore acceso": [
+"Motor on",
+"Motor encendido",
+"Moteur allumé"
+],
+"Carburante finito": [
+"Out of propellant",
+"Sin propelente",
+"Plus de propergol"
+],
+"Rilancia": [
+"Launch again",
+"Relanzar",
+"Relancer"
+],
+"Centrato!": [
+"Bullseye!",
+"¡En el blanco!",
+"En plein dans le mille !"
+],
+"Quasi": [
+"Close",
+"Casi",
+"Presque"
+],
+"Fuori obiettivo": [
+"Off target",
+"Fuera del objetivo",
+"Hors cible"
+],
+"scarto": [
+"error",
+"desviación",
+"écart"
+],
+"Miglior scarto": [
+"Best error",
+"Mejor desviación",
+"Meilleur écart"
+],
+"Recupero col paracadute…": [
+"Parachute recovery…",
+"Recuperación con paracaídas…",
+"Récupération sous parachute…"
+],
+"Rilascia quando l’apogeo previsto tocca i 3.000 m.": [
+"Release when the predicted apogee reaches 3,000 m.",
+"Suelta cuando el apogeo previsto llegue a 3.000 m.",
+"Relâchez quand l’apogée prévu atteint 3 000 m."
+],
+"Motore acceso · rilascia": [
+"Motor on · release",
+"Motor encendido · suelta",
+"Moteur allumé · relâchez"
+],
+"Motore spento": [
+"Motor off",
+"Motor apagado",
+"Moteur éteint"
+],
+"Campo elastico · continua a caricare": [
+"Elastic range · keep loading",
+"Rango elástico · sigue cargando",
+"Domaine élastique · continuez à charger"
+],
+"Snervato · deformazione permanente": [
+"Yielded · permanent deformation",
+"Fluencia · deformación permanente",
+"Plastifiée · déformation permanente"
+],
+"Rottura! Il provino ha ceduto": [
+"Fracture! The specimen failed",
+"¡Rotura! La probeta ha cedido",
+"Rupture ! L’éprouvette a cédé"
+],
+"Portfolio di Andrea Borgianni: progetti di progettazione meccanica e verifica strutturale, e montaggio video.": [
+"Portfolio of Andrea Borgianni: mechanical design and structural analysis projects, and video editing.",
+"Portfolio de Andrea Borgianni: proyectos de diseño mecánico y verificación estructural, y edición de vídeo.",
+"Portfolio d’Andrea Borgianni : projets de conception mécanique et de vérification structurelle, et montage vidéo."
+],
+"<i>01</i>Squadre universitarie": [
+"<i>01</i>University teams",
+"<i>01</i>Equipos universitarios",
+"<i>01</i>Équipes universitaires"
+],
+"Attacchi di cinture e antisub progettati insieme all’ingegnere <b>Gabriele Melosi</b>, secondo il regolamento Formula SAE.": [
+"Harness and anti-submarine mounts designed together with engineer <b>Gabriele Melosi</b>, following the Formula SAE rules.",
+"Anclajes de cinturones y antisubmarino diseñados junto con el ingeniero <b>Gabriele Melosi</b>, según el reglamento de Formula SAE.",
+"Fixations de harnais et anti-sous-marinage conçues avec l’ingénieur <b>Gabriele Melosi</b>, selon le règlement Formula SAE."
+],
+"Modellato tutto in <b>SOLIDWORKS</b>: riprogettato l’attacco delle cinture in <b>un unico pezzo in 42NiCr</b> lavorato alla macchina utensile, con due bulloni, e l’antisub con un solo foro nel monoscocca.": [
+"Everything modelled in <b>SOLIDWORKS</b>: I redesigned the harness mount as <b>a single machined 42NiCr part</b> with two bolts, and the anti-submarine mount with a single hole in the monocoque.",
+"Todo modelado en <b>SOLIDWORKS</b>: rediseñé el anclaje de los cinturones como <b>una sola pieza de 42NiCr</b> mecanizada, con dos tornillos, y el antisubmarino con un único agujero en el monocasco.",
+"Tout modélisé dans <b>SOLIDWORKS</b> : j’ai reconçu la fixation de harnais en <b>une seule pièce en 42NiCr</b> usinée, avec deux boulons, et l’anti-sous-marinage avec un seul trou dans la monocoque."
+],
+"Verifica strutturale con <b>ANSYS</b>.": [
+"Structural analysis with <b>ANSYS</b>.",
+"Verificación estructural con <b>ANSYS</b>.",
+"Vérification structurelle avec <b>ANSYS</b>."
+],
+"<b>Prove di trazione:</b> tutti gli attacchi hanno superato la prova prevista dal regolamento Formula SAE.": [
+"<b>Tensile tests:</b> all mounts passed the test required by the Formula SAE rules.",
+"<b>Ensayos de tracción:</b> todos los anclajes superaron el ensayo previsto por el reglamento de Formula SAE.",
+"<b>Essais de traction :</b> toutes les fixations ont réussi l’essai prévu par le règlement Formula SAE."
+],
+"<b>Alleggerito il tutto di oltre 1 kg</b>: 1,1 kg in meno rispetto all’anno scorso, circa il 44%.": [
+"<b>Over 1 kg lighter overall</b>: 1.1 kg less than last year, about 44%.",
+"<b>Más de 1 kg más ligero en total</b>: 1,1 kg menos que el año pasado, alrededor del 44 %.",
+"<b>Plus de 1 kg gagné au total</b> : 1,1 kg de moins que l’an dernier, environ 44 %."
+],
+"Progettato in CAD l’<b>ogiva</b> (profilo tangente, struttura in prepreg di carbonio e punta in Onyx stampata in 3D).": [
+"Designed the <b>nose cone</b> in CAD (tangent profile, carbon prepreg structure and 3D-printed Onyx tip).",
+"Diseñé en CAD la <b>ojiva</b> (perfil tangente, estructura de preimpregnado de carbono y punta de Onyx impresa en 3D).",
+"Conception en CAO de l’<b>ogive</b> (profil tangent, structure en préimprégné carbone et pointe en Onyx imprimée en 3D)."
+],
+"Verifica strutturale con <b>ANSYS</b> con le accelerazioni di lancio e con il <b>drop test</b>.": [
+"Structural analysis in <b>ANSYS</b> under launch accelerations and the <b>drop test</b>.",
+"Verificación estructural con <b>ANSYS</b> con las aceleraciones de lanzamiento y con el <b>drop test</b>.",
+"Vérification structurelle avec <b>ANSYS</b> sous les accélérations de lancement et le <b>drop test</b>."
+],
+"Altre simulazioni in ANSYS sul <b>cilindro del razzo</b>.": [
+"Further ANSYS simulations of the <b>rocket body tube</b>.",
+"Otras simulaciones en ANSYS del <b>cilindro del cohete</b>.",
+"Autres simulations ANSYS sur le <b>cylindre de la fusée</b>."
+],
+"Parte della <b>produzione in carbonio</b> di ogiva e cilindro: stampi e laminazione.": [
+"Part of the <b>carbon fibre production</b> of nose cone and body tube: moulds and lay-up.",
+"Parte de la <b>producción en carbono</b> de la ojiva y el cilindro: moldes y laminado.",
+"Participation à la <b>production en carbone</b> de l’ogive et du cylindre : moules et stratification."
+],
+"<b>Altro progetto di squadra?</b>Copia un blocco &lt;article class=\"pj\"&gt; qui sopra.": [
+"<b>Another team project?</b>Copy an &lt;article class=\"pj\"&gt; block above.",
+"<b>¿Otro proyecto de equipo?</b>Copia un bloque &lt;article class=\"pj\"&gt; de arriba.",
+"<b>Un autre projet d’équipe ?</b>Copiez un bloc &lt;article class=\"pj\"&gt; ci-dessus."
+],
+"<i>02</i>Personali e di studio": [
+"<i>02</i>Personal and study",
+"<i>02</i>Personales y de estudio",
+"<i>02</i>Personnels et d’études"
+],
+"<b>Altro progetto?</b>Copia un blocco &lt;article class=\"pj\"&gt; qui sopra.": [
+"<b>Another project?</b>Copy an &lt;article class=\"pj\"&gt; block above.",
+"<b>¿Otro proyecto?</b>Copia un bloque &lt;article class=\"pj\"&gt; de arriba.",
+"<b>Un autre projet ?</b>Copiez un bloc &lt;article class=\"pj\"&gt; ci-dessus."
+],
+"Apri la pagina <i>↗</i>": [
+"Open the page <i>↗</i>",
+"Abrir la página <i>↗</i>",
+"Ouvrir la page <i>↗</i>"
+],
+"Squadre universitarie": [
+"University teams",
+"Equipos universitarios",
+"Équipes universitaires"
+],
+"Progetti personali": [
+"Personal projects",
+"Proyectos personales",
+"Projets personnels"
+],
+"Oltre l’ingegneria": [
+"Beyond engineering",
+"Más allá de la ingeniería",
+"Au-delà de l’ingénierie"
+],
+"Progetti di ingegneria: progettazione meccanica, compositi e verifica strutturale.": [
+"Engineering projects: mechanical design, composites and structural analysis.",
+"Proyectos de ingeniería: diseño mecánico, materiales compuestos y verificación estructural.",
+"Projets d’ingénierie : conception mécanique, composites et vérification structurelle."
+],
+"Progetti personali e di studio": [
+"Personal and study projects",
+"Proyectos personales y de estudio",
+"Projets personnels et d’études"
+],
+"Oltre l’ingegneria: video e altro": [
+"Beyond engineering: video and more",
+"Más allá de la ingeniería: vídeo y más",
+"Au-delà de l’ingénierie : vidéo et plus"
+],
+"Progetti svolti in team, con regolamenti, scadenze e componenti che finiscono su un veicolo vero.": [
+"Team projects, with rules, deadlines and parts that end up on a real vehicle.",
+"Proyectos en equipo, con reglamentos, plazos y piezas que acaban en un vehículo real.",
+"Projets en équipe, avec des règlements, des délais et des pièces qui finissent sur un vrai véhicule."
+],
+"Progettazione meccanica": [
+"Mechanical design",
+"Diseño mecánico",
+"Conception mécanique"
+],
+"Riduzione peso": [
+"Weight reduction",
+"Reducción de peso",
+"Réduction de masse"
+],
+"Cosa ho fatto": [
+"What I did",
+"Lo que hice",
+"Ce que j’ai fait"
+],
+"Attacco cinture · pezzo nuovo (sopra) e pezzo vecchio (sotto)": [
+"Harness mount · new part (top) and old part (bottom)",
+"Anclaje de cinturones · pieza nueva (arriba) y pieza antigua (abajo)",
+"Fixation de harnais · nouvelle pièce (en haut) et ancienne pièce (en bas)"
+],
+"Antisub · anno scorso (sopra) e quest’anno (sotto)": [
+"Anti-submarine · last year (top) and this year (bottom)",
+"Antisubmarino · año pasado (arriba) y este año (abajo)",
+"Anti-sous-marinage · l’an dernier (en haut) et cette année (en bas)"
+],
+"Pedaliera e sistema di frenata d’emergenza": [
+"Pedal box and emergency braking system",
+"Pedalera y sistema de frenado de emergencia",
+"Pédalier et système de freinage d’urgence"
+],
+"Sistemi pneumatici": [
+"Pneumatic systems",
+"Sistemas neumáticos",
+"Systèmes pneumatiques"
+],
+"Problema": [
+"Problem",
+"Problema",
+"Problème"
+],
+"Approccio": [
+"Approach",
+"Enfoque",
+"Approche"
+],
+"Risultato": [
+"Result",
+"Resultado",
+"Résultat"
+],
+"[Che cosa andava risolto e con quali vincoli.]": [
+"[What had to be solved and under which constraints.]",
+"[Qué había que resolver y con qué restricciones.]",
+"[Ce qu’il fallait résoudre et avec quelles contraintes.]"
+],
+"[Cosa hai fatto e con quali strumenti.]": [
+"[What you did and with which tools.]",
+"[Qué hiciste y con qué herramientas.]",
+"[Ce que vous avez fait et avec quels outils.]"
+],
+"[Un numero o un fatto verificabile.]": [
+"[A number or a verifiable fact.]",
+"[Un número o un hecho verificable.]",
+"[Un chiffre ou un fait vérifiable.]"
+],
+"Altri componenti della stagione": [
+"Other parts of the season",
+"Otros componentes de la temporada",
+"Autres composants de la saison"
+],
+"Riduzione peso · Tenuta": [
+"Weight reduction · Sealing",
+"Reducción de peso · Estanqueidad",
+"Réduction de masse · Étanchéité"
+],
+"Due componenti invece di tre, apertura allargata, angolare a L.": [
+"Two parts instead of three, enlarged opening, L-shaped bracket.",
+"Dos componentes en lugar de tres, abertura ampliada, escuadra en L.",
+"Deux pièces au lieu de trois, ouverture élargie, cornière en L."
+],
+"Più facile lavorare dentro il monoscocca.": [
+"Easier to work inside the monocoque.",
+"Más fácil trabajar dentro del monocasco.",
+"Plus facile de travailler dans la monocoque."
+],
+"[Foto reale: img/firewall-reale.jpg]": [
+"[Real photo: img/firewall-reale.jpg]",
+"[Foto real: img/firewall-reale.jpg]",
+"[Photo réelle : img/firewall-reale.jpg]"
+],
+"Montaggio · Accessibilità": [
+"Assembly · Accessibility",
+"Montaje · Accesibilidad",
+"Montage · Accessibilité"
+],
+"Supporto inverter": [
+"Inverter mount",
+"Soporte del inversor",
+"Support d’onduleur"
+],
+"Riprogettato per accedere e smontare il pacco più facilmente.": [
+"Redesigned to reach and remove the pack more easily.",
+"Rediseñado para acceder al paquete y desmontarlo más fácilmente.",
+"Reconçu pour accéder au bloc et le démonter plus facilement."
+],
+"Da 8 viti a 6, in posizione ottimale.": [
+"From 8 screws to 6, in the optimal position.",
+"De 8 tornillos a 6, en posición óptima.",
+"De 8 vis à 6, en position optimale."
+],
+"Ergonomia": [
+"Ergonomics",
+"Ergonomía",
+"Ergonomie"
+],
+"Poggiatesta": [
+"Headrest",
+"Reposacabezas",
+"Appui-tête"
+],
+"Spostato indietro su richiesta dei piloti.": [
+"Moved back at the drivers’ request.",
+"Desplazado hacia atrás a petición de los pilotos.",
+"Reculé à la demande des pilotes."
+],
+"Riprogettato rispetto all’anno scorso.": [
+"Redesigned compared with last year.",
+"Rediseñado respecto al año pasado.",
+"Reconçu par rapport à l’an dernier."
+],
+"Carbonio": [
+"Carbon fibre",
+"Carbono",
+"Carbone"
+],
+"Verifica termica della punta a Mach 0,9: temperatura adiabatica di parete di circa 330 K (57 °C).": [
+"Thermal check of the tip at Mach 0.9: adiabatic wall temperature of about 330 K (57 °C).",
+"Verificación térmica de la punta a Mach 0,9: temperatura adiabática de pared de unos 330 K (57 °C).",
+"Vérification thermique de la pointe à Mach 0,9 : température adiabatique de paroi d’environ 330 K (57 °C)."
+],
+"Progetto e produzione": [
+"Design and production",
+"Diseño y producción",
+"Conception et production"
+],
+"Ogiva, CAD": [
+"Nose cone, CAD",
+"Ojiva, CAD",
+"Ogive, CAO"
+],
+"Stampi e parti in carbonio": [
+"Moulds and carbon parts",
+"Moldes y piezas de carbono",
+"Moules et pièces en carbone"
+],
+"Laminazione": [
+"Lay-up",
+"Laminado",
+"Stratification"
+],
+"In officina": [
+"In the workshop",
+"En el taller",
+"À l’atelier"
+],
+"Simulazioni": [
+"Simulations",
+"Simulaciones",
+"Simulations"
+],
+"Cilindro, ANSYS": [
+"Body tube, ANSYS",
+"Cilindro, ANSYS",
+"Cylindre, ANSYS"
+],
+"Punta, termica": [
+"Tip, thermal",
+"Punta, térmica",
+"Pointe, thermique"
+],
+"Lavori nati da un’idea mia o da un corso, svolti dall’inizio alla fine.": [
+"Work born from my own idea or from a course, carried out from start to finish.",
+"Trabajos nacidos de una idea mía o de una asignatura, realizados de principio a fin.",
+"Des travaux nés d’une idée personnelle ou d’un cours, menés du début à la fin."
+],
+"AeroPod, stima della resistenza su strada": [
+"AeroPod, estimating on-road drag",
+"AeroPod, estimación de la resistencia en carretera",
+"AeroPod, estimation de la traînée sur route"
+],
+"Aerodinamica": [
+"Aerodynamics",
+"Aerodinámica",
+"Aérodynamique"
+],
+"Metodo degli elementi finiti": [
+"Finite element method",
+"Método de los elementos finitos",
+"Méthode des éléments finis"
+],
+"Un’altra pagina": [
+"Another page",
+"Otra página",
+"Une autre page"
+],
+"Montaggio video e altri lavori fuori dal CAD": [
+"Video editing and other work outside CAD",
+"Edición de vídeo y otros trabajos fuera del CAD",
+"Montage vidéo et autres travaux hors CAO"
+],
+"Simulazione FEM in ANSYS dell’attacco cinture": [
+"FEM simulation of the harness mount in ANSYS",
+"Simulación FEM en ANSYS del anclaje de cinturones",
+"Simulation FEM dans ANSYS de la fixation de harnais"
+],
+"Prova di trazione dell’attacco su provino in carbonio": [
+"Tensile test of the mount on a carbon specimen",
+"Ensayo de tracción del anclaje sobre probeta de carbono",
+"Essai de traction de la fixation sur éprouvette en carbone"
+],
+"Cinghia in trazione sulla macchina di prova": [
+"Strap under tension on the testing machine",
+"Cinta en tracción en la máquina de ensayo",
+"Sangle en traction sur la machine d’essai"
+],
+"Grafico forza-spostamento della prova, picco a 13,8 kN": [
+"Force–displacement plot of the test, peak at 13.8 kN",
+"Gráfico fuerza-desplazamiento del ensayo, pico de 13,8 kN",
+"Courbe force-déplacement de l’essai, pic à 13,8 kN"
+],
+"Attacco cinture: pezzo nuovo in alto, pezzo vecchio in basso": [
+"Harness mount: new part at the top, old part at the bottom",
+"Anclaje de cinturones: pieza nueva arriba, pieza antigua abajo",
+"Fixation de harnais : nouvelle pièce en haut, ancienne en bas"
+],
+"Antisub: pezzo dell’anno scorso in alto, di quest’anno in basso": [
+"Anti-submarine: last year’s part at the top, this year’s at the bottom",
+"Antisubmarino: pieza del año pasado arriba, la de este año abajo",
+"Anti-sous-marinage : pièce de l’an dernier en haut, celle de cette année en bas"
+],
+"Forma del firewall": [
+"Firewall shape",
+"Forma del firewall",
+"Forme du firewall"
+],
+"Supporto dell’inverter": [
+"Inverter mount",
+"Soporte del inversor",
+"Support de l’onduleur"
+],
+"Poggiatesta nel modello CAD": [
+"Headrest in the CAD model",
+"Reposacabezas en el modelo CAD",
+"Appui-tête dans le modèle CAO"
+],
+"Ogiva in composito con punta, render CAD": [
+"Composite nose cone with tip, CAD render",
+"Ojiva de material compuesto con punta, render CAD",
+"Ogive en composite avec pointe, rendu CAO"
+],
+"Stampi e parti in carbonio di ogiva e cilindro": [
+"Moulds and carbon parts of nose cone and body tube",
+"Moldes y piezas de carbono de la ojiva y el cilindro",
+"Moules et pièces en carbone de l’ogive et du cylindre"
+],
+"Laminazione del carbonio nello stampo": [
+"Carbon lay-up in the mould",
+"Laminado del carbono en el molde",
+"Stratification du carbone dans le moule"
+],
+"Andrea Borgianni al lavoro in officina sul cilindro del razzo": [
+"Andrea Borgianni working on the rocket body tube in the workshop",
+"Andrea Borgianni trabajando en el taller en el cilindro del cohete",
+"Andrea Borgianni au travail à l’atelier sur le cylindre de la fusée"
+],
+"Drop test dell’ogiva in ANSYS Explicit Dynamics": [
+"Nose cone drop test in ANSYS Explicit Dynamics",
+"Drop test de la ojiva en ANSYS Explicit Dynamics",
+"Drop test de l’ogive dans ANSYS Explicit Dynamics"
+],
+"Cilindro del razzo, tensione equivalente in ANSYS": [
+"Rocket body tube, equivalent stress in ANSYS",
+"Cilindro del cohete, tensión equivalente en ANSYS",
+"Cylindre de la fusée, contrainte équivalente dans ANSYS"
+],
+"Verifica termica della punta": [
+"Thermal check of the tip",
+"Verificación térmica de la punta",
+"Vérification thermique de la pointe"
+],
+"Oltre l’ingegneria — Andrea Borgianni": [
+"Beyond engineering — Andrea Borgianni",
+"Más allá de la ingeniería — Andrea Borgianni",
+"Au-delà de l’ingénierie — Andrea Borgianni"
+],
+"<i>01</i>Montaggio video": [
+"<i>01</i>Video editing",
+"<i>01</i>Edición de vídeo",
+"<i>01</i>Montage vidéo"
+],
+"<i>02</i>Altro": [
+"<i>02</i>Other",
+"<i>02</i>Otros",
+"<i>02</i>Autres"
+],
+"<b>Spazio per nuovi lavori</b>Quando hai altro da mostrare, aggiungi qui un blocco.": [
+"<b>Space for new work</b>When you have more to show, add a block here.",
+"<b>Espacio para nuevos trabajos</b>Cuando tengas más que mostrar, añade aquí un bloque.",
+"<b>Espace pour de nouveaux travaux</b>Quand vous aurez autre chose à montrer, ajoutez un bloc ici."
+],
+"Montaggio video": [
+"Video editing",
+"Edición de vídeo",
+"Montage vidéo"
+],
+"Altro": [
+"Other",
+"Otros",
+"Autres"
+],
+"Ingegneria": [
+"Engineering",
+"Ingeniería",
+"Ingénierie"
+],
+"Torna al portfolio": [
+"Back to the portfolio",
+"Volver al portfolio",
+"Retour au portfolio"
+],
+"Montaggio video e altri lavori che non stanno in un file CAD.": [
+"Video editing and other work that doesn’t fit in a CAD file.",
+"Edición de vídeo y otros trabajos que no caben en un archivo CAD.",
+"Montage vidéo et autres travaux qui ne tiennent pas dans un fichier CAO."
+],
+"Progetti di ingegneria": [
+"Engineering projects",
+"Proyectos de ingeniería",
+"Projets d’ingénierie"
+],
+"Video per il canale di triathlon e altri lavori di montaggio.": [
+"Videos for the triathlon channel and other editing work.",
+"Vídeos para el canal de triatlón y otros trabajos de edición.",
+"Vidéos pour la chaîne de triathlon et autres travaux de montage."
+],
+"Canale YouTube": [
+"YouTube channel",
+"Canal de YouTube",
+"Chaîne YouTube"
+],
+"Dal 19 dicembre 2023 ho montato tutti i video del canale.": [
+"Since 19 December 2023 I have edited all of the channel’s videos.",
+"Desde el 19 de diciembre de 2023 he editado todos los vídeos del canal.",
+"Depuis le 19 décembre 2023, j’ai monté toutes les vidéos de la chaîne."
+],
+"Oltre 80 video montati.": [
+"Over 80 videos edited.",
+"Más de 80 vídeos editados.",
+"Plus de 80 vidéos montées."
+],
+"Vai al canale ›": [
+"Go to the channel ›",
+"Ir al canal ›",
+"Aller à la chaîne ›"
+],
+"Alcuni video scelti": [
+"A few selected videos",
+"Algunos vídeos seleccionados",
+"Quelques vidéos choisies"
+],
+"Anteprima automatica da YouTube": [
+"Automatic preview from YouTube",
+"Vista previa automática de YouTube",
+"Aperçu automatique depuis YouTube"
+],
+"[Una riga su cosa trovi qui: foto, progetti, sport…]": [
+"[One line on what you’ll find here: photos, projects, sport…]",
+"[Una línea sobre lo que encontrarás aquí: fotos, proyectos, deporte…]",
+"[Une ligne sur ce que vous trouverez ici : photos, projets, sport…]"
+],
+"<b>Immagine principale</b>img/pedaliera-1.jpg · 16:10": [
+"<b>Main image</b>img/pedaliera-1.jpg · 16:10",
+"<b>Imagen principal</b>img/pedaliera-1.jpg · 16:10",
+"<b>Image principale</b>img/pedaliera-1.jpg · 16:10"
+],
+"<b>Dettaglio</b>img/pedaliera-2.jpg · 4:3": [
+"<b>Detail</b>img/pedaliera-2.jpg · 4:3",
+"<b>Detalle</b>img/pedaliera-2.jpg · 4:3",
+"<b>Détail</b>img/pedaliera-2.jpg · 4:3"
+],
+"<b>Dettaglio</b>img/pedaliera-3.jpg · 4:3": [
+"<b>Detail</b>img/pedaliera-3.jpg · 4:3",
+"<b>Detalle</b>img/pedaliera-3.jpg · 4:3",
+"<b>Détail</b>img/pedaliera-3.jpg · 4:3"
+],
+"<b>Immagine principale</b>img/aeropod-1.jpg · 16:10": [
+"<b>Main image</b>img/aeropod-1.jpg · 16:10",
+"<b>Imagen principal</b>img/aeropod-1.jpg · 16:10",
+"<b>Image principale</b>img/aeropod-1.jpg · 16:10"
+],
+"<b>Dettaglio</b>img/aeropod-2.jpg · 4:3": [
+"<b>Detail</b>img/aeropod-2.jpg · 4:3",
+"<b>Detalle</b>img/aeropod-2.jpg · 4:3",
+"<b>Détail</b>img/aeropod-2.jpg · 4:3"
+],
+"<b>Dettaglio</b>img/aeropod-3.jpg · 4:3": [
+"<b>Detail</b>img/aeropod-3.jpg · 4:3",
+"<b>Detalle</b>img/aeropod-3.jpg · 4:3",
+"<b>Détail</b>img/aeropod-3.jpg · 4:3"
+],
+"<b>Immagine principale</b>img/tesi-1.jpg · 16:10": [
+"<b>Main image</b>img/tesi-1.jpg · 16:10",
+"<b>Imagen principal</b>img/tesi-1.jpg · 16:10",
+"<b>Image principale</b>img/tesi-1.jpg · 16:10"
+],
+"<b>Dettaglio</b>img/tesi-2.jpg · 4:3": [
+"<b>Detail</b>img/tesi-2.jpg · 4:3",
+"<b>Detalle</b>img/tesi-2.jpg · 4:3",
+"<b>Détail</b>img/tesi-2.jpg · 4:3"
+],
+"<b>Dettaglio</b>img/tesi-3.jpg · 4:3": [
+"<b>Detail</b>img/tesi-3.jpg · 4:3",
+"<b>Detalle</b>img/tesi-3.jpg · 4:3",
+"<b>Détail</b>img/tesi-3.jpg · 4:3"
+]
+});
