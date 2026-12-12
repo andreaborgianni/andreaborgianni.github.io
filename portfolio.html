@@ -608,6 +608,18 @@ header .btn{white-space:nowrap}
 .mp .lang-row button{flex:1;height:40px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;cursor:pointer}
 .mp .lang-row button[aria-current]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .visits{font-variant-numeric:tabular-nums;color:var(--mu)}
+.ap-main{background:#fff}
+.ap-main img{object-fit:contain;object-position:50% 18%}
+.ap-cap.ap-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:left;padding:22px 26px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:linear-gradient(to top,rgba(255,255,255,.98) 70%,rgba(255,255,255,0));color:#1d1d1f}
+.ap-cap strong{font-size:clamp(17px,1.7vw,22px);line-height:1.25;font-weight:600;letter-spacing:-.01em;color:#1d1d1f;max-width:38ch}
+.ap-cap span:not(.ap-tag){font-size:15px;line-height:1.45;color:#55555b;max-width:52ch}
+.ap-tag{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--ac);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ap-cap .btn{margin-top:6px}
+@media(max-width:700px){.ap-main{aspect-ratio:auto!important;display:block}.ap-main img{position:relative;height:auto;aspect-ratio:16/10}.ap-cap.ap-cap{position:relative;background:#fff;padding:4px 18px 20px}}
+.tesi-ph{background:#fff}
+.tesi-ph img{object-fit:contain}
+.tesi-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
+.tesi-pdf span{color:var(--mu);font-size:15px}
 </style>
 </head>
 <body class="draft">
@@ -716,28 +728,35 @@ header .btn{white-space:nowrap}
    <article class="pj rv" id="p-aeropod">
     <div class="pj-top">
      <span class="no" aria-hidden="true">04</span>
-     <div><span class="meta">Progetto personale</span><h3>AeroPod, stima della resistenza su strada</h3></div>
-     <ul class="tags"><li>Aerodinamica</li><li>MATLAB</li></ul>
+     <div><span class="meta">Progetto personale · in sviluppo</span><h3>AeroPod, stima della resistenza su strada</h3></div>
+     <ul class="tags"><li>Aerodinamica</li><li>Elettronica</li><li>Firmware</li></ul>
     </div>
-    <div class="pj-gal"><figure class="ph"><figcaption><b>Immagine principale</b>img/aeropod-1.jpg · 16:10</figcaption></figure><figure class="ph"><figcaption><b>Dettaglio</b>img/aeropod-2.jpg · 4:3</figcaption></figure><figure class="ph"><figcaption><b>Dettaglio</b>img/aeropod-3.jpg · 4:3</figcaption></figure></div>
+    <div class="pj-gal">
+     <figure class="ph ap-main"><img src="img/aeropod-1.jpg" alt="Render del sensore AeroPod: scatola da manubrio con la sonda a cinque fori in ottone" loading="lazy" decoding="async">
+      <figcaption class="ap-cap"><span class="ap-tag">Cerco collaboratori</span><strong>L’idea: un sensore da manubrio che misura il CdA mentre pedali, su strada.</strong><span>È progettato e verificato al computer; ora va costruito e provato. Cerco persone che vogliano svilupparlo con me.</span><a class="btn sm" href="mailto:borgianni2003@gmail.com?subject=AeroPod%20-%20collaborazione">Vuoi collaborare? Scrivimi</a></figcaption>
+     </figure>
+     <figure class="ph tesi-ph"><img src="img/aeropod-2.jpg" alt="Schema del sistema: sonda, sensori di pressione e microcontrollore, collegati a misuratore di potenza, sensore di velocità, ciclocomputer e PC" loading="lazy" decoding="async"></figure>
+     <figure class="ph tesi-ph"><img src="img/aeropod-3.jpg" alt="Grafico della sensibilità: allo stesso sforzo il sensore distingue circa 1 W a 45 km/h" loading="lazy" decoding="async"></figure>
+    </div>
     <div class="pj-txt">
-     <div><h4>Problema</h4><p class="todo">[Che cosa andava risolto e con quali vincoli.]</p></div>
-     <div><h4>Approccio</h4><p class="todo">[Cosa hai fatto e con quali strumenti.]</p></div>
-     <div><h4>Risultato</h4><p class="todo">[Un numero o un fatto verificabile.]</p></div>
+     <div><h4>Problema</h4><p>Per conoscere il proprio CdA in bici di solito serve una galleria del vento. L’idea è stimarlo su strada, durante le uscite normali, con un sensore montato sul manubrio.</p></div>
+     <div><h4>Approccio</h4><p>Sonda a cinque fori con tre sensori di pressione differenziale e un nRF52840 con Zephyr. Il sensore prende potenza e velocità dai sensori della bici e la posizione dal ciclocomputer, poi ricava CdA e Crr dai tratti senza pedalare e dai giri chiusi.</p></div>
+     <div><h4>Risultato</h4><p>Per ora è virtuale: firmware, disegni 3D e distinta base sono pronti. Su 120 uscite simulate distingue una differenza di CdA di 0,0009 m², circa 1 W a 45 km/h, con il 95% di confidenza. Il prossimo passo è il primo prototipo, circa 195 € di componenti.</p></div>
     </div>
    </article>
    <article class="pj rv" id="p-tesi">
     <div class="pj-top">
      <span class="no" aria-hidden="true">05</span>
      <div><span class="meta">Università di Pisa · Tesi triennale</span><h3>Elementi finiti per strutture monodimensionali</h3></div>
-     <ul class="tags"><li>MATLAB</li><li>Metodo degli elementi finiti</li></ul>
+     <ul class="tags"><li>MATLAB</li><li>Metodo degli elementi finiti</li><li>Trave di Eulero-Bernoulli</li></ul>
     </div>
-    <div class="pj-gal"><figure class="ph"><figcaption><b>Immagine principale</b>img/tesi-1.jpg · 16:10</figcaption></figure><figure class="ph"><figcaption><b>Dettaglio</b>img/tesi-2.jpg · 4:3</figcaption></figure><figure class="ph"><figcaption><b>Dettaglio</b>img/tesi-3.jpg · 4:3</figcaption></figure></div>
+    <div class="pj-gal"><figure class="ph tesi-ph"><img src="img/tesi-1.jpg" alt="Frontespizio della tesi: Analisi FEM di strutture aeronautiche monodimensionali, Università di Pisa" loading="lazy" decoding="async"></figure><figure class="ph tesi-ph"><img src="img/tesi-2.jpg" alt="Grafico della validazione: spostamenti FEM nei nodi sovrapposti alla linea elastica analitica" loading="lazy" decoding="async"></figure><figure class="ph tesi-ph"><img src="img/tesi-3.jpg" alt="Tabella dell’errore in punta con discontinuità di rigidezza dentro un elemento o su un nodo" loading="lazy" decoding="async"></figure></div>
     <div class="pj-txt">
-     <div><h4>Problema</h4><p class="todo">[Che cosa andava risolto e con quali vincoli.]</p></div>
-     <div><h4>Approccio</h4><p class="todo">[Cosa hai fatto e con quali strumenti.]</p></div>
-     <div><h4>Risultato</h4><p class="todo">[Un numero o un fatto verificabile.]</p></div>
+     <div><h4>Problema</h4><p>Nei modelli FEM di trave 1D gli spostamenti calcolati nei nodi possono coincidere esattamente con la soluzione analitica. Ho studiato quando succede e se basta per fidarsi del risultato.</p></div>
+     <div><h4>Approccio</h4><p>Dalla forma debole alla formulazione di Galerkin, con l’elemento trave di Eulero-Bernoulli e le funzioni cubiche di Hermite. Ho scritto un codice MATLAB e l’ho confrontato con la linea elastica su una mensola in alluminio 7075-T6, poi con rigidezza a gradino, carico lineare e vincoli fuori nodo.</p></div>
+     <div><h4>Risultato</h4><p>I nodi sono esatti con ogni mesh, ma con un solo elemento l’errore a metà trave è del 5,88%. Se la discontinuità di rigidezza cade dentro un elemento, l’errore in punta resta (5,94% con 2 e 4 elementi) e si annulla solo mettendo un nodo sulla discontinuità.</p></div>
     </div>
+    <p class="tesi-pdf"><a class="btn" href="Tesi%20Andrea%20Borgianni%20triennale.pdf" target="_blank" rel="noopener">Leggi la tesi (PDF)</a><span>Relatori: Prof. Roberto Paroni, Dott. Marco Picchi Scardaoni · A.A. 2025/2026</span></p>
    </article>
    <div class="pj-add rv"><b>Altro progetto?</b>Copia un blocco &lt;article class="pj"&gt; qui sopra.</div>
   </div>
