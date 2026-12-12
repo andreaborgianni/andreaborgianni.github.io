@@ -374,11 +374,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "© <span id=\"yr\">2026</span> Andrea Borgianni · Pisa <span class=\"mono\">43°43′ N 10°24′ E</span>",
 "© <span id=\"yr\">2026</span> Andrea Borgianni · Pise <span class=\"mono\">43°43′ N 10°24′ E</span>"
 ],
-"Studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Nei team universitari di Formula Student e razzi da competizione progetto componenti in SOLIDWORKS e li verifico agli elementi finiti in ANSYS.": [
-"Master’s student in Aeronautical Engineering at the University of Pisa. In the university Formula Student and competition rocketry teams I design parts in SOLIDWORKS and verify them with finite element analysis in ANSYS.",
-"Estudiante de máster en Ingeniería Aeronáutica en la Universidad de Pisa. En los equipos universitarios de Formula Student y de cohetes de competición diseño componentes en SOLIDWORKS y los verifico por elementos finitos en ANSYS.",
-"Étudiant en master d’ingénierie aéronautique à l’Université de Pise. Dans les équipes universitaires de Formula Student et de fusées de compétition, je conçois des pièces dans SOLIDWORKS et je les vérifie par éléments finis dans ANSYS."
-],
+"Ingegnere aerospaziale e triathleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.": ["Aerospace engineer and triathlete, now a master’s student in Aeronautical Engineering at the University of Pisa.", "Ingeniero aeroespacial y triatleta, ahora estudiante de máster en Ingeniería Aeronáutica en la Universidad de Pisa.", "Ingénieur aérospatial et triathlète, aujourd’hui étudiant en master d’ingénierie aéronautique à l’Université de Pise."],
 "Vedi i progetti": [
 "See the projects",
 "Ver los proyectos",

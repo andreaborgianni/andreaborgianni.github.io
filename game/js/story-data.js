@@ -199,7 +199,7 @@
             img: '../img/profilo-andrea.jpg',
             text: [
               'Volo AB2026 da Pisa verso il tuo progetto. Classe: Ingegneria.',
-              'Sono Andrea, studente magistrale di Ingegneria Aeronautica all’Università di Pisa. Nei team universitari di Formula Student e razzi da competizione progetto componenti in SOLIDWORKS e li verifico agli elementi finiti in ANSYS.'
+              'Sono Andrea, ingegnere aerospaziale e triathleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.'
             ]
           },
           {
