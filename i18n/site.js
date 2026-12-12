@@ -1,5 +1,8 @@
 /* Dizionario del sito: "frase italiana": [inglese, spagnolo, francese]. Generato con cura: per correggere una traduzione modifica la voce qui. */
 window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
+"Modello agli elementi finiti di una trave: elementi, nodi e carichi applicati": ["Finite element model of a beam: elements, nodes and applied loads", "Modelo de elementos finitos de una viga: elementos, nodos y cargas aplicadas", "Modèle aux éléments finis d’une poutre : éléments, nœuds et charges appliquées"],
+"Analisi FEM della struttura di un’ala": ["FEM analysis of a wing structure", "Análisis FEM de la estructura de un ala", "Analyse FEM de la structure d’une aile"],
+"Infittimento della mesh vicino a una discontinuità strutturale": ["Mesh refinement near a structural discontinuity", "Refinamiento de la malla cerca de una discontinuidad estructural", "Raffinement du maillage près d’une discontinuité structurelle"],
 "Testa della sonda a cinque fori: una presa al centro e quattro a 45°": ["Head of the five-hole probe: one port in the centre and four at 45°", "Cabeza de la sonda de cinco agujeros: una toma en el centro y cuatro a 45°", "Tête de la sonde à cinq trous : une prise au centre et quatre à 45°"],
 "Progetto personale · in sviluppo": ["Personal project · in development", "Proyecto personal · en desarrollo", "Projet personnel · en développement"],
 "Elettronica": ["Electronics", "Electrónica", "Électronique"],
