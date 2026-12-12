@@ -278,7 +278,7 @@ html[data-theme=dark] .pfl{background:radial-gradient(circle at 92% 8%,rgba(255,
 .row{display:grid;grid-template-columns:1fr auto;gap:20px;padding:20px 0;border-bottom:1px solid var(--ln);align-items:baseline}
 .row h3{font-size:17px;letter-spacing:-.01em}
 .row p{color:var(--mu);font-size:15px;margin-top:2px}
-.row span{font:400 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--mu2);white-space:nowrap}
+.row span{font:500 13.5px/1.4 var(--sans);letter-spacing:0;color:var(--mu);white-space:nowrap}
 .cv{margin-top:36px}
 
 /* Contatti */
@@ -530,6 +530,8 @@ header.open .mb .x{display:block}
 .nsel-pl{display:none}
 @media(max-width:860px){.nsel{display:none}}
 .lsw-slot{display:inline-flex}
+.pc-white{background:#fff}
+.pc-badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 11px;border-radius:99px;background:var(--ac);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 header .btn{white-space:nowrap}
 @media(max-width:380px){header .btn.sm{font-size:12.5px;padding-left:10px;padding-right:10px}header .brand{font-size:15px;gap:6px}header .w.nav{gap:6px;padding-left:16px;padding-right:16px}}
 @media(max-width:1040px){nav a:not(.btn){display:none}nav{gap:8px}}
@@ -666,11 +668,11 @@ header .btn{white-space:nowrap}
      <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Pedaliera e frenata d’emergenza</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-aeropod">
-     <figure class="ph"><figcaption><b>Progetto in corso</b></figcaption></figure>
-     <div class="cb"><span class="meta">Progetto personale</span><h3>AeroPod, resistenza su strada</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+     <figure class="ph pc-white"><img src="img/aeropod-card.jpg" alt="Render del sensore AeroPod: scatola da manubrio con la sonda a cinque fori in ottone" loading="lazy" decoding="async"><span class="pc-badge">Cerco collaboratori</span></figure>
+     <div class="cb"><span class="meta">Progetto personale · in sviluppo</span><h3>AeroPod, resistenza su strada</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-tesi">
-     <figure class="ph"><figcaption><b>Progetto in corso</b></figcaption></figure>
+     <figure class="ph pc-white"><img src="img/tesi-1.jpg" alt="Modello agli elementi finiti di una trave: elementi, nodi e carichi applicati" loading="lazy" decoding="async"></figure>
      <div class="cb"><span class="meta">Università di Pisa · Tesi triennale</span><h3>Elementi finiti per strutture monodimensionali</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
    </div>
