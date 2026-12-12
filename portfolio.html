@@ -608,6 +608,8 @@ header .btn{white-space:nowrap}
 .mp .lang-row button{flex:1;height:40px;border-radius:12px;border:1px solid color-mix(in srgb,var(--tx) 14%,transparent);background:transparent;color:var(--tx);font:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;cursor:pointer}
 .mp .lang-row button[aria-current]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .visits{font-variant-numeric:tabular-nums;color:var(--mu)}
+.pj-gal.ap-gal .ap-side{grid-row:span 2}
+@media(max-width:860px){.pj-gal.ap-gal .ap-side{grid-column:1/-1;grid-row:auto;aspect-ratio:16/10}}
 .ap-main{background:#fff}
 .ap-main img{object-fit:contain;object-position:50% 18%}
 .ap-cap.ap-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:left;padding:22px 26px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:linear-gradient(to top,rgba(255,255,255,.98) 70%,rgba(255,255,255,0));color:#1d1d1f}
@@ -731,12 +733,11 @@ header .btn{white-space:nowrap}
      <div><span class="meta">Progetto personale · in sviluppo</span><h3>AeroPod, stima della resistenza su strada</h3></div>
      <ul class="tags"><li>Aerodinamica</li><li>Elettronica</li><li>Firmware</li></ul>
     </div>
-    <div class="pj-gal">
+    <div class="pj-gal ap-gal">
      <figure class="ph ap-main"><img src="img/aeropod-1.jpg" alt="Render del sensore AeroPod: scatola da manubrio con la sonda a cinque fori in ottone" loading="lazy" decoding="async">
       <figcaption class="ap-cap"><span class="ap-tag">Cerco collaboratori</span><strong>L’idea: un sensore da manubrio che misura il CdA mentre pedali, su strada.</strong><span>È progettato e verificato al computer; ora va costruito e provato. Cerco persone che vogliano svilupparlo con me.</span><a class="btn sm" href="mailto:borgianni2003@gmail.com?subject=AeroPod%20-%20collaborazione">Vuoi collaborare? Scrivimi</a></figcaption>
      </figure>
-     <figure class="ph tesi-ph"><img src="img/aeropod-2.jpg" alt="Schema del sistema: sonda, sensori di pressione e microcontrollore, collegati a misuratore di potenza, sensore di velocità, ciclocomputer e PC" loading="lazy" decoding="async"></figure>
-     <figure class="ph tesi-ph"><img src="img/aeropod-3.jpg" alt="Grafico della sensibilità: allo stesso sforzo il sensore distingue circa 1 W a 45 km/h" loading="lazy" decoding="async"></figure>
+     <figure class="ph tesi-ph ap-side"><img src="img/aeropod-2.jpg" alt="Testa della sonda a cinque fori: una presa al centro e quattro a 45°" loading="lazy" decoding="async"></figure>
     </div>
     <div class="pj-txt">
      <div><h4>Problema</h4><p>Per conoscere il proprio CdA in bici di solito serve una galleria del vento. L’idea è stimarlo su strada, durante le uscite normali, con un sensore montato sul manubrio.</p></div>

@@ -1,5 +1,6 @@
 /* Dizionario del sito: "frase italiana": [inglese, spagnolo, francese]. Generato con cura: per correggere una traduzione modifica la voce qui. */
 window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
+"Testa della sonda a cinque fori: una presa al centro e quattro a 45°": ["Head of the five-hole probe: one port in the centre and four at 45°", "Cabeza de la sonda de cinco agujeros: una toma en el centro y cuatro a 45°", "Tête de la sonde à cinq trous : une prise au centre et quatre à 45°"],
 "Progetto personale · in sviluppo": ["Personal project · in development", "Proyecto personal · en desarrollo", "Projet personnel · en développement"],
 "Elettronica": ["Electronics", "Electrónica", "Électronique"],
 "Firmware": ["Firmware", "Firmware", "Firmware"],
