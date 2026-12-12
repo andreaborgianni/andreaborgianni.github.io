@@ -1,5 +1,8 @@
 /* Dizionario del sito: "frase italiana": [inglese, spagnolo, francese]. Generato con cura: per correggere una traduzione modifica la voce qui. */
 window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
+"Lancio": ["Launch", "Lanzamiento", "Lancement"],
+"Lancio alla EuRoC": ["Launch at EuRoC", "Lanzamiento en la EuRoC", "Lancement à l’EuRoC"],
+"Lancio del razzo di StarPi alla EuRoC": ["StarPi rocket launch at EuRoC", "Lanzamiento del cohete de StarPi en la EuRoC", "Lancement de la fusée de StarPi à l’EuRoC"],
 "Foto, verifiche e risultati arriveranno a fine stagione.": ["Photos, analyses and results will come at the end of the season.", "Las fotos, las verificaciones y los resultados llegarán a final de temporada.", "Les photos, les vérifications et les résultats arriveront en fin de saison."],
 "Disegno e documentazione tecnica": ["Technical drawings and documentation", "Dibujo y documentación técnica", "Dessin et documentation technique"],
 "Messe in tavola, distinte base (BOM) e documenti tecnici. Leggo e interpreto i disegni tecnici, quote e tolleranze comprese.": ["Engineering drawings, bills of materials (BOM) and technical documents. I read and interpret technical drawings, dimensions and tolerances included.", "Planos de fabricación, listas de materiales (BOM) y documentos técnicos. Leo e interpreto dibujos técnicos, cotas y tolerancias incluidas.", "Mises en plan, nomenclatures (BOM) et documents techniques. Je lis et j’interprète les dessins techniques, cotes et tolérances comprises."],
