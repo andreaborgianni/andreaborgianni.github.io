@@ -825,33 +825,6 @@ function spy(){var y=innerHeight*.35,cur=null;secs.forEach(function(s,i){if(!s)r
 addEventListener('scroll',function(){requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(spy);spy()})();
 </script>
-<script>
-/* Suoni da cabina: chime PA e disinserimento autopilota (file in suoni/), click d'interruttore sintetizzato */
-(function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;var ctx=null,last=0;
-function C(){if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();return ctx}
-function bell(f,t,vol,dur){var c=C(),o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();
- o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.76;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
- g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(vol*.18,t+.004);g2.gain.exponentialRampToValueAtTime(.0001,t+dur*.35);
- o.connect(g).connect(c.destination);o2.connect(g2).connect(c.destination);o.start(t);o2.start(t);o.stop(t+dur+.05);o2.stop(t+dur+.05)}
-function click(t){var c=C(),n=Math.floor(c.sampleRate*.03),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
- for(var i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
- var s=c.createBufferSource(),hp=c.createBiquadFilter(),g=c.createGain();s.buffer=b;hp.type='bandpass';hp.frequency.value=2600;hp.Q.value=1.2;g.gain.value=.35;
- s.connect(hp).connect(g).connect(c.destination);s.start(t)}
-var A={},rm=matchMedia('(prefers-reduced-motion:reduce)');
-function play(k,vol){var a=A[k];if(!a){a=A[k]=new Audio('suoni/'+k+'.mp3');a.preload='auto'}var p=a.cloneNode();p.volume=vol;var r=p.play();if(r&&r.catch)r.catch(function(){})}
-var snd={
- sw:function(){click(C().currentTime)},
- ding:function(){play('chime-pa',.35)},
- dong:function(){play('chime-pa',.45)},
- ap:function(){play('autopilot-off',.3)}
-};
-window.cabinSnd=snd;
-var MAP=[['.tg','ap'],['.mb,.yd-rp,.hs-dots,#hs','sw'],['.nsel a,.mp a:not(.nav-x),.fl-wp','ding'],['a.btn,nav a.nav-x,.mp a.nav-x,.pfl,.pcard','dong']];
-document.addEventListener('pointerdown',function(e){var now=performance.now();if(now-last<120)return;
- for(var i=0;i<MAP.length;i++){if(e.target.closest(MAP[i][0])){last=now;try{snd[MAP[i][1]]()}catch(x){}return}}},true);
-})();
-</script>
 <script src="js/visits.js" defer></script>
 </body>
 </html>

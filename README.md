@@ -19,7 +19,6 @@ Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 ├── oltre-ingegneria.html    Video e altri lavori
 ├── cv-andrea-borgianni.pdf
 ├── img/                     Foto e icone condivise da sito e gioco
-├── suoni/                   Suoni usati dal sito professionale
 ├── game/
 │   ├── index.html           Il gioco
 │   ├── css/cabin.css        Cabina, finestrino, luci, pannelli
@@ -59,7 +58,7 @@ Importa il repository, scegli il preset **Other**, lascia vuoti build command e 
 | Timbri, dialoghi, quiz, oggetti, pagine della rivista | `game/js/story-data.js` |
 | Rotta, quote e durata delle fasi del volo | costanti in cima a `game/js/main.js` |
 | Colori del cielo per ora del giorno | tabella `PALETTES` in `game/js/sky-engine.js` |
-| Volume e timbro dei suoni | `game/js/audio.js` |
+| Volume e timbro dei suoni del gioco | `game/js/audio.js` |
 
 Le foto vengono lette da `img/` nella radice, così sito e gioco usano gli stessi file.
 
