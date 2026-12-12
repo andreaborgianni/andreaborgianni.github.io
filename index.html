@@ -254,7 +254,8 @@ html[data-theme=dark] .pfl{background:radial-gradient(circle at 92% 8%,rgba(255,
 .fem-clr{border:0;background:var(--hov);color:var(--tx);font:500 11px/1 var(--mono);padding:5px 8px;border-radius:7px;cursor:pointer;transition:background .2s}
 .fem-clr:hover{background:var(--ln)}
 
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:1180px){.svc{grid-template-columns:repeat(2,1fr)}}
 .svc>div{background:var(--tile);border-radius:28px;padding:32px 30px 30px;display:flex;flex-direction:column}
 .svc .ic{width:40px;height:40px;color:var(--lk);margin-bottom:22px}
 .svc h3{font-size:23px;line-height:1.2;letter-spacing:-.015em;margin-bottom:10px}
@@ -735,6 +736,9 @@ header .btn{white-space:nowrap}
     <div class="rv">
      <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v28h28"/><path d="M11 26c3-9 6-14 9-10s5 6 10-6"/></svg>
      <h3>Calcolo e automazione</h3><p>Script MATLAB per dimensionamenti ripetitivi, modelli fisici semplificati e analisi di dati sperimentali.</p><p class="out"><b>Consegna:</b> script documentati e riutilizzabili</p></div>
+    <div class="rv">
+     <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5h15l7 7v23H10z"/><path d="M25 5v7h7M15 18h12M15 23h12M15 28h7"/></svg>
+     <h3>Disegno e documentazione tecnica</h3><p>Messe in tavola, distinte base (BOM) e documenti tecnici. Leggo e interpreto i disegni tecnici, quote e tolleranze comprese.</p><p class="out"><b>Consegna:</b> tavole, BOM e documenti pronti per l’officina</p></div>
    </div>
   </div>
  </section>
