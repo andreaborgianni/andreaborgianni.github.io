@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://andreaborgianni.github.io/sitemap.xml
