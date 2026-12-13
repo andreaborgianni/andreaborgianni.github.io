@@ -35,7 +35,7 @@ Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 
 1. Fai il push sul branch `main` del repository `andreaborgianni/andreaborgianni.github.io`.
 2. Su GitHub apri **Settings → Pages** e controlla che la sorgente sia **Deploy from a branch**, branch `main`, cartella `/ (root)`.
-3. Dopo uno o due minuti il sito è online su `https://andreaborgianni.github.io/`.
+3. Dopo uno o due minuti il sito è online su `https://borgianni.com/` (e su `https://andreaborgianni.github.io/`).
 
 Tutti i percorsi sono relativi (`./game/index.html`, `../img/...`), quindi il sito funziona anche in una sottocartella, su Vercel o aprendo i file in locale.
 
