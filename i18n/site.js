@@ -531,11 +531,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "Acierta el apogeo.",
 "Visez l’apogée."
 ],
-"Un minigioco dal mio lavoro con StarPi.": [
-"A mini-game from my work with StarPi.",
-"Un minijuego de mi trabajo con StarPi.",
-"Un mini-jeu tiré de mon travail avec StarPi."
-],
+"Prova la sfida della EuRoC con il razzo di StarPi.": ["Try the EuRoC challenge with the StarPi rocket.", "Prueba el reto de la EuRoC con el cohete de StarPi.", "Relevez le défi de l’EuRoC avec la fusée de StarPi."],
 "Pronto al lancio": [
 "Ready for launch",
 "Listo para el lanzamiento",
