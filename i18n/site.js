@@ -279,11 +279,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "Ingeniería Aeronáutica<small>Máster en curso, Universidad de Pisa</small>",
 "Ingénierie aéronautique<small>Master en cours, Université de Pise</small>"
 ],
-"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical e Fluent, Simulink</small>": [
-"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical and Fluent, Simulink</small>",
-"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical y Fluent, Simulink</small>",
-"SOLIDWORKS, ANSYS, MATLAB<small>Mechanical et Fluent, Simulink</small>"
-],
+"SOLIDWORKS, CATIA, ANSYS, MATLAB<small>ANSYS Mechanical, Simulink</small>": ["SOLIDWORKS, CATIA, ANSYS, MATLAB<small>ANSYS Mechanical, Simulink</small>", "SOLIDWORKS, CATIA, ANSYS, MATLAB<small>ANSYS Mechanical, Simulink</small>", "SOLIDWORKS, CATIA, ANSYS, MATLAB<small>ANSYS Mechanical, Simulink</small>"],
 "Formula Student e razzi<small>E-Team Squadra Corse, StarPi Rocketry</small>": [
 "Formula Student and rockets<small>E-Team Squadra Corse, StarPi Rocketry</small>",
 "Formula Student y cohetes<small>E-Team Squadra Corse, StarPi Rocketry</small>",

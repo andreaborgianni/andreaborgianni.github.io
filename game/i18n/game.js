@@ -171,11 +171,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "Notas sobre el pasajero",
 "Notes sur le passager"
 ],
-"Bagaglio a mano: SOLIDWORKS, ANSYS Mechanical e Fluent, MATLAB e Simulink.": [
-"Hand luggage: SOLIDWORKS, ANSYS Mechanical and Fluent, MATLAB and Simulink.",
-"Equipaje de mano: SOLIDWORKS, ANSYS Mechanical y Fluent, MATLAB y Simulink.",
-"Bagage à main : SOLIDWORKS, ANSYS Mechanical et Fluent, MATLAB et Simulink."
-],
+"Bagaglio a mano: SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB e Simulink.": ["Hand luggage: SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB and Simulink.", "Equipaje de mano: SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB y Simulink.", "Bagage à main : SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB et Simulink."],
 "Richieste speciali: un progetto che finisca su un veicolo vero.": [
 "Special requests: a project that ends up on a real vehicle.",
 "Peticiones especiales: un proyecto que acabe en un vehículo real.",
@@ -316,11 +312,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "El portátil",
 "L’ordinateur portable"
 ],
-"Sul portatile ci sono SOLIDWORKS, ANSYS Mechanical e Fluent, MATLAB e Simulink.": [
-"The laptop has SOLIDWORKS, ANSYS Mechanical and Fluent, MATLAB and Simulink.",
-"En el portátil están SOLIDWORKS, ANSYS Mechanical y Fluent, MATLAB y Simulink.",
-"Sur l’ordinateur, il y a SOLIDWORKS, ANSYS Mechanical et Fluent, MATLAB et Simulink."
-],
+"Sul portatile ci sono SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB e Simulink.": ["The laptop has SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB and Simulink.", "En el portátil están SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB y Simulink.", "Sur l’ordinateur, il y a SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB et Simulink."],
 "Il flusso è sempre lo stesso: modello in CAD, verifica agli elementi finiti, poi la prova vera.": [
 "The workflow is always the same: CAD model, finite element check, then the real test.",
 "El flujo es siempre el mismo: modelo en CAD, verificación por elementos finitos y luego el ensayo real.",

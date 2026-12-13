@@ -206,7 +206,7 @@
             title: 'Note sul passeggero',
             img: '../img/eteam-officina.jpg',
             text: [
-              'Bagaglio a mano: SOLIDWORKS, ANSYS Mechanical e Fluent, MATLAB e Simulink.',
+              'Bagaglio a mano: SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB e Simulink.',
               '[INSERISCI QUI tre parole che ti descrivono, per esempio: preciso, testardo, curioso]',
               'Richieste speciali: un progetto che finisca su un veicolo vero.'
             ]
@@ -290,7 +290,7 @@
             title: 'Il portatile',
             img: '../img/cilindro-ansys.jpg',
             text: [
-              'Sul portatile ci sono SOLIDWORKS, ANSYS Mechanical e Fluent, MATLAB e Simulink.',
+              'Sul portatile ci sono SOLIDWORKS, CATIA, ANSYS Mechanical, MATLAB e Simulink.',
               'Il flusso è sempre lo stesso: modello in CAD, verifica agli elementi finiti, poi la prova vera.'
             ]
           },
