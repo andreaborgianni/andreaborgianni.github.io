@@ -538,6 +538,11 @@ header.open .mb .x{display:block}
 @media(max-width:860px){.nsel{display:none}}
 .lsw-slot{display:inline-flex}
 .pc-white{background:#fff}
+.pc-wip{isolation:isolate}
+.pc-wip:before{content:"";position:absolute;inset:0;z-index:-2;background:url(img/pedaliera-cad.jpg) 50% 48%/auto 112% no-repeat;opacity:.38;mix-blend-mode:multiply;filter:blur(.8px);-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);-webkit-mask-size:min(100%,330px) 100%;mask-size:min(100%,330px) 100%;-webkit-mask-position:50% 50%;mask-position:50% 50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+[data-theme=dark] .pc-wip:before{filter:invert(1) hue-rotate(180deg) blur(.8px);mix-blend-mode:screen;opacity:.4}
+.pc-wip:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 30% at 50% 50%,var(--ph) 25%,transparent)}
+.pc-wip figcaption b{font-size:15px}
 .pc-badge{position:absolute;top:14px;left:14px;z-index:2;padding:6px 11px;border-radius:99px;background:var(--ac);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 header .btn{white-space:nowrap}
 @media(max-width:380px){header .btn.sm{font-size:12.5px;padding-left:10px;padding-right:10px}header .brand{font-size:15px;gap:6px}header .w.nav{gap:6px;padding-left:16px;padding-right:16px}}
@@ -671,7 +676,7 @@ header .btn{white-space:nowrap}
      <div class="cb"><span class="meta">StarPi University Rocketry Team · EuRoC</span><h3>Ogiva in composito e corpo del razzo</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-pedaliera">
-     <figure class="ph"><figcaption><b>Progetto in corso</b></figcaption></figure>
+     <figure class="ph pc-wip"><figcaption><b>Progetto in corso</b></figcaption></figure>
      <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Pedaliera e frenata d’emergenza</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-aeropod">
