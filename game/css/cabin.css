@@ -215,7 +215,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
 .door-panel{position:absolute;left:12%;right:12%;top:8%;bottom:8%;border-radius:3px;border:1px solid rgba(0,0,0,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .door-peep{position:absolute;left:44%;top:24%;width:12%;aspect-ratio:1;border-radius:50%;background:#20242c;box-shadow:0 0 0 2px rgba(0,0,0,.2)}
 .door-screen{position:absolute;left:24%;right:24%;top:42%;height:9%;display:grid;place-items:center;border-radius:2px;
-  font:600 clamp(6px,.62vw,10px)/1 ui-monospace,Menlo,Consolas,monospace;color:#ffb347;background:#160c05;
+  font:600 clamp(6px,.62vw,10px)/1 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#ffb347;background:#160c05;
   box-shadow:inset 0 0 6px rgba(255,140,40,.35);text-shadow:0 0 4px rgba(255,150,40,.8)}
 .door-keypad{position:absolute;left:30%;right:30%;top:56%;height:14%;display:grid;grid-template-columns:repeat(3,1fr);gap:8%}
 .door-keypad i{background:color-mix(in srgb,var(--c-plast2) 70%,var(--c-ink));border-radius:1px}
@@ -322,7 +322,7 @@ body.hints-on .hot:not(.item):after{content:"";position:absolute;inset:-6px;bord
 
 /* messaggi segreti tra le stelle, visibili solo di notte */
 .win-msg{inset:auto !important;left:8% !important;right:8% !important;top:13% !important;text-align:center;
-  font:600 clamp(9px,1.05vw,15px)/1.45 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.28em;text-transform:uppercase;color:#f4f6ff;
+  font:600 clamp(9px,1.05vw,15px)/1.45 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f4f6ff;
   text-shadow:0 0 6px #b9c6ff,0 0 16px #6f86ff;opacity:0;transition:opacity 2.2s ease}
 .time-night .win-msg.show{opacity:.95;animation:twinkle 4s ease-in-out infinite}
 body:not(.time-night) .win-msg{opacity:0 !important}
@@ -348,7 +348,7 @@ body:not(.time-night) .win-msg{opacity:0 !important}
   background:#05070b;box-shadow:0 0 0 4px #10141c,0 0 0 5px rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.05);text-align:left}
 .ife-mini > span:not(.hint){position:absolute}
 .ife-mini-top{left:5%;right:5%;top:6%;height:12%;display:flex;align-items:center;gap:8px;
-  font:500 clamp(7px,.7vw,11px)/1 ui-monospace,Menlo,Consolas,monospace;color:#9fb4cc;letter-spacing:.08em}
+  font:500 clamp(7px,.7vw,11px)/1 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#9fb4cc;letter-spacing:.08em}
 .ife-mini-top b{color:#fff;font-weight:600}
 .ife-mini-map{left:5%;right:5%;top:22%;bottom:18%;border-radius:4px;overflow:hidden;
   background:radial-gradient(ellipse at 40% 60%,#163150,#0a1626)}
@@ -397,10 +397,10 @@ body.tray-open .tray-items{opacity:1;pointer-events:auto;transform:none;transiti
   color:#1b1e26;box-shadow:0 10px 18px -8px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.8) inset;transform:rotate(-5deg)}
 .boarding:before{content:"";position:absolute;left:0;right:0;top:0;height:16%;border-radius:6px 6px 0 0;background:#F57A1F}
 .bp-head{position:relative;display:flex;justify-content:space-between;font:700 clamp(5px,.5vw,9px)/1 system-ui,sans-serif;letter-spacing:.08em;color:#fff}
-.bp-name{font:700 clamp(6px,.62vw,11px)/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.bp-name{font:700 clamp(6px,.62vw,11px)/1 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.04em}
 .bp-route{display:flex;align-items:center;gap:6%;font:800 clamp(9px,1.05vw,18px)/1 system-ui,sans-serif}
 .bp-route i{font-style:normal;color:#F57A1F;font-size:.7em}
-.bp-seat{font:500 clamp(5px,.48vw,8px)/1 ui-monospace,Menlo,Consolas,monospace;color:#5b6170}
+.bp-seat{font:500 clamp(5px,.48vw,8px)/1 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#5b6170}
 .bp-seat b{color:#1b1e26}
 .passport-item{width:24%;aspect-ratio:.7;border-radius:4px 7px 7px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10%;
   background:radial-gradient(ellipse at 30% 20%,#7a2534,#4a1520);color:#e9c77b;
@@ -431,7 +431,7 @@ body.tray-open .tray-items{opacity:1;pointer-events:auto;transform:none;transiti
 .pocket-mag{position:absolute;left:12%;top:0;width:36%;height:40%;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 6%;
   background:linear-gradient(135deg,#F57A1F,#c94f08);color:#fff;transform:rotate(-3deg);transform-origin:0 100%;transition:transform .4s var(--spring)}
 .pocket-mag b{font:800 clamp(6px,.6vw,10px)/1 system-ui,sans-serif;letter-spacing:.14em}
-.pocket-mag i{font:500 clamp(5px,.48vw,8px)/1 ui-monospace,Menlo,monospace;font-style:normal;opacity:.8}
+.pocket-mag i{font:500 clamp(5px,.48vw,8px)/1 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-style:normal;opacity:.8}
 .pocket-card{position:absolute;left:54%;top:6%;width:26%;height:34%;border-radius:2px 2px 0 0;background:linear-gradient(180deg,#fff,#e6e2d8);transform:rotate(2deg)}
 .pocket:hover .pocket-mag{transform:rotate(-3deg) translateY(-18%)}
 .ife-mini .hint{top:auto;bottom:100%;transform:translate(-50%,-4px)}
@@ -470,7 +470,7 @@ body.reading-on.time-night .reading-beam{background:linear-gradient(180deg,rgba(
   background:linear-gradient(180deg,color-mix(in srgb,var(--c-plast1) 92%,#fff),var(--c-plast2));
   box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.6),0 14px 30px -12px rgba(0,0,0,.6)}
 .psu-g{position:relative;display:flex;align-items:center;gap:10px}
-.psu-row{font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;color:color-mix(in srgb,var(--c-ink) 80%,var(--c-plast2));letter-spacing:.06em}
+.psu-row{font:700 11px/1 'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:color-mix(in srgb,var(--c-ink) 80%,var(--c-plast2));letter-spacing:.06em}
 .psu-vent{position:relative;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
   background:radial-gradient(circle at 40% 35%,#d9dde3,#8b919b 70%,#5f6570);box-shadow:inset 0 2px 4px rgba(255,255,255,.5),0 2px 4px rgba(0,0,0,.35)}
 .psu-vent i{position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle,#1a1d23 40%,#3a3f48);transition:transform .5s var(--spring)}

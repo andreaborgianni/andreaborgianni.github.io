@@ -1040,7 +1040,7 @@
     for (var la = 30; la < 60; la += 2) { var a = P(la, 0), b = P(la, 30); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); }
     for (var lo = 0; lo < 30; lo += 2) { var c = P(30, lo), d = P(60, lo); x.beginPath(); x.moveTo(c[0], c[1]); x.lineTo(d[0], d[1]); x.stroke(); }
     var fs = (o.mini ? 9 : 11) * dpr;
-    x.font = '500 ' + fs + 'px "IBM Plex Mono",ui-monospace,monospace';
+    x.font = '500 ' + fs + 'px "DM Sans",system-ui,sans-serif';
     if (!o.mini) {
       CITIES.forEach(function (ct) {
         var q = P(ct[1], ct[2]);
@@ -1069,7 +1069,7 @@
     });
     [[A, from.code], [B, to.code]].forEach(function (e) {
       x.fillStyle = '#fff'; x.beginPath(); x.arc(e[0][0], e[0][1], 4 * dpr, 0, TAU); x.fill();
-      x.font = '600 ' + (fs * 1.1) + 'px "IBM Plex Mono",ui-monospace,monospace'; x.fillText(e[1], e[0][0] + 7 * dpr, e[0][1] + 14 * dpr);
+      x.font = '600 ' + (fs * 1.1) + 'px "DM Sans",system-ui,sans-serif'; x.fillText(e[1], e[0][0] + 7 * dpr, e[0][1] + 14 * dpr);
     });
     var pq = along(prog), pn = along(Math.min(1, prog + 0.01)), ang = Math.atan2(pn[1] - pq[1], pn[0] - pq[0]);
     x.save(); x.translate(pq[0], pq[1]); x.rotate(ang + Math.PI / 2);
@@ -1107,7 +1107,7 @@
     x.fillStyle = '#7a4a22'; x.fillRect(-R * 3, 0, R * 6, R * 6);
     x.strokeStyle = '#fff'; x.lineWidth = 1.5 * d;
     x.beginPath(); x.moveTo(-R * 3, 0); x.lineTo(R * 3, 0); x.stroke();
-    x.font = '500 ' + 10 * d + 'px ui-monospace,monospace'; x.fillStyle = '#fff';
+    x.font = '500 ' + 10 * d + 'px "DM Sans",system-ui,sans-serif'; x.fillStyle = '#fff';
     for (var pp = -30; pp <= 30; pp += 5) {
       if (!pp) continue;
       var y = -pp * ppd, len = pp % 10 === 0 ? R * 0.4 : R * 0.2;
@@ -1124,7 +1124,7 @@
       x.fillStyle = 'rgba(70,74,84,.85)'; x.fillRect(xL, cy - th / 2, tw, th);
       x.save(); x.beginPath(); x.rect(xL, cy - th / 2, tw, th); x.clip();
       x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = d;
-      x.font = '500 ' + 11 * d + 'px ui-monospace,monospace';
+      x.font = '500 ' + 11 * d + 'px "DM Sans",system-ui,sans-serif';
       var pxPer = th / (step * 8);
       var base = Math.floor(val / step) * step;
       for (var v = base - step * 5; v <= base + step * 5; v += step) {
@@ -1135,14 +1135,14 @@
       x.restore();
       x.fillStyle = '#000'; x.strokeStyle = '#fff'; x.lineWidth = 1.5 * d;
       x.fillRect(xL - 2 * d, cy - 13 * d, tw + 4 * d, 26 * d); x.strokeRect(xL - 2 * d, cy - 13 * d, tw + 4 * d, 26 * d);
-      x.fillStyle = '#3ee07a'; x.font = '600 ' + 14 * d + 'px ui-monospace,monospace';
+      x.fillStyle = '#3ee07a'; x.font = '600 ' + 14 * d + 'px "DM Sans",system-ui,sans-serif';
       x.fillText(String(Math.round(val)), xL + 6 * d, cy + 5 * d);
-      x.fillStyle = '#58b4ff'; x.font = '500 ' + 10 * d + 'px ui-monospace,monospace';
+      x.fillStyle = '#58b4ff'; x.font = '500 ' + 10 * d + 'px "DM Sans",system-ui,sans-serif';
       x.fillText(label, xL + 4 * d, cy - th / 2 - 6 * d);
     }
     tape(W * 0.04, S.gs || 0, 20, 'KT', false);
     tape(W * 0.82, S.alt || 0, 500, 'FT', true);
-    x.fillStyle = '#3ee07a'; x.font = '600 ' + 11 * d + 'px ui-monospace,monospace';
+    x.fillStyle = '#3ee07a'; x.font = '600 ' + 11 * d + 'px "DM Sans",system-ui,sans-serif';
     var fma = S.onGround ? ['THR REF', 'TO/GA', 'TO/GA'] : S.sub === 'approach' || S.sub === 'flare' ? ['SPD', 'G/S', 'LOC'] : ['SPD', 'VNAV PTH', 'LNAV'];
     fma.forEach(function (t, i) { x.fillText(t, W * (0.22 + i * 0.2), 18 * d); });
     x.fillStyle = 'rgba(70,74,84,.85)'; x.fillRect(cx - R, H - 26 * d, R * 2, 22 * d);
@@ -1156,7 +1156,7 @@
     x.beginPath(); x.arc(cx, cy, R, Math.PI * 1.18, Math.PI * 1.82); x.stroke();
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.setLineDash([3 * d, 5 * d]);
     x.beginPath(); x.arc(cx, cy, R / 2, Math.PI * 1.18, Math.PI * 1.82); x.stroke(); x.setLineDash([]);
-    x.font = '500 ' + 10 * d + 'px ui-monospace,monospace'; x.fillStyle = '#fff';
+    x.font = '500 ' + 10 * d + 'px "DM Sans",system-ui,sans-serif'; x.fillStyle = '#fff';
     for (var hdg = 270; hdg <= 360; hdg += 10) {
       var a = (hdg - 312) * DEG - Math.PI / 2;
       var x1 = cx + Math.cos(a) * R, y1 = cy + Math.sin(a) * R;
@@ -1181,7 +1181,7 @@
     });
     x.fillStyle = '#fff';
     x.beginPath(); x.moveTo(cx, cy - 10 * d); x.lineTo(cx + 7 * d, cy + 8 * d); x.lineTo(cx - 7 * d, cy + 8 * d); x.closePath(); x.fill();
-    x.fillStyle = '#3ee07a'; x.font = '600 ' + 11 * d + 'px ui-monospace,monospace';
+    x.fillStyle = '#3ee07a'; x.font = '600 ' + 11 * d + 'px "DM Sans",system-ui,sans-serif';
     x.fillText('GS ' + Math.round(S.gs || 0) + '  TAS ' + Math.round((S.gs || 0) * 1.02), 10 * d, 18 * d);
     x.fillStyle = '#58b4ff'; x.fillText('TRK 312 MAG', W - 110 * d, 18 * d);
   }
