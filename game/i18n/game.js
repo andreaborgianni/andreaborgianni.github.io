@@ -383,11 +383,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "El asistente de vuelo te pone una insignia de alas: «Te la has ganado».",
 "L’agent de bord t’accroche un insigne à ailes : «Tu l’as bien mérité»."
 ],
-"Ali da junior pilot": [
-"Junior pilot wings",
-"Alas de piloto junior",
-"Ailes de pilote junior"
-],
+"Spilla dell’equipaggio": ["Crew pin", "Insignia de la tripulación", "Insigne de l’équipage"],
 "La spilla che sulle compagnie aeree si regala ai passeggeri più curiosi.": [
 "The pin airlines give to their most curious passengers.",
 "La insignia que las aerolíneas regalan a los pasajeros más curiosos.",
@@ -408,11 +404,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "¡Buenos días y bienvenido a bordo del vuelo AB2026! Soy el asistente de vuelo de esta cabina.",
 "Bonjour et bienvenue à bord du vol AB2026 ! Je suis l’agent de bord de cette cabine."
 ],
-"Il comandante oggi è un passeggero speciale: per conoscerlo esplora la cabina. Ogni scoperta vale un timbro sul passaporto.": [
-"Today the captain is a special passenger: explore the cabin to get to know him. Every discovery earns a stamp in your passport.",
-"Hoy el comandante es un pasajero especial: para conocerlo, explora la cabina. Cada descubrimiento vale un sello en el pasaporte.",
-"Aujourd’hui, le commandant est un passager spécial : explore la cabine pour le découvrir. Chaque découverte vaut un tampon sur le passeport."
-],
+"Oggi a bordo c’è un passeggero speciale, Andrea: per conoscerlo esplora la cabina. Ogni scoperta vale un timbro sul passaporto.": ["Today there’s a special passenger on board, Andrea: explore the cabin to get to know him. Every discovery earns a stamp in your passport.", "Hoy viaja a bordo un pasajero especial, Andrea: para conocerlo, explora la cabina. Cada descubrimiento vale un sello en el pasaporte.", "Aujourd’hui, il y a un passager spécial à bord, Andrea : explore la cabine pour le découvrir. Chaque découverte vaut un tampon sur le passeport."],
 "Bentornato in galley! Cosa ti racconto?": [
 "Welcome back to the galley! What shall I tell you?",
 "¡Bienvenido de nuevo a la galley! ¿Qué te cuento?",
@@ -458,11 +450,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "¡Conocimiento al 100 %! La puerta de la cabina de mando ya se abre para ti.",
 "Connaissance à 100 % ! La porte du cockpit s’ouvre maintenant pour toi."
 ],
-"Dove ha studiato il comandante?": [
-"Where did the captain study?",
-"¿Dónde estudió el comandante?",
-"Où le commandant a-t-il étudié ?"
-],
+"Dove ha studiato Andrea?": ["Where did Andrea study?", "¿Dónde estudió Andrea?", "Où Andrea a-t-il étudié ?"],
 "All’Università di Pisa: prima la triennale in Ingegneria Aerospaziale, ora la magistrale in Aeronautica.": [
 "At the University of Pisa: first a bachelor’s in Aerospace Engineering, now a master’s in Aeronautics.",
 "En la Universidad de Pisa: primero el grado en Ingeniería Aeroespacial, ahora el máster en Aeronáutica.",
@@ -508,11 +496,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "¿Hay algo secreto en este vuelo?",
 "Y a-t-il quelque chose de secret sur ce vol ?"
 ],
-"Shh… di notte guarda bene le stelle dal finestrino. Il comandante ha lasciato dei messaggi.": [
-"Shh… at night, look closely at the stars from the window. The captain left some messages.",
-"Chis… de noche mira bien las estrellas por la ventanilla. El comandante ha dejado mensajes.",
-"Chut… la nuit, regarde bien les étoiles par le hublot. Le commandant a laissé des messages."
-],
+"Shh… di notte guarda bene le stelle dal finestrino. Andrea ha lasciato dei messaggi.": ["Shh… at night, look closely at the stars from the window. Andrea left some messages.", "Chis… de noche mira bien las estrellas por la ventanilla. Andrea ha dejado mensajes.", "Chut… la nuit, regarde bien les étoiles par le hublot. Andrea a laissé des messages."],
 "Puoi cambiare l’ora del volo dal menu in alto a destra.": [
 "You can change the time of the flight from the menu at the top right.",
 "Puedes cambiar la hora del vuelo desde el menú de arriba a la derecha.",
@@ -853,11 +837,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "Bienvenido a la cabina de mando, comandante.",
 "Bienvenue au cockpit, commandant."
 ],
-"Hai raccolto tutti i timbri e ora conosci il pilota di questo volo. Il prossimo progetto può essere il tuo: scrivimi e parliamone.": [
-"You’ve collected every stamp and now you know the pilot of this flight. The next project could be yours: write to me and let’s talk.",
-"Has reunido todos los sellos y ahora conoces al piloto de este vuelo. El próximo proyecto puede ser el tuyo: escríbeme y hablamos.",
-"Tu as récolté tous les tampons et tu connais maintenant le pilote de ce vol. Le prochain projet peut être le tien : écris-moi et parlons-en."
-],
+"Hai raccolto tutti i timbri e ora conosci Andrea. Il prossimo progetto può essere il tuo: scrivimi e parliamone.": ["You’ve collected every stamp and now you know Andrea. The next project could be yours: write to me and let’s talk.", "Has reunido todos los sellos y ahora conoces a Andrea. El próximo proyecto puede ser el tuyo: escríbeme y hablamos.", "Tu as récolté tous les tampons et tu connais maintenant Andrea. Le prochain projet peut être le tien : écris-moi et parlons-en."],
 "Timbri": [
 "Stamps",
 "Sellos",
@@ -1068,11 +1048,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "Cabina de mando · Conocimiento 100 %",
 "Cockpit · Connaissance 100 %"
 ],
-"Hai raccolto tutti i timbri. Ora conosci il pilota di questo volo: il prossimo progetto può essere il tuo.": [
-"You’ve collected every stamp. Now you know the pilot of this flight: the next project could be yours.",
-"Has reunido todos los sellos. Ahora conoces al piloto de este vuelo: el próximo proyecto puede ser el tuyo.",
-"Tu as récolté tous les tampons. Tu connais maintenant le pilote de ce vol : le prochain projet peut être le tien."
-],
+"Hai raccolto tutti i timbri. Ora conosci Andrea: il prossimo progetto può essere il tuo.": ["You’ve collected every stamp. Now you know Andrea: the next project could be yours.", "Has reunido todos los sellos. Ahora conoces a Andrea: el próximo proyecto puede ser el tuyo.", "Tu as récolté tous les tampons. Tu connais maintenant Andrea : le prochain projet peut être le tien."],
 "Scrivi ad Andrea": [
 "Write to Andrea",
 "Escribe a Andrea",

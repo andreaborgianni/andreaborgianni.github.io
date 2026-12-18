@@ -342,8 +342,7 @@
         requires: 'quiz',
         pages: [
           {
-            title: 'Ali da junior pilot',
-            img: '../img/cockpit-simulatore.jpeg',
+            title: 'Spilla dell’equipaggio',
             text: [
               'La spilla che sulle compagnie aeree si regala ai passeggeri più curiosi.',
               'Hai risposto alle domande del quiz di bordo: adesso conosci Andrea meglio di molti passeggeri.'
@@ -362,7 +361,7 @@
       role: 'Assistente di volo',
       greeting: [
         'Buongiorno e benvenuto a bordo del volo AB2026! Sono l’assistente di volo di questa cabina.',
-        'Il comandante oggi è un passeggero speciale: per conoscerlo esplora la cabina. Ogni scoperta vale un timbro sul passaporto.'
+        'Oggi a bordo c’è un passeggero speciale, Andrea: per conoscerlo esplora la cabina. Ogni scoperta vale un timbro sul passaporto.'
       ],
       greetingAgain: 'Bentornato in galley! Cosa ti racconto?',
       hints: {
@@ -380,7 +379,7 @@
       topics: [
         {
           id: 'studi',
-          ask: 'Dove ha studiato il comandante?',
+          ask: 'Dove ha studiato Andrea?',
           lines: [
             'All’Università di Pisa: prima la triennale in Ingegneria Aerospaziale, ora la magistrale in Aeronautica.',
             'Mi ha raccontato che la sua tesi era sugli elementi finiti per le travi. Io ho capito «travi», il resto me lo spieghi tu.'
@@ -424,7 +423,7 @@
           id: 'notte',
           ask: 'C’è qualcosa di segreto su questo volo?',
           lines: [
-            'Shh… di notte guarda bene le stelle dal finestrino. Il comandante ha lasciato dei messaggi.',
+            'Shh… di notte guarda bene le stelle dal finestrino. Andrea ha lasciato dei messaggi.',
             'Puoi cambiare l’ora del volo dal menu in alto a destra.'
           ]
         }
@@ -551,7 +550,7 @@
       locked: 'Porta blindata: si apre quando la Conoscenza arriva al 100%.',
       lockedShort: 'Accesso negato',
       title: 'Benvenuto in cockpit, comandante.',
-      text: 'Hai raccolto tutti i timbri e ora conosci il pilota di questo volo. Il prossimo progetto può essere il tuo: scrivimi e parliamone.',
+      text: 'Hai raccolto tutti i timbri e ora conosci Andrea. Il prossimo progetto può essere il tuo: scrivimi e parliamone.',
       personal: '[INSERISCI QUI un messaggio personale per chi arriva fino in fondo]',
       stats: [
         { key: 'stamps', label: 'Timbri' },
