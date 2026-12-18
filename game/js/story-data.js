@@ -343,6 +343,7 @@
         pages: [
           {
             title: 'Spilla dell’equipaggio',
+            img: '../img/cockpit-simulatore.jpeg',
             text: [
               'La spilla che sulle compagnie aeree si regala ai passeggeri più curiosi.',
               'Hai risposto alle domande del quiz di bordo: adesso conosci Andrea meglio di molti passeggeri.'
