@@ -51,7 +51,7 @@
        ----------------------------------------------------------------- */
     route: {
       from: { code: 'PSA', name: 'Pisa', lat: 43.6839, lon: 10.3927 },
-      to: { code: 'TUO', name: 'Il tuo progetto', lat: 50.1, lon: 14.26 },
+      to: { code: (window.T || String)('TUO'), name: 'Il tuo progetto', lat: 50.1, lon: 14.26 },
       distanceKm: 1240,
       cruiseAltFt: 37000,
       cruiseMach: 0.85

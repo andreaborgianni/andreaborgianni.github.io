@@ -421,7 +421,7 @@
       return { x: cam.w * 0.5 + rel / d * cam.F, y: cam.hy - h / d * cam.F, z: d };
     }
     if (rel <= 0.03) return null;
-    return { x: cam.w * 0.5 + side * d / rel * cam.F, y: cam.hy - h / rel * cam.F, z: rel };
+    return { x: cam.w * 0.5 + ((side * d - (cam.lat || 0)) / rel - (cam.yawT || 0)) * cam.F, y: cam.hy - h / rel * cam.F, z: rel };
   }
 
   /* ------------------------------------------------------------------
@@ -527,7 +527,7 @@
     var altKm = S.alt * FT_KM;
     var camH = Math.max(altKm, 0.0055);
     var night = clamp((-p.sunElev + 4) / 10, 0, 1);
-    var near = clamp(1 - altKm / 0.75, 0, 1);
+    var near = clamp(1 - altKm / (S.pilot ? 1.3 : 0.75), 0, 1);
     if (near <= 0) return;
     var onRwy = S.rwyX != null && Math.abs(S.distX - S.rwyX) < 6;
 
@@ -589,7 +589,7 @@
     if (S.rwyX == null) return;
     var r0 = S.rwyX - S.distX, r1 = r0 + 3;
     if (r1 < 0.02 || r0 > 14) return;
-    var hw = 0.0225;
+    var hw = S.pilot ? 0.04 : 0.0225;
     var nearD = Math.max(r0, 0.04);
     var a1 = project(cam, nearD, hw, -1, -camH), a2 = project(cam, nearD, hw, 1, -camH), b1 = project(cam, r1, hw, -1, -camH), b2 = project(cam, r1, hw, 1, -camH);
     if (a1 && a2 && b1 && b2) {
@@ -622,7 +622,8 @@
       if (Math.abs(ap - 0.3) < 0.016) for (var bb = -0.04; bb <= 0.04; bb += 0.005) dot(da, bb, [255, 250, 230], 0.1);
     }
     /* PAPI: 4 luci, 2 bianche e 2 rosse sul sentiero corretto */
-    for (var pi = 0; pi < 4; pi++) dot(r0 + 0.3, -hw - 0.015 - pi * 0.009, pi < 2 ? [255, 255, 255] : [255, 40, 30], 0.2);
+    var ang = Math.atan2(camH, Math.max(0.05, r0 + 0.3)) / DEG, reds = !S.pilot ? 2 : ang > 3.5 ? 0 : ang > 3.2 ? 1 : ang > 2.8 ? 2 : ang > 2.5 ? 3 : 4;
+    for (var pi = 0; pi < 4; pi++) dot(r0 + 0.3, -hw - 0.015 - pi * 0.009, pi < reds ? [255, 40, 30] : [255, 255, 255], 0.2);
     x.restore();
   }
 
@@ -975,6 +976,10 @@
       cam.sunX = 0.72; cam.moonX = 0.3;
       hy = h * (kind === 'tail' ? 0.44 : 0.5) + (S.pitch || 0) * DEG * cam.F + dip * cam.F;
       roll = -(S.bank || 0) * DEG;
+      if (kind === 'nose' && S.pilot) {          /* modalità pilotaggio: prua e spostamento laterale */
+        cam.lat = S.latX || 0; cam.yawT = Math.tan((S.yaw || 0) * DEG);
+        cam.sunX -= cam.yawT * cam.F / w; cam.moonX -= cam.yawT * cam.F / w;
+      }
     }
     cam.hy = hy;
     x.save();
@@ -983,6 +988,7 @@
     drawGround(x, cam, S);
     drawNearField(x, cam, S);
     drawClouds(x, cam, S);
+    if (this.opts.overlay) this.opts.overlay(x, cam, S, project);
     if (E.inCloud > 0.02) {
       x.fillStyle = rgb(mix(E.pal.cloudLit, E.pal.cloudSh, 0.4), E.inCloud * 0.93);
       x.fillRect(-w, -h, w * 3, h * 3);
@@ -1022,7 +1028,8 @@
     var spanLat = o.mini ? 9 : 12;
     var scale = H / spanLat;
     if ((to.lon - from.lon) * k * scale > W * 0.8) scale = W * 0.8 / ((to.lon - from.lon) * k + 0.01);
-    function P(lat, lon) { return [W / 2 + (lon - lonC) * k * scale, H / 2 - (lat - latC) * scale]; }
+    scale *= o.zoom || 1;
+    function P(lat, lon) { return [W / 2 + (lon - lonC) * k * scale + (o.panX || 0) * dpr, H / 2 - (lat - latC) * scale + (o.panY || 0) * dpr]; }
     x.setTransform(1, 0, 0, 1, 0, 0);
     var night = E.pal.stars;
     x.fillStyle = night > 0.5 ? '#0e1a2a' : '#17293f'; x.fillRect(0, 0, W, H);
@@ -1120,33 +1127,48 @@
     x.beginPath(); x.moveTo(cx + R * 0.6, cy); x.lineTo(cx + R * 0.2, cy); x.lineTo(cx + R * 0.2, cy + R * 0.08); x.stroke();
     x.fillStyle = '#ffd84a'; x.fillRect(cx - 3 * d, cy - 3 * d, 6 * d, 6 * d);
     function tape(xL, val, step, label, unitW) {
-      var tw = W * 0.14, th = R * 2;
+      var k = clamp(W / d / 260, 0.68, 1), tw = W * (k < 1 ? 0.185 : 0.14), th = R * 2; if (k < 1) xL = unitW ? W * 0.805 : W * 0.01;
       x.fillStyle = 'rgba(70,74,84,.85)'; x.fillRect(xL, cy - th / 2, tw, th);
       x.save(); x.beginPath(); x.rect(xL, cy - th / 2, tw, th); x.clip();
       x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = d;
-      x.font = '500 ' + 11 * d + 'px "DM Sans",system-ui,sans-serif';
+      x.font = '500 ' + 11 * d * k + 'px "DM Sans",system-ui,sans-serif';
       var pxPer = th / (step * 8);
       var base = Math.floor(val / step) * step;
       for (var v = base - step * 5; v <= base + step * 5; v += step) {
         var yy = cy - (v - val) * pxPer;
         x.beginPath(); x.moveTo(xL + (unitW ? tw - 8 * d : 0), yy); x.lineTo(xL + (unitW ? tw : 8 * d), yy); x.stroke();
-        if (v >= 0) x.fillText(String(v), xL + (unitW ? 4 * d : 12 * d), yy + 4 * d);
+        if (v >= 0) x.fillText(String(v), xL + (unitW ? 4 * d : 12 * d) * k, yy + 4 * d * k);
       }
       x.restore();
       x.fillStyle = '#000'; x.strokeStyle = '#fff'; x.lineWidth = 1.5 * d;
       x.fillRect(xL - 2 * d, cy - 13 * d, tw + 4 * d, 26 * d); x.strokeRect(xL - 2 * d, cy - 13 * d, tw + 4 * d, 26 * d);
-      x.fillStyle = '#3ee07a'; x.font = '600 ' + 14 * d + 'px "DM Sans",system-ui,sans-serif';
-      x.fillText(String(Math.round(val)), xL + 6 * d, cy + 5 * d);
+      x.fillStyle = '#3ee07a'; x.font = '600 ' + 14 * d * k + 'px "DM Sans",system-ui,sans-serif';
+      x.fillText(String(Math.round(val)), xL + (k < 1 ? 3 : 6) * d, cy + 5 * d);
       x.fillStyle = '#58b4ff'; x.font = '500 ' + 10 * d + 'px "DM Sans",system-ui,sans-serif';
       x.fillText(label, xL + 4 * d, cy - th / 2 - 6 * d);
     }
     tape(W * 0.04, S.gs || 0, 20, 'KT', false);
     tape(W * 0.82, S.alt || 0, 500, 'FT', true);
     x.fillStyle = '#3ee07a'; x.font = '600 ' + 11 * d + 'px "DM Sans",system-ui,sans-serif';
-    var fma = S.onGround ? ['THR REF', 'TO/GA', 'TO/GA'] : S.sub === 'approach' || S.sub === 'flare' ? ['SPD', 'G/S', 'LOC'] : ['SPD', 'VNAV PTH', 'LNAV'];
+    var fma = S.fma ? S.fma : S.onGround ? ['THR REF', 'TO/GA', 'TO/GA'] : S.sub === 'approach' || S.sub === 'flare' ? ['SPD', 'G/S', 'LOC'] : ['SPD', 'VNAV PTH', 'LNAV'];
     fma.forEach(function (t, i) { x.fillText(t, W * (0.22 + i * 0.2), 18 * d); });
     x.fillStyle = 'rgba(70,74,84,.85)'; x.fillRect(cx - R, H - 26 * d, R * 2, 22 * d);
-    x.fillStyle = '#fff'; x.fillText('HDG 312°   M ' + ((S.gs || 0) / 573).toFixed(3), cx - R * 0.8, H - 10 * d);
+    x.fillStyle = '#fff'; x.fillText('HDG ' + ('00' + Math.round(S.hdg == null ? 312 : S.hdg)).slice(-3) + '°   M ' + ((S.gs || 0) / 573).toFixed(3), cx - R * 0.8, H - 10 * d);
+  }
+  /* scostamento dal sentiero di discesa (ILS) e velocità consigliata sul PFD */
+  function drawILS(canvas, o) {
+    var x = canvas.getContext('2d'), W = canvas.width, H = canvas.height, d = Math.min(2, window.devicePixelRatio || 1);
+    var cx = W * 0.5, cy = H * 0.52, R = Math.min(W * 0.26, H * 0.36);
+    if (o.spd) { x.fillStyle = '#ff7be0'; x.font = '600 ' + 11 * d + 'px "DM Sans",system-ui,sans-serif'; x.fillText(String(o.spd), W * 0.04 + 4 * d, cy + R + 13 * d); }
+    if (o.loc == null) return;
+    x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 1.3 * d; x.fillStyle = '#ff4fd8';
+    function scale(px, py, hor, v) {
+      for (var i = -2; i <= 2; i++) { if (!i) continue; x.beginPath(); x.arc(px + (hor ? i * R * 0.35 : 0), py + (hor ? 0 : i * R * 0.35), 2.2 * d, 0, TAU); x.stroke(); }
+      x.beginPath(); if (hor) { x.moveTo(px, py - 5 * d); x.lineTo(px, py + 5 * d); } else { x.moveTo(px - 5 * d, py); x.lineTo(px + 5 * d, py); } x.stroke();
+      var k = clamp(v, -2.4, 2.4) * R * 0.35, a = px + (hor ? k : 0), b = py + (hor ? 0 : k), z = 6 * d;
+      x.beginPath(); x.moveTo(a, b - z); x.lineTo(a + z, b); x.lineTo(a, b + z); x.lineTo(a - z, b); x.closePath(); x.fill();
+    }
+    scale(cx, cy + R - 9 * d, true, o.loc); scale(cx + R - 9 * d, cy, false, o.gs);
   }
   function drawND(canvas, S, legs) {
     var c = fitCanvas(canvas), x = c.x, W = c.W, H = c.H, d = c.dpr;
@@ -1167,7 +1189,7 @@
     var rangeP = 0.35;
     x.strokeStyle = '#ff4fd8'; x.lineWidth = 2 * d; x.fillStyle = '#ff4fd8';
     x.beginPath(); x.moveTo(cx, cy);
-    var pts = (legs || []).filter(function (L) { return L.at > prog; }).concat([{ wp: 'TUO', at: 1 }]);
+    var pts = (legs || []).filter(function (L) { return L.at > prog; }).concat([{ wp: (window.T || String)('TUO'), at: 1 }]);
     pts.forEach(function (L, i) {
       var dy = (L.at - prog) / rangeP * R, dx = Math.sin(i * 1.7) * R * 0.08;
       x.lineTo(cx + dx, cy - dy);
@@ -1195,6 +1217,8 @@
     drawMap: drawMap,
     drawPFD: drawPFD,
     drawND: drawND,
+    drawILS: drawILS,
+    fit: fitCanvas,
     state: E,
     palettes: PAL
   };

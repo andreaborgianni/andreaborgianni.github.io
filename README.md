@@ -5,7 +5,7 @@ Sito personale di **Andrea Borgianni**, studente di Ingegneria Aeronautica all�
 La home è direttamente il sito personale; il gioco è nella barra in alto:
 
 1. **Sito personale** (`index.html`, la pagina iniziale): percorso, progetti, servizi e contatti. Il gioco si apre dal link «Gioco» nella barra in alto.
-2. **Conoscimi attraverso un gioco** (`game/`): un’avventura punta e clicca a bordo di un Boeing 787. Il visitatore esplora la cabina, porta la barra **Conoscenza** al 100% raccogliendo oggetti, timbri, racconti e risposte del quiz; a quel punto l’aereo atterra e si apre la cabina di pilotaggio con i contatti.
+2. **Conoscimi attraverso un gioco** (`game/`): un’avventura punta e clicca a bordo di un Boeing 787. Il visitatore esplora la cabina, porta la barra **Conoscenza** al 100% raccogliendo oggetti, timbri, racconti e risposte del quiz; a quel punto si apre la porta del cockpit. Ci si alza dal 23A, si percorre il corridoio, si apre la tendina e si prendono i comandi: turbolenza, temporali e atterraggio sulla pista TUO, poi i contatti. Per chi ha fretta la porta si apre anche con un codice (gate + fila della carta d’imbarco: `0123`).
 
 Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 
@@ -24,6 +24,9 @@ Tutto è HTML, CSS e JavaScript senza librerie e senza passaggi di build.
 │   ├── css/cabin.css        Cabina, finestrino, luci, pannelli
 │   ├── css/ui-game.css      HUD, passaporto, dialoghi, IFE, cockpit
 │   └── js/
+│       ├── pilot.js         Volo pilotato: fisica, radar, eventi, atterraggio
+│       ├── aisle.js         Corridoio in prima persona, tendina, galley
+│       ├── paper.js         Mini-gioco “Aereo di carta”
 │       ├── story-data.js    Testi, timbri, dialoghi, quiz, oggetti
 │       ├── audio.js         Audio procedurale (Web Audio API)
 │       ├── sky-engine.js    Vista dal finestrino su Canvas 2D: ala, nuvole, meteo, giorno/notte

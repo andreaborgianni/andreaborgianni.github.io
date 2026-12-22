@@ -238,6 +238,17 @@
   </div>
  </div>
 
+ <!-- CORRIDOIO: camminata in prima persona (aisle.js) -->
+ <div class="aisle-view" id="aisleView" hidden>
+  <canvas id="aisleCv" aria-label="Corridoio della cabina"></canvas>
+  <div class="aisle-acts" id="aisleActs"></div>
+  <div class="aisle-pad" role="group" aria-label="Cammina">
+   <button type="button" data-walk="1" aria-label="Cammina avanti">▲</button>
+   <button type="button" data-walk="-1" aria-label="Cammina indietro">▼</button>
+  </div>
+  <p class="aisle-tip">W / S o frecce per camminare · E per interagire</p>
+ </div>
+
  <!-- HUD di gioco -->
  <div class="hud" id="hud">
   <div class="hud-left">
@@ -264,30 +275,57 @@
    <button class="hud-btn icon" id="hudMenu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
- <div class="hint-toggle"><button type="button" id="hudHints" aria-pressed="false">Mostra punti interattivi</button></div>
+ <div class="hint-toggle"><button type="button" class="stand" id="btnStand">Alzati</button><button type="button" id="hudHints" aria-pressed="false">Mostra punti interattivi</button></div>
 </section>
 
 <!-- ================= COCKPIT (stanza segreta) ================= -->
 <section class="screen" id="screen-cockpit" aria-labelledby="cockpitTitle" hidden>
  <div class="ck-windshield"><canvas id="ckSky"></canvas><span class="ck-frame"></span><span class="ck-wiper"></span></div>
  <div class="ck-glare" aria-hidden="true"><span>AB2026</span></div>
- <div class="ck-panel" aria-hidden="true">
-  <div class="ck-display"><canvas id="ckPfd"></canvas></div>
-  <div class="ck-display"><canvas id="ckNd"></canvas></div>
-  <div class="ck-mcp"><span>SPD <b id="ckSpd">488</b></span><span>HDG <b>312</b></span><span>ALT <b id="ckAlt">37000</b></span><span class="ap">A/P</span></div>
+ <div class="ck-cue" id="ckCue" aria-live="polite"></div>
+ <div class="ck-hud" id="ckHud"><span><small>Velocità</small><b id="ckSpd">250</b> kt</span><span><small>Quota</small><b id="ckAlt">9 000</b> ft</span><span><small>Pista</small><b id="ckDist">52</b> km</span><span><small>Passeggeri</small><b id="ckComfort">100</b>%</span></div>
+ <button class="hud-btn ck-exit" id="ckExit" type="button">← Cabina</button>
+ <div class="ck-panel" id="ckPanel">
+  <div class="ck-stick" id="ckStick" role="application" aria-label="Cloche: trascina per virare, salire e scendere"><i></i><b id="ckKnob"></b></div>
+  <div class="ck-display"><canvas id="ckPfd" aria-label="Orizzonte artificiale"></canvas></div>
+  <div class="ck-display"><canvas id="ckNd" aria-label="Radar meteo e rotta"></canvas></div>
+  <div class="ck-side">
+   <div class="ck-btns">
+    <button type="button" id="ckGear" aria-pressed="false">Carrello <kbd>G</kbd></button>
+    <button type="button" id="ckFlap" aria-pressed="false"><span id="ckFlapT">Flap 0</span> <kbd>F</kbd></button>
+    <button type="button" id="ckAp" aria-pressed="false">Autopilota <kbd>P</kbd></button>
+   </div>
+   <div class="ck-thr"><small>Manetta</small><input type="range" id="ckThr" min="0" max="100" value="50" aria-label="Manetta"></div>
+  </div>
  </div>
- <div class="ck-card">
-  <p class="ck-kick">Cabina di pilotaggio · Conoscenza 100%</p>
+ <!-- briefing prima del volo -->
+ <div class="ck-card" id="ckStart">
+  <p class="ck-kick">Cabina di pilotaggio</p>
   <h2 id="cockpitTitle">Benvenuto in cockpit, comandante.</h2>
-  <p id="ckText">Hai raccolto tutti i timbri. Ora conosci Andrea: il prossimo progetto può essere il tuo.</p>
+  <p>Mancano 52 km alla pista di TUO. Segui i cerchi arancioni, aggira i temporali che vedi sul radar e porta tutti a terra.</p>
+  <ul class="ck-keys">
+   <li><kbd>←</kbd><kbd>→</kbd><span>vira</span></li><li><kbd>↓</kbd><kbd>↑</kbd><span>muso su / giù</span></li>
+   <li><kbd>E</kbd><kbd>Q</kbd><span>manetta più / meno</span></li><li><kbd>G</kbd><kbd>F</kbd><kbd>P</kbd><span>carrello, flap, autopilota</span></li>
+  </ul>
+  <p class="ck-touch">Con il mouse o con il dito trascina sul parabrezza o sulla cloche: giù alza il muso, come su un aereo vero.</p>
+  <div class="ck-actions"><button class="btn primary" type="button" id="ckFly">Prendi i comandi</button><button class="btn ghost" type="button" id="ckFinal">Solo l’atterraggio</button><button class="btn ghost" type="button" id="ckContacts">Contatti di Andrea</button></div>
+  <button class="ck-back" type="button" data-ck-back>← Torna in cabina</button>
+ </div>
+ <!-- esito del volo e contatti -->
+ <div class="ck-card" id="ckEnd" hidden>
+  <p class="ck-kick" id="ckKick"></p>
+  <div class="ck-stars" id="ckStars" aria-hidden="true"></div>
+  <h2 id="ckEndTitle"></h2>
+  <p id="ckText"></p>
   <ul class="ck-stats" id="ckStats"></ul>
-  <div class="ck-actions">
+  <div class="ck-actions" id="ckLinks">
    <a class="btn primary" href="mailto:borgianni2003@gmail.com?subject=Volo%20AB2026%20-%20parliamo%20del%20mio%20progetto">Scrivi ad Andrea</a>
    <a class="btn ghost" href="../cv-andrea-borgianni.pdf" target="_blank" rel="noopener">Scarica il CV</a>
    <a class="btn ghost" href="https://www.linkedin.com/in/andrea-borgianni" target="_blank" rel="noopener">LinkedIn</a>
    <a class="btn ghost" href="../index.html">Sito personale</a>
   </div>
-  <button class="ck-back" id="ckBack" type="button">← Torna in cabina</button>
+  <div class="ck-actions ck-again"><button class="btn ghost" type="button" id="ckRetry">Riprova l’atterraggio</button><button class="btn ghost" type="button" id="ckAgain">Vola di nuovo</button></div>
+  <button class="ck-back" id="ckBack" type="button" data-ck-back>← Torna in cabina</button>
  </div>
  <!-- apertura della porta blindata quando si entra -->
  <div class="ck-intro" id="ckIntro" aria-hidden="true">
@@ -365,6 +403,18 @@
  </div>
 </div>
 
+<!-- tastierino della porta del cockpit -->
+<div class="overlay" id="ovKeypad" role="dialog" aria-modal="true" aria-labelledby="kpTitle" hidden>
+ <div class="panel keypad">
+  <button class="ov-x" type="button" data-close aria-label="Chiudi">✕</button>
+  <p class="pn-kick">Porta del cockpit</p>
+  <h2 id="kpTitle">Inserisci il codice</h2>
+  <div class="kp-screen" id="kpScreen" aria-live="polite">– – – –</div>
+  <div class="kp-grid" id="kpGrid"></div>
+  <p class="kp-hint" id="kpHint">La porta si apre con la Conoscenza al 100% oppure con un codice di 4 cifre. In galley c’è un foglietto che può aiutarti.</p>
+ </div>
+</div>
+
 <!-- IFE a schermo intero -->
 <div class="overlay" id="ovIfe" role="dialog" aria-modal="true" aria-label="Sistema di intrattenimento" hidden>
  <div class="ife">
@@ -376,10 +426,12 @@
    <button type="button" role="tab" data-tab="service">Servizio</button>
    <button type="button" role="tab" data-tab="films">Progetti</button>
    <button type="button" role="tab" data-tab="quiz">Quiz di bordo</button>
+   <button type="button" role="tab" data-tab="game">Gioco</button>
+   <button type="button" role="tab" data-tab="cabin">Luci</button>
   </nav>
   <div class="ife-body">
    <div class="ife-pane on" data-pane="map">
-    <div class="map-wrap"><canvas id="ifeMap"></canvas></div>
+    <div class="map-wrap"><canvas id="ifeMap"></canvas><div class="map-zoom"><button type="button" data-zoom="1" aria-label="Ingrandisci la mappa">+</button><button type="button" data-zoom="-1" aria-label="Riduci la mappa">−</button></div></div>
     <aside class="map-side">
      <div class="ife-tele" id="ifeTele">
       <div><small>Altitudine</small><b id="tAlt">0 ft</b><i id="tAltM">0 m</i></div>
@@ -407,6 +459,21 @@
    </div>
    <div class="ife-pane" data-pane="quiz">
     <div class="quiz" id="quiz"></div>
+   </div>
+   <div class="ife-pane" data-pane="game"><canvas id="ifeGame" aria-label="Aereo di carta"></canvas></div>
+   <div class="ife-pane" data-pane="cabin">
+    <div class="moods">
+     <h3>Luci di cabina</h3>
+     <p>Scegli l’atmosfera: di notte, dal finestrino, si vedono le stelle.</p>
+     <div class="mood-grid" id="moodGrid">
+      <button type="button" data-v="dawn"><i style="background:linear-gradient(#5b6fa8,#f7b58a)"></i>Alba</button><button type="button" data-v="day"><i style="background:linear-gradient(#3f86d6,#cfe6f7)"></i>Giorno</button>
+      <button type="button" data-v="golden"><i style="background:linear-gradient(#6f8fc0,#ffc46b)"></i>Ora d’oro</button><button type="button" data-v="dusk"><i style="background:linear-gradient(#2b2f63,#e2725b)"></i>Tramonto</button>
+      <button type="button" data-v="night"><i style="background:radial-gradient(circle at 30% 30%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 55%,#fff 1px,transparent 2px),linear-gradient(#050918,#16234a)"></i>Notte</button>
+     </div>
+     <label class="mood-row"><span>Tendina del finestrino</span><input type="range" id="moodShade" min="0" max="100" value="0"></label>
+     <label class="mood-row"><span>Luce di lettura</span><input type="checkbox" id="moodRead"></label>
+     <button type="button" class="btn primary" id="moodLook">Guarda fuori</button>
+    </div>
    </div>
   </div>
  </div>
@@ -462,6 +529,9 @@
 <script src="../js/i18n.js" defer></script>
 <script src="./js/audio.js" defer></script>
 <script src="./js/sky-engine.js" defer></script>
+<script src="./js/pilot.js" defer></script>
+<script src="./js/aisle.js" defer></script>
+<script src="./js/paper.js" defer></script>
 <script src="./js/main.js" defer></script>
 <script src="../js/visits.js" defer></script>
 </body>
