@@ -661,3 +661,4 @@ body.dlg-open .aisle-acts,body.dlg-open .aisle-tip,body.dlg-open .aisle-pad{opac
 }
 @media (max-height:620px) and (min-width:861px){.ck-panel{height:42%}.ck-windshield{height:58%}.ck-btns button{min-height:32px}}
 @media (prefers-reduced-motion:reduce){.ck-stick b{transition:none}}
+.kp-hint.kp-next{color:#ffb27a;font-weight:600}

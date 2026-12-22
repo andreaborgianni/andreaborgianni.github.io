@@ -1112,7 +1112,7 @@
 
   /* ---------- tastierino: gate (01) + fila (23) dalla carta d'imbarco ---------- */
   var KP = '', CODE = '0123';
-  function openKeypad() { KP = ''; kpShow(); openOv('ovKeypad'); }
+  function openKeypad() { KP = ''; kpShow(); $('kpNext').textContent = T('Conoscenza') + ' ' + knowledge() + '% · ' + objective(); openOv('ovKeypad'); }
   function kpShow(cls) { $('kpScreen').textContent = (KP + '––––').slice(0, 4).split('').join(' '); $('kpScreen').className = 'kp-screen' + (cls ? ' ' + cls : ''); }
   $('kpGrid').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'].map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === '⌫' ? ' aria-label="' + T('Cancella') + '"' : k === '✓' ? ' aria-label="' + T('Conferma') + '"' : '') + '>' + k + '</button>'; }).join('');
   function kpPress(k) {
