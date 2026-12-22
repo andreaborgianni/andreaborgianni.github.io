@@ -1,6 +1,10 @@
 /* Dizionario del gioco: "frase italiana": [inglese, spagnolo, francese]. Quando sostituisci un [INSERISCI QUI ...] in story-data.js, aggiungi qui la stessa frase con le traduzioni. */
 window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
   /* corridoio, cockpit e giochi */
+  "Salta al pilotaggio »": ["Skip to the flying »", "Saltar al pilotaje »", "Passer au pilotage »"],
+  "Salta »": ["Skip »", "Saltar »", "Passer »"],
+  "Salta all’atterraggio »": ["Skip to landing »", "Saltar al aterrizaje »", "Passer à l’atterrissage »"],
+  "Salta ai contatti »": ["Skip to contacts »", "Saltar a los contactos »", "Passer aux contacts »"],
   "da scoprire": ["to discover", "por descubrir", "à découvrir"],
   "A terra! Frenata in corso": ["On the ground! Braking", "¡En tierra! Frenando", "Au sol ! Freinage en cours"],
   "Abbassa il carrello: premi G o il pulsante": ["Lower the gear: press G or the button", "Baja el tren: pulsa G o el botón", "Sors le train : appuie sur G ou sur le bouton"],

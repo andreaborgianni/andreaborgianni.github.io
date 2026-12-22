@@ -20,9 +20,9 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/fonts.css?v=20261222">
-<link rel="stylesheet" href="./css/cabin.css?v=20261222">
-<link rel="stylesheet" href="./css/ui-game.css?v=20261222">
+<link rel="stylesheet" href="../fonts/fonts.css?v=20261222b">
+<link rel="stylesheet" href="./css/cabin.css?v=20261222b">
+<link rel="stylesheet" href="./css/ui-game.css?v=20261222b">
 </head>
 <body class="state-gate time-day wx-clear phase-gate">
 
@@ -63,6 +63,7 @@
   <div class="gate-actions">
    <button class="btn primary" id="btnNew" type="button">Imbarcati</button>
    <button class="btn ghost" id="btnContinue" type="button" hidden>Riprendi il volo <span id="continueInfo"></span></button>
+   <button class="btn ghost" id="btnSkipGate" type="button">Salta al pilotaggio »</button>
   </div>
   <label class="gate-opt"><input type="checkbox" id="optAudio" checked> Audio di cabina</label>
   <div class="gate-foot"><a class="gate-back" href="../index.html">← Torna al sito</a><span class="gate-lang" data-lang-switch="up"></span></div>
@@ -246,6 +247,7 @@
    <button type="button" data-walk="1" aria-label="Cammina avanti">▲</button>
    <button type="button" data-walk="-1" aria-label="Cammina indietro">▼</button>
   </div>
+  <button class="hud-btn aisle-skip" type="button" id="btnSkipAisle">Salta al pilotaggio »</button>
   <p class="aisle-tip">W / S o frecce per camminare · E per interagire</p>
  </div>
 
@@ -275,7 +277,7 @@
    <button class="hud-btn icon" id="hudMenu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
  </div>
- <div class="hint-toggle"><button type="button" class="stand" id="btnStand">Alzati</button><button type="button" id="hudHints" aria-pressed="false">Mostra punti interattivi</button></div>
+ <div class="hint-toggle"><button type="button" class="stand" id="btnStand">Alzati</button><button type="button" id="btnSkip" title="Salta al pilotaggio »">Salta »</button><button type="button" id="hudHints" aria-pressed="false">Mostra punti interattivi</button></div>
 </section>
 
 <!-- ================= COCKPIT (stanza segreta) ================= -->
@@ -284,7 +286,7 @@
  <div class="ck-glare" aria-hidden="true"><span>AB2026</span></div>
  <div class="ck-cue" id="ckCue" aria-live="polite"></div>
  <div class="ck-hud" id="ckHud"><span><small>Velocità</small><b id="ckSpd">250</b> kt</span><span><small>Quota</small><b id="ckAlt">9 000</b> ft</span><span><small>Pista</small><b id="ckDist">52</b> km</span><span><small>Passeggeri</small><b id="ckComfort">100</b>%</span></div>
- <button class="hud-btn ck-exit" id="ckExit" type="button">← Cabina</button>
+ <div class="ck-exit"><button class="hud-btn" id="ckExit" type="button">← Cabina</button><button class="hud-btn" id="ckSkip" type="button">Salta »</button></div>
  <div class="ck-panel" id="ckPanel">
   <div class="ck-stick" id="ckStick" role="application" aria-label="Cloche: trascina per virare, salire e scendere"><i></i><b id="ckKnob"></b></div>
   <div class="ck-display"><canvas id="ckPfd" aria-label="Orizzonte artificiale"></canvas></div>
@@ -525,15 +527,15 @@
 
 <noscript><p class="nojs">Il gioco richiede JavaScript. Puoi visitare il <a href="../index.html">sito personale</a>.</p></noscript>
 
-<script src="./js/story-data.js?v=20261222" defer></script>
-<script src="./i18n/game.js?v=20261222" defer></script>
-<script src="../js/i18n.js?v=20261222" defer></script>
-<script src="./js/audio.js?v=20261222" defer></script>
-<script src="./js/sky-engine.js?v=20261222" defer></script>
-<script src="./js/pilot.js?v=20261222" defer></script>
-<script src="./js/aisle.js?v=20261222" defer></script>
-<script src="./js/paper.js?v=20261222" defer></script>
-<script src="./js/main.js?v=20261222" defer></script>
-<script src="../js/visits.js?v=20261222" defer></script>
+<script src="./js/story-data.js?v=20261222b" defer></script>
+<script src="./i18n/game.js?v=20261222b" defer></script>
+<script src="../js/i18n.js?v=20261222b" defer></script>
+<script src="./js/audio.js?v=20261222b" defer></script>
+<script src="./js/sky-engine.js?v=20261222b" defer></script>
+<script src="./js/pilot.js?v=20261222b" defer></script>
+<script src="./js/aisle.js?v=20261222b" defer></script>
+<script src="./js/paper.js?v=20261222b" defer></script>
+<script src="./js/main.js?v=20261222b" defer></script>
+<script src="../js/visits.js?v=20261222b" defer></script>
 </body>
 </html>

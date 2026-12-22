@@ -1197,6 +1197,17 @@
   $('ckRetry').addEventListener('click', function () { takeOver(true); });
   $('ckAgain').addEventListener('click', function () { this.textContent = T('Vola di nuovo'); takeOver(false); });
   $('ckContacts').addEventListener('click', showContacts);
+  /* salta: ogni pulsante porta alla fase successiva, senza toccare i progressi */
+  function skipToCockpit() {
+    if (screen === 'gate') { startGame(true); var w = setInterval(function () { if (screen !== 'gate') { clearInterval(w); if (screen === 'cabin') enterCockpit(); } }, 60); return; }
+    if (screen === 'cabin') enterCockpit();
+  }
+  ['btnSkipGate', 'btnSkip', 'btnSkipAisle'].forEach(function (id) { $(id).addEventListener('click', skipToCockpit); });
+  $('ckSkip').addEventListener('click', function () {
+    if (!flying) return;
+    if (PI.F.D > 14) { takeOver(true); return; }
+    PI.stop(); flying = false; showContacts();
+  });
   $('ckExit').addEventListener('click', function () { PI.stop(); leaveCockpit(); });
   qsa('[data-ck-back]').forEach(function (b) { b.addEventListener('click', leaveCockpit); });
   $('ckGear').addEventListener('click', function () { PI.gear(); this.blur(); });
@@ -1220,7 +1231,7 @@
   function cockpitUI() {
     var f = PI.F, c = PI.cue(), key = c.join('|');
     if (key !== lastCue) { lastCue = key; $('ckCue').textContent = c[0]; $('ckCue').className = 'ck-cue ' + c[1]; if (c[1] === 'bad') sfx.deny(); }
-    $('ckSpd').textContent = Math.round(f.spd); $('ckAlt').textContent = fmt(PI.S.alt); $('ckDist').textContent = Math.max(0, f.D).toFixed(f.D < 10 ? 1 : 0); $('ckComfort').textContent = Math.round(f.comfort);
+    $('ckSpd').textContent = Math.round(f.spd); $('ckAlt').textContent = fmt(PI.S.alt); $('ckSkip').textContent = T(f.D > 14 ? 'Salta all’atterraggio »' : 'Salta ai contatti »'); $('ckDist').textContent = Math.max(0, f.D).toFixed(f.D < 10 ? 1 : 0); $('ckComfort').textContent = Math.round(f.comfort);
     $('ckThr').value = Math.round(f.thr * 100);
     $('ckKnob').style.transform = 'translate(' + (f.cx * 34).toFixed(1) + '%,' + (f.cy * 34).toFixed(1) + '%)';
   }
