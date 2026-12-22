@@ -91,7 +91,7 @@
         yearFallback: 'Certificazione',
         title: 'CSWP · Certified SOLIDWORKS Design Professional',
         place: 'Dassault Systèmes',
-        img: '../img/ogiva-cad.png',
+        img: '../img/ogiva-cad.webp',
         text: [
           'Certificazione professionale di SOLIDWORKS rilasciata da Dassault Systèmes, preceduta dalla CSWA.',
           'È lo strumento con cui modello tutti i componenti per i team: parti, assiemi e tavole.',
@@ -199,7 +199,7 @@
             img: '../img/profilo-andrea.jpg',
             text: [
               'Volo AB2026 da Pisa verso il tuo progetto. Classe: Ingegneria.',
-              'Sono Andrea, ingegnere aerospaziale e triathleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.'
+              'Sono Andrea, ingegnere aerospaziale e triatleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.'
             ]
           },
           {
@@ -296,7 +296,7 @@
           },
           {
             title: 'Il certificato',
-            img: '../img/ogiva-cad.png',
+            img: '../img/ogiva-cad.webp',
             text: [
               'In una tasca c’è il certificato CSWP, Certified SOLIDWORKS Design Professional, e quello CSWA.',
               '[INSERISCI QUI un oggetto che porti davvero sempre nello zaino e perché]'

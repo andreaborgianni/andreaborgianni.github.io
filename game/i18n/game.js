@@ -165,7 +165,7 @@ window.__I18N_DICT = Object.assign(window.__I18N_DICT || {}, {
 "Vuelo AB2026 de Pisa hacia tu proyecto. Clase: Ingeniería.",
 "Vol AB2026 de Pise vers ton projet. Classe : Ingénierie."
 ],
-"Sono Andrea, ingegnere aerospaziale e triathleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.": ["I’m Andrea, an aerospace engineer and triathlete, now a master’s student in Aeronautical Engineering at the University of Pisa.", "Soy Andrea, ingeniero aeroespacial y triatleta, ahora estudiante de máster en Ingeniería Aeronáutica en la Universidad de Pisa.", "Je suis Andrea, ingénieur aérospatial et triathlète, aujourd’hui étudiant en master d’ingénierie aéronautique à l’Université de Pise."],
+"Sono Andrea, ingegnere aerospaziale e triatleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.": ["I’m Andrea, an aerospace engineer and triathlete, now a master’s student in Aeronautical Engineering at the University of Pisa.", "Soy Andrea, ingeniero aeroespacial y triatleta, ahora estudiante de máster en Ingeniería Aeronáutica en la Universidad de Pisa.", "Je suis Andrea, ingénieur aérospatial et triathlète, aujourd’hui étudiant en master d’ingénierie aéronautique à l’Université de Pise."],
 "Note sul passeggero": [
 "Passenger notes",
 "Notas sobre el pasajero",

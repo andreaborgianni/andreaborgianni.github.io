@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrea Borgianni — Ingegnere aerospaziale</title>
-<meta name="description" content="Andrea Borgianni, ingegnere aerospaziale e triathleta, studente magistrale di Ingegneria Aeronautica a Pisa. Progettazione in SOLIDWORKS e CATIA, verifiche FEM in ANSYS, calcolo in MATLAB.">
+<meta name="description" content="Andrea Borgianni, ingegnere aerospaziale e triatleta, studente magistrale di Ingegneria Aeronautica a Pisa. Progettazione in SOLIDWORKS e CATIA, verifiche FEM in ANSYS, calcolo in MATLAB.">
 <meta property="og:title" content="Andrea Borgianni — Ingegnere aerospaziale">
-<meta property="og:description" content="Andrea Borgianni, ingegnere aerospaziale e triathleta, studente magistrale di Ingegneria Aeronautica a Pisa. Progettazione in SOLIDWORKS e CATIA, verifiche FEM in ANSYS, calcolo in MATLAB.">
+<meta property="og:description" content="Andrea Borgianni, ingegnere aerospaziale e triatleta, studente magistrale di Ingegneria Aeronautica a Pisa. Progettazione in SOLIDWORKS e CATIA, verifiche FEM in ANSYS, calcolo in MATLAB.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Andrea Borgianni">
 <meta property="og:locale" content="it_IT">
@@ -114,7 +114,7 @@ html[data-theme=dark] h1{background-image:linear-gradient(100deg,var(--o500) 0%,
 .hero-bento{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:20px;margin-top:88px;align-items:stretch}
 .hero-photo{min-height:280px;border-radius:24px}
 .facts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.facts>div{background:var(--tile);border-radius:22px;padding:24px 24px 26px;display:flex;flex-direction:column;justify-content:center}
+.facts>div{background:var(--tile);border-radius:22px;padding:24px 24px 26px;display:flex;flex-direction:column;justify-content:flex-start}
 .facts dt{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu2);margin-bottom:12px}
 .facts dd{margin:0;font-family:var(--disp);font-size:20px;font-weight:600;line-height:1.22;letter-spacing:-.01em}
 .facts dd small{display:block;font-family:var(--sans);font-size:14px;font-weight:400;line-height:1.45;letter-spacing:0;color:var(--mu);margin-top:6px}
@@ -401,6 +401,17 @@ footer a{text-decoration:none;color:var(--lk)}footer a:hover{text-decoration:und
 .pcard .ph{aspect-ratio:16/9}
 .pcard .cb{padding:20px 22px 22px}
 .pcard h3{font-size:20px;margin:6px 0 14px}
+.pcard h3{margin-bottom:8px}
+.pc-r{font-size:15px;line-height:1.5;color:var(--mu);margin:0 0 16px}
+.pc-r b{color:var(--tx);font-weight:600}
+@media(min-width:861px){
+ .pc-top{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}
+ .pc-top .ph{aspect-ratio:auto;height:100%;min-height:300px}
+ .pc-top .cb{padding:32px 34px;justify-content:center}
+ .pc-top h3{font-size:30px;margin:8px 0 12px}
+ .pc-top .pc-r{font-size:17px;margin-bottom:24px}
+ .pc-top .pc-go{margin-top:0}
+}
 .pc-go{margin-top:auto;font-size:14px;font-weight:500;color:var(--lk);display:inline-flex;gap:6px}
 .pc-go i{font-style:normal;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .pcard:hover .pc-go i{transform:translate(2px,-2px)}
@@ -600,9 +611,10 @@ header .btn{white-space:nowrap}
     <figcaption><b>Foto</b>quadrata</figcaption>
    </figure>
    <h1 class="a" style="--d:.08s">Andrea Borgianni</h1>
-   <p class="intro a" style="--d:.2s">Ingegnere aerospaziale e triathleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.</p>
+   <p class="intro a" style="--d:.2s">Ingegnere aerospaziale e triatleta, oggi studente magistrale di Ingegneria Aeronautica all’Università di Pisa.</p>
    <div class="btns a" style="--d:.26s">
     <a class="btn tk" href="#contatti">Contattami <span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 12.2 13 9.3 9.4 2.5H7.6l2 6.4-4.8-.9-1.6-2.1H2l1 4.1-1 4.1h1.2l1.6-2.1 4.8-.9-2 6.4h1.8L13 15.1l8.5-2.9z" fill="currentColor"/></svg></span></a>
+    <a class="btn s" href="cv-andrea-borgianni.pdf" download>Scarica il CV</a>
     <a class="lk" href="#progetti">Vedi i progetti</a>
    </div>
   </div>
@@ -656,8 +668,8 @@ header .btn{white-space:nowrap}
     <div class="rows">
      <div class="row"><div><h3>Laurea magistrale in Ingegneria Aeronautica</h3><p>Università di Pisa</p></div><span>In corso</span></div>
      <div class="row"><div><h3>Laurea triennale in Ingegneria Aerospaziale</h3><p>Università di Pisa</p></div><span>Conseguita</span></div>
-     <div class="row"><div><h3>E-Team Squadra Corse · Formula Student</h3><p>Driver interface e sistemi pneumatici ASB/EBS</p></div><span>Team universitario</span></div>
-     <div class="row"><div><h3>StarPi University Rocketry Team · EuRoC</h3><p>Divisione strutture e compositi</p></div><span>Team universitario</span></div>
+     <div class="row"><div><h3>E-Team Squadra Corse · Formula Student</h3><p>Driver interface e sistemi pneumatici ASB/EBS</p></div><span>Dal 2025</span></div>
+     <div class="row"><div><h3>StarPi University Rocketry Team · EuRoC</h3><p>Divisione strutture e compositi</p></div><span>Dal 2025</span></div>
      <div class="row"><div><h3>CSWP · Certified SOLIDWORKS Design Professional</h3><p>Dassault Systèmes · anche CSWA</p></div><span>Certificazione</span></div>
     </div>
     <!-- Metti il PDF del CV accanto a questo file, con questo nome -->
@@ -669,25 +681,25 @@ header .btn{white-space:nowrap}
   <div class="w">
    <div class="sh rv"><span class="kick"><i>03</i>Progetti</span><h2>Lavori selezionati</h2></div>
    <div class="grid">
-    <a class="card pcard rv" href="portfolio.html#p-cinture">
+    <a class="card pcard pc-top rv" href="portfolio.html#p-cinture">
      <figure class="ph"><img src="img/prova-trazione.jpg" alt="Prova di trazione dell’attacco cinture" loading="lazy" decoding="async" style="object-position:center 42%"></figure>
-     <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Attacco cinture e antisub</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+     <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Attacco cinture e antisub</h3><p class="pc-r"><b>1,1 kg in meno</b> rispetto all’anno prima, con tutte le prove di trazione superate.</p><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-ogiva">
-     <figure class="ph"><img src="img/ogiva-cad.png" alt="Ogiva in composito, render CAD" loading="lazy" decoding="async"></figure>
-     <div class="cb"><span class="meta">StarPi University Rocketry Team · EuRoC</span><h3>Ogiva in composito e corpo del razzo</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+     <figure class="ph"><img src="img/ogiva-cad.webp" alt="Ogiva in composito, render CAD" loading="lazy" decoding="async"></figure>
+     <div class="cb"><span class="meta">StarPi University Rocketry Team · EuRoC</span><h3>Ogiva in composito e corpo del razzo</h3><p class="pc-r">Verificata in ANSYS per lancio, drop test e temperatura della punta a <b>Mach 0,9</b>.</p><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-pedaliera">
      <figure class="ph pc-wip"><figcaption><b>Progetto in corso</b></figcaption></figure>
-     <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Pedaliera e frenata d’emergenza</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+     <div class="cb"><span class="meta">E-Team Squadra Corse · Formula Student</span><h3>Pedaliera e frenata d’emergenza</h3><p class="pc-r">Pedaliera e impianto pneumatico <b>ASB/EBS</b>, dimensionato in MATLAB.</p><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-aeropod">
      <figure class="ph pc-white"><img src="img/aeropod-card.jpg" alt="Render del sensore AeroPod: scatola da manubrio con la sonda a cinque fori in ottone" loading="lazy" decoding="async"><span class="pc-badge">Cerco collaboratori</span></figure>
-     <div class="cb"><span class="meta">Progetto personale · in sviluppo</span><h3>AeroPod, resistenza su strada</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+     <div class="cb"><span class="meta">Progetto personale · in sviluppo</span><h3>AeroPod, resistenza su strada</h3><p class="pc-r">In simulazione distingue circa <b>1 W a 45 km/h</b>. Prossimo passo: il prototipo.</p><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
     <a class="card pcard rv" href="portfolio.html#p-tesi">
      <figure class="ph pc-white"><img src="img/tesi-card.jpg" alt="Grafico della validazione: spostamenti FEM nei nodi sovrapposti alla linea elastica analitica" loading="lazy" decoding="async" style="object-fit:contain"></figure>
-     <div class="cb"><span class="meta">Università di Pisa · Tesi triennale</span><h3>Elementi finiti per strutture monodimensionali</h3><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
+     <div class="cb"><span class="meta">Università di Pisa · Tesi triennale</span><h3>Elementi finiti per strutture monodimensionali</h3><p class="pc-r">Codice MATLAB confrontato con la soluzione analitica: <b>nodi esatti</b> con ogni mesh.</p><span class="pc-go">Vedi il progetto <i>↗</i></span></div>
     </a>
    </div>
    <a class="pfl rv" href="portfolio.html">
@@ -697,29 +709,8 @@ header .btn{white-space:nowrap}
      <small>Progetti di ingegneria e lavori oltre l’ingegneria</small>
      <span class="pfl-go">Apri il portfolio <i>↗</i></span>
     </span>
-    <span class="pfl-th" aria-hidden="true"><img src="img/ogiva-cad.png" alt="" loading="lazy" decoding="async"><img src="img/eteam-officina.jpg" alt="" loading="lazy" decoding="async"></span>
+    <span class="pfl-th" aria-hidden="true"><img src="img/ogiva-cad.webp" alt="" loading="lazy" decoding="async"><img src="img/eteam-officina.jpg" alt="" loading="lazy" decoding="async"></span>
    </a>
-  </div>
- </section>
-
- <section class="sec" id="hangar">
-  <div class="w">
-   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Prova la sfida della EuRoC con il razzo di StarPi.</p></div>
-   <div class="rk rv" id="rk">
-    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
-    <div class="rk-c">
-     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
-     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore, rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
-     <div class="rk-rd">
-      <div><b id="rk-h">0</b><span>ALT · m</span></div>
-      <div><b id="rk-m">0.00</b><span>MACH</span></div>
-      <div><b id="rk-p">0</b><span>APO · prev</span></div>
-     </div>
-     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
-     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
-     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
-    </div>
-   </div>
   </div>
  </section>
 
@@ -756,7 +747,26 @@ header .btn{white-space:nowrap}
   </div>
  </section>
 
-
+ <section class="sec" id="hangar">
+  <div class="w">
+   <div class="sh rv"><span class="kick"><i>★</i>Pausa in hangar</span><h2>Centra l’apogeo.</h2><p>Prova la sfida della EuRoC con il razzo di StarPi.</p></div>
+   <div class="rk rv" id="rk">
+    <div class="rk-v"><canvas id="rk-cv" aria-label="Simulazione del volo di un razzo"></canvas><i class="cr"></i><i class="cr"></i><i class="cr"></i><span class="rk-bd" id="rk-bd">Pronto al lancio</span></div>
+    <div class="rk-c">
+     <span class="rk-tag">// Missione EuRoC · target</span><h3>3.000 m</h3>
+     <p>Alla EuRoC vince chi arriva più vicino alla quota obiettivo. Tieni premuto per accendere il motore, rilascia quando l’apogeo previsto tocca i 3.000 m.</p>
+     <div class="rk-rd">
+      <div><b id="rk-h">0</b><span>ALT · m</span></div>
+      <div><b id="rk-m">0.00</b><span>MACH</span></div>
+      <div><b id="rk-p">0</b><span>APO · prev</span></div>
+     </div>
+     <div class="rk-fu" aria-hidden="true"><i id="rk-f"></i></div>
+     <button class="rk-go" id="rk-go" type="button">Tieni premuto per accendere</button>
+     <div class="rk-res" id="rk-res">Il motore brucia per al massimo 4 secondi.</div>
+    </div>
+   </div>
+  </div>
+ </section>
 
  <section class="sec alt ct" id="contatti">
   <div class="w c rv">
@@ -765,6 +775,7 @@ header .btn{white-space:nowrap}
    <a class="mail" id="mail" href="mailto:borgianni2003@gmail.com">borgianni2003@gmail.com</a>
    <div class="btns">
     <button class="btn s" id="cp" type="button">Copia email</button>
+    <a class="lk" href="cv-andrea-borgianni.pdf" download>Scarica il CV</a>
     <a class="lk" href="https://www.linkedin.com/in/andrea-borgianni" target="_blank" rel="noopener noreferrer">LinkedIn</a>
    </div>
    <span class="ok" id="ok" aria-live="polite">Email copiata</span>
