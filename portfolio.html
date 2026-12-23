@@ -635,6 +635,45 @@ header .btn{white-space:nowrap}
 .tesi-ph img{object-fit:contain}
 .tesi-pdf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
 .tesi-pdf span{color:var(--mu);font-size:15px}
+
+/* ---------- AeroPod in 3D ---------- */
+.ap3{margin-top:40px;border-radius:28px;overflow:hidden;background:#10151b;color:#fff}
+.ap3-stage{position:relative;aspect-ratio:16/9;overflow:hidden;background:#8fa8bd center/cover no-repeat url(img/aeropod-3d.jpg)}
+.ap3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;cursor:grab}
+.ap3-stage canvas:active{cursor:grabbing}.ap3.ready canvas{opacity:1}
+.ap3-views{position:absolute;left:16px;top:16px;display:flex;gap:4px;padding:4px;border-radius:980px;background:rgba(12,17,23,.78)}
+.ap3 button{font:500 14.5px/1 inherit;font-family:inherit;color:#fff;border:0;cursor:pointer;background:none}
+.ap3-views button{height:40px;padding:0 16px;border-radius:980px}
+.ap3-views button:hover{background:rgba(255,255,255,.12)}.ap3-views button[aria-pressed=true]{background:#F57A1F;color:#17100a;font-weight:600}
+.ap3-zoom{position:absolute;right:16px;top:16px;display:grid;gap:6px}
+.ap3-zoom button{width:44px;height:44px;border-radius:50%;background:rgba(12,17,23,.78);font-size:21px}.ap3-zoom button:hover{background:#2a323c}
+.ap3-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:9px 16px;border-radius:980px;background:rgba(12,17,23,.78);font-size:14px;line-height:1.2;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.ap3.used .ap3-hint,.ap3.open .ap3-hint,.ap3.err .ap3-hint{opacity:0}
+.ap3-lb{position:absolute;left:0;top:0;font-size:13.5px;font-weight:600;line-height:1;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s}
+.ap3.open .ap3-lb{opacity:1}
+.ap3-lb:before{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#F57A1F;box-shadow:0 0 0 2px #fff}
+.ap3-lb:after{content:"";position:absolute;left:4px;top:-1px;width:44px;height:2px;background:#fff}
+.ap3-lb b{position:absolute;left:48px;top:-14px;padding:7px 11px;border-radius:8px;background:rgba(12,17,23,.9);font-weight:600}
+.ap3-lb.r:after{left:auto;right:4px}.ap3-lb.r b{left:auto;right:48px}
+.ap3-lb.u:after,.ap3-lb.d:after{left:-1px;top:-24px;width:2px;height:20px}.ap3-lb.u b{left:-24px;top:-52px}
+.ap3-lb.d:after{top:4px}.ap3-lb.d b{left:auto;right:-60px;top:24px}
+.ap3.err .ap3-views,.ap3.err .ap3-zoom,.ap3.err .ap3-bar,.ap3.err .ap3-note{display:none}
+.ap3-bar{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:14px 30px;align-items:center;padding:20px 26px 10px}
+.ap3-bar label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px;color:#c3ccd6}
+.ap3-bar label b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.ap3-bar input{grid-column:1/-1;width:100%;height:28px;margin:0;accent-color:#F57A1F;cursor:pointer}
+.ap3-res{display:flex;gap:26px;padding-left:28px;border-left:1px solid #2d3640}
+.ap3-res div{font-size:13.5px;line-height:1.3;color:#c3ccd6;max-width:128px}
+.ap3-res b{display:block;font-family:var(--disp);font-size:28px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ap3-note{margin:0;padding:4px 26px 20px;font-size:13.5px;line-height:1.5;color:#9eabb8}
+@media(max-width:1040px){.ap3-bar{grid-template-columns:repeat(3,1fr)}.ap3-res{grid-column:1/-1;border-left:0;padding-left:0}.ap3-res div{max-width:none}}
+@media(max-width:640px){
+ .ap3{border-radius:20px;margin-top:28px}.ap3-stage{aspect-ratio:4/5}
+ .ap3-views{left:10px;right:10px;top:10px}.ap3-views button{flex:1;padding:0 4px;font-size:14px}
+ .ap3-zoom{right:10px;top:auto;bottom:10px}.ap3-hint{left:10px;transform:none;bottom:14px;font-size:13px;white-space:normal;max-width:calc(100% - 84px)}
+ .ap3-bar{grid-template-columns:1fr;padding:16px 18px 8px;gap:8px}.ap3-note{padding:6px 18px 18px}.ap3-res{gap:20px;padding-top:6px}.ap3-res div{flex:1}
+ .ap3-lb{font-size:12px}.ap3-lb:after,.ap3-lb.r:after{left:4px;right:auto;width:26px}.ap3-lb b,.ap3-lb.r b{left:30px;right:auto;top:-11px;padding:5px 8px}.ap3-lb.u:after,.ap3-lb.d:after{left:-1px;width:2px}.ap3-lb.u b{left:-40px;top:-46px}.ap3-lb.d:after{height:98px}.ap3-lb.d b{left:auto;right:-14px;top:102px}
+}
 </style>
 </head>
 <body class="draft">
@@ -745,6 +784,22 @@ header .btn{white-space:nowrap}
      <div><span class="meta">Progetto personale · in sviluppo</span><h3>AeroPod, stima della resistenza su strada</h3></div>
      <ul class="tags"><li>Aerodinamica</li><li>Elettronica</li><li>Firmware</li></ul>
     </div>
+    <div class="ap3" id="ap3" data-b="M44 10 H67 A22.75 22.75 0 0 1 84 48.4 A23.75 23.75 0 0 1 72 90 H44 Z M57 23 V42.5 H67 A9.75 9.75 0 0 0 67 23 Z M57 55.5 V77 H72 A10.75 10.75 0 0 0 72 55.5 Z">
+     <div class="ap3-stage">
+      <div class="ap3-views" role="group" aria-label="Scegli la vista">
+       <button type="button" data-view="bici" aria-pressed="true">Bici</button><button type="button" data-view="sensore" aria-pressed="false">Sensore</button><button type="button" data-view="sonda" aria-pressed="false">Sonda</button><button type="button" data-view="dentro" aria-pressed="false">Dentro</button>
+      </div>
+      <div class="ap3-zoom"><button type="button" data-zoom="1" aria-label="Avvicina">+</button><button type="button" data-zoom="-1" aria-label="Allontana">−</button></div>
+      <p class="ap3-hint">Trascina per girare intorno alla bici</p>
+     </div>
+     <div class="ap3-bar">
+      <label><span>Velocità</span><b data-out="v">40 km/h</b><input type="range" data-in="v" min="0" max="60" step="1" value="40"></label>
+      <label><span>CdA</span><b data-out="cda">0,243 m²</b><input type="range" data-in="cda" min="0.180" max="0.360" step="0.001" value="0.243"></label>
+      <label><span>Inclinazione del sensore</span><b data-out="tilt">0°</b><input type="range" data-in="tilt" min="-10" max="10" step="1" value="0"></label>
+      <div class="ap3-res"><div><b data-out="p">204 W</b><span>per vincere l’aria</span></div><div><b data-out="q">76 Pa</b><span>pressione dell’aria sulla sonda</span></div></div>
+     </div>
+     <p class="ap3-note">Il sensore è il modello CAD del progetto. Bici, strada e scie d’aria sono illustrative. Potenza e pressione sono calcolate con aria a 1,225 kg/m³ e senza vento.</p>
+    </div>
     <div class="pj-gal ap-gal">
      <figure class="ph ap-main"><img src="img/aeropod-1.jpg" alt="Render del sensore AeroPod: scatola da manubrio con la sonda a cinque fori in ottone" loading="lazy" decoding="async">
       <figcaption class="ap-cap"><span class="ap-tag">Cerco collaboratori</span><strong>L’idea: un sensore da manubrio che misura il CdA mentre pedali, su strada.</strong><span>È progettato e verificato al computer; ora va costruito e provato. Cerco persone che vogliano svilupparlo con me.</span><a class="btn sm" href="mailto:borgianni2003@gmail.com?subject=AeroPod%20-%20collaborazione">Vuoi collaborare? Scrivimi</a></figcaption>
@@ -835,6 +890,17 @@ function move(){var on=n.querySelector('a.on');n.classList.toggle('has',!!on);if
 function spy(){var y=innerHeight*.35,cur=null;secs.forEach(function(s,i){if(!s)return;var r=s.getBoundingClientRect();if(r.top<=y&&r.bottom>y)cur=ls[i]});ls.forEach(function(a){a.classList.toggle('on',a===cur)});move()}
 addEventListener('scroll',function(){requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(spy);spy()})();
+</script>
+<script>
+/* AeroPod in 3D: si scarica solo quando ci si avvicina */
+(function(){
+ var r=document.getElementById('ap3');if(!r)return;
+ function go(){var s=document.createElement('script');s.src='js/aeropod3d.js?v=1';
+  s.onload=function(){try{window.AP3=AeroPod3D.mount(r,{T:window.T,logoB:r.getAttribute('data-b')})}catch(e){r.classList.add('err')}};
+  s.onerror=function(){r.classList.add('err')};document.body.appendChild(s)}
+ if(!('IntersectionObserver' in window))return go();
+ var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'500px'});io.observe(r);
+})();
 </script>
 <script src="js/visits.js" defer></script>
 </body>

@@ -91,3 +91,14 @@ Il pulsante con il globo (in alto nelle pagine, nel menu su telefono e al gate d
 ## Contatore delle visite
 
 `js/visits.js` conta una visita per sessione con il servizio gratuito CountAPI (countapi.mileshilliard.com, chiave `andreaborgianni-github-io-visite`) e mostra il totale in fondo alle pagine. Se il servizio non risponde, il numero resta nascosto.
+
+## AeroPod in 3D (`portfolio.html#p-aeropod`)
+
+Scena interattiva con la bici da corsa e il sensore. `js/aeropod3d.js` è il file già pronto, si scarica solo quando la sezione si avvicina e funziona anche aprendo la pagina dal Desktop. Il sorgente è `js/src/aeropod3d.js`; `js/src/aeropod-mesh.json` contiene la geometria CAD del sensore, alleggerita. Usa Three.js (licenza MIT), incluso nel file. Per ricompilare:
+
+```
+npm i three esbuild
+npx esbuild js/src/aeropod3d.js --bundle --minify --format=iife --global-name=AeroPod3D --target=es2020 --legal-comments=eof --outfile=js/aeropod3d.js
+```
+
+Dopo una modifica aumentare il numero in `aeropod3d.js?v=` dentro `portfolio.html`.
