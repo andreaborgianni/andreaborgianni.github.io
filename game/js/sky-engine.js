@@ -923,7 +923,7 @@
     x.beginPath(); x.moveTo(-4, 8); x.quadraticCurveTo(-2, -12, 30, -14); x.lineTo(360, -14); x.quadraticCurveTo(392, -12, 404, -34); x.lineTo(420, -92); x.lineTo(440, -92); x.lineTo(432, -10); x.quadraticCurveTo(420, 18, 380, 22); x.lineTo(30, 24); x.quadraticCurveTo(-2, 22, -4, 8); x.closePath(); x.fill();
     x.fillStyle = '#F57A1F';
     x.beginPath(); x.moveTo(410, -36); x.lineTo(422, -88); x.lineTo(438, -88); x.lineTo(432, -36); x.closePath(); x.fill();
-    x.fillStyle = 'rgba(255,255,255,.95)'; x.font = '700 16px system-ui,sans-serif'; x.fillText('AB', 414, -54);
+    x.save(); x.translate(416.5, -68); x.scale(0.185, 0.185); x.fillStyle = 'rgba(255,255,255,.95)'; x.fill(new Path2D('M2 90 L38.5 10 V38.6 L30.7 57 H38.5 V68 H26.03 L16.7 90 Z')); x.fill(new Path2D('M44 10 H67 A22.75 22.75 0 0 1 84 48.4 A23.75 23.75 0 0 1 72 90 H44 Z M57 23 V42.5 H67 A9.75 9.75 0 0 0 67 23 Z M57 55.5 V77 H72 A10.75 10.75 0 0 0 72 55.5 Z'), 'evenodd'); x.restore();
     x.fillStyle = rgb(mix([20, 28, 40], [255, 214, 150], (1 - p.amb) * 0.8), 0.85);
     for (var i = 0; i < 26; i++) x.fillRect(48 + i * 11.5, -5, 5, 5);
     x.fillStyle = 'rgba(20,30,46,.9)'; x.beginPath(); x.moveTo(6, -2); x.quadraticCurveTo(12, -10, 24, -10); x.lineTo(24, -2); x.closePath(); x.fill();

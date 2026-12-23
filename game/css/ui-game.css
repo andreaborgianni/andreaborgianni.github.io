@@ -666,3 +666,4 @@ body.dlg-open .aisle-acts,body.dlg-open .aisle-tip,body.dlg-open .aisle-pad{opac
 @media (min-width:861px) and (max-width:1250px){.flying .ck-exit{flex-direction:column;align-items:flex-start}}
 @media (max-width:860px){.aisle-skip{left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 12px)}.hint-toggle{gap:6px}.hint-toggle button{padding:0 11px;font-size:12px}}
 .hint-toggle button{white-space:nowrap}
+.bin-logo svg{height:1em;width:auto;display:block}.seat-cover i svg{height:2em;width:auto;display:block;color:#26324a}
