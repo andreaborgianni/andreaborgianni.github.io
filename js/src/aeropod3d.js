@@ -6,17 +6,17 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { toCreasedNormals, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import MESH from './aeropod-mesh.json';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, H = 905;
-const LOGO_A = 'M2 90 L38.5 10 V38.6 L30.7 57 H38.5 V68 H26.03 L16.7 90 Z';
-const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+export const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, H = 905;
+export const LOGO_A = 'M2 90 L38.5 10 V38.6 L30.7 57 H38.5 V68 H26.03 L16.7 90 Z';
+export const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+let seed = 7; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-function canvasTex(w, h, fn, srgb = true) {
+export function canvasTex(w, h, fn, srgb = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 /* sezione (superellisse) trascinata lungo una curva: tubi aero, sella, manubrio */
-function loft(st, ref, o = {}) {
+export function loft(st, ref, o = {}) {
   const N = o.n || 40, M = o.m || 28, curve = new THREE.CatmullRomCurve3(st.map(s => V(...s.p)), false, 'centripetal');
   const pos = [], idx = [], uv = [], R0 = V(...ref);
   const us = st.map((s, i) => i / (st.length - 1));
@@ -38,23 +38,12 @@ function loft(st, ref, o = {}) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 }
-const tube = (pts, r, n = 48, m = 12, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p)), closed, 'centripetal'), n, r, m, closed);
+export const tube = (pts, r, n = 48, m = 12, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p)), closed, 'centripetal'), n, r, m, closed);
 /* cilindro con asse lungo x */
-const cylX = (r, w, x, y, z, seg = 40, r2 = r) => { const g = new THREE.CylinderGeometry(r, r2, w, seg); g.rotateZ(PI / 2); g.translate(x, y, z); return g; };
+export const cylX = (r, w, x, y, z, seg = 40, r2 = r) => { const g = new THREE.CylinderGeometry(r, r2, w, seg); g.rotateZ(PI / 2); g.translate(x, y, z); return g; };
 
-export function mount(root, opt = {}) {
-  const T = opt.T || (s => s), stage = root.querySelector('.ap3-stage'), $ = s => root.querySelector(s);
-  const small = Math.min(innerWidth, innerHeight) < 600, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.06; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-  R.domElement.setAttribute('role', 'img'); R.domElement.setAttribute('aria-label', T('Modello 3D del sensore AeroPod montato su una bici da corsa'));
-  stage.prepend(R.domElement);
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, 0.02, 900);
-  scene.fog = new THREE.Fog(0xc9dbe8, 45, 330);
-
-  /* ---------- cielo, luce, riflessi ---------- */
-  const SUN = V(-0.62, 0.62, 0.48).normalize();
-  const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sun: { value: SUN } },
+export function skyMaterial(SUN) {
+  return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sun: { value: SUN } },
     vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader: `varying vec3 d;uniform vec3 sun;
       float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
@@ -68,6 +57,21 @@ export function mount(root, opt = {}) {
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }` });
+}
+
+export function mount(root, opt = {}) {
+  const T = opt.T || (s => s), stage = root.querySelector('.ap3-stage'), $ = s => root.querySelector(s);
+  const small = Math.min(innerWidth, innerHeight) < 600, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.06; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.domElement.setAttribute('role', 'img'); R.domElement.setAttribute('aria-label', T('Modello 3D del sensore AeroPod montato su una bici da corsa'));
+  stage.prepend(R.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, 0.02, 900);
+  scene.fog = new THREE.Fog(0xc9dbe8, 45, 330);
+
+  /* ---------- cielo, luce, riflessi ---------- */
+  const SUN = V(-0.62, 0.62, 0.48).normalize();
+  const skyMat = skyMaterial(SUN);
   const sky = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 20), skyMat); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
   {
     const es = new THREE.Scene(), g = new THREE.Mesh(new THREE.CircleGeometry(60, 24), new THREE.MeshBasicMaterial({ color: 0x4c4d45 })); g.rotation.x = -PI / 2; g.position.y = -1.2;

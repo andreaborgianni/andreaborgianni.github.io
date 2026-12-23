@@ -92,13 +92,24 @@ Il pulsante con il globo (in alto nelle pagine, nel menu su telefono e al gate d
 
 `js/visits.js` conta una visita per sessione con il servizio gratuito CountAPI (countapi.mileshilliard.com, chiave `andreaborgianni-github-io-visite`) e mostra il totale in fondo alle pagine. Se il servizio non risponde, il numero resta nascosto.
 
-## AeroPod in 3D (`portfolio.html#p-aeropod`)
+## Portfolio interattivo (`portfolio-interattivo.html`)
 
-Scena interattiva con la bici da corsa e il sensore. `js/aeropod3d.js` è il file già pronto, si scarica solo quando la sezione si avvicina e funziona anche aprendo la pagina dal Desktop. Il sorgente è `js/src/aeropod3d.js`; `js/src/aeropod-mesh.json` contiene la geometria CAD del sensore, alleggerita. Usa Three.js (licenza MIT), incluso nel file. Per ricompilare:
+Cinque scene interattive: attacco cinture (prova di trazione), pedaliera (schema), ogiva e razzo, AeroPod, tesi (trave FEM). `js/progetti3d.js` è il file già pronto: si scarica solo quando ci si avvicina alla prima scena e funziona anche aprendo la pagina dal Desktop.
+
+Sorgenti in `js/src/`:
+
+- `kit.js` – parte comune (camera, luci, etichette, una scena attiva alla volta)
+- `cinture.js` – la curva forza-spostamento è letta dal grafico della prova reale
+- `ogiva.js` – temperatura adiabatica di parete T = 288,15·(1 + 0,89·0,2·M²)
+- `tesi.js` – elementi di Hermite con i dati della tesi; riproduce le tabelle 8.1 e 8.2
+- `pedaliera.js` – solo schema di principio, non il progetto reale
+- `aeropod3d.js`, `aeropod-mesh.json` – sensore dal modello CAD, bici disegnata
+
+Usa Three.js (licenza MIT), incluso nel file. Per ricompilare:
 
 ```
 npm i three esbuild
-npx esbuild js/src/aeropod3d.js --bundle --minify --format=iife --global-name=AeroPod3D --target=es2020 --legal-comments=eof --outfile=js/aeropod3d.js
+npx esbuild js/src/progetti3d.js --bundle --minify --format=iife --global-name=Progetti3D --target=es2020 --legal-comments=eof --outfile=js/progetti3d.js
 ```
 
-Dopo una modifica aumentare il numero in `aeropod3d.js?v=` dentro `portfolio.html`.
+Dopo una modifica aumentare il numero in `progetti3d.js?v=` dentro `portfolio-interattivo.html`.
