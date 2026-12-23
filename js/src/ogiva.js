@@ -1,4 +1,4 @@
-/* Ogiva in composito: rampa e lancio, spaccato, stampo, drop test. Proporzioni prese dal render CAD.
+/* Ogiva in composito: rampa e lancio, spaccato, stampo. Proporzioni prese dal render CAD.
    Temperatura adiabatica di parete: T = 288,15 (1 + 0,89 * 0,2 * M^2) -> circa 330 K a Mach 0,9. */
 import { THREE, V, lerp, clamp, PI, rnd, canvasTex, carbon, std, phys, extr, cyl, box, bolt, mergeGeometries, studio, light, floor, adder, viewer, skyMaterial, LOGO_A } from './kit.js';
 export const tparete = M => 288.15 * (1 + .89 * .2 * M * M);
@@ -53,18 +53,14 @@ export default function (root, opt) {
     /* stampo in due metà */
     const mould = [-1, 1].map(s => { const g = new THREE.Group(); N.add(g); const o = .004, w = .014, mm = carbon(4, 8, { roughness: .6, clearcoat: .25 }), mi = carbon(4, 8, { roughness: .16, clearcoat: 1, side: THREE.DoubleSide }), a = s > 0 ? 0 : PI, p1 = prof(.02, L, o), p2 = prof(.02, L, w); ad(lathe(p1, a, PI, 60), mi, g); ad(lathe(p2, a, PI, 60), mm, g);
       for (const k of [-1, 1]) { const e = new THREE.Shape([...p1.map(p => new THREE.Vector2(k * p.x, p.y)), ...prof(.02, L, .046).reverse().map(p => new THREE.Vector2(k * p.x, p.y))]), y = [.05, .2, .35, .5]; y.forEach(v => { const h = new THREE.Path(); h.absarc(k * (rag(L - v) + .032), v, .0045, 0, PI * 2, true); e.holes.push(h); }); ad(new THREE.ExtrudeGeometry(e, { depth: .006, bevelEnabled: false }).rotateY(PI / 2).translate(s > 0 ? 0 : -.006, 0, 0), mm, g); } return g; });
-    /* drop test */
-    const slab = ad(new THREE.BoxGeometry(1.25, .09, .5).translate(.05, .045, 0), std(0x7f8a90, .7)), strM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { k: { value: 0 }, r: { value: 0 } }, vertexShader: 'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float y;uniform float k,r;vec3 j(float t){return clamp(vec3(1.5-abs(4.*t-3.),1.5-abs(4.*t-2.),1.5-abs(4.*t-1.)),0.,1.);}void main(){float d=' + L.toFixed(3) + '-y;float s=exp(-d*3.2)*.95+.75*exp(-pow((d-r)*7.,2.));s=clamp(s*k,0.,1.);gl_FragColor=vec4(j(s),.9*smoothstep(.02,.25,k));\n#include <colorspace_fragment>\n}' });
-    const stress = new THREE.Mesh(mergeGeometries([lathe(prof(0, L, .0008)), lathe([new THREE.Vector2(RO + .0008, -.26), new THREE.Vector2(RO + .0008, 0)])]), strM); stress.renderOrder = 4; N.add(stress);
-
     /* ---------- stato ---------- */
     const lv = n => () => ctx.view === n; ctx.label('Punta in Onyx stampata in 3D', '', tp, [.02, L - .06, .02], lv('dentro')); ctx.label('Guscio in prepreg di carbonio', 'r', N, [-.066, .33, .02], lv('dentro')); ctx.label('Cilindro del razzo', '', cb, [.06, -.13, .05], lv('dentro')); ctx.label('Stampo, due metà', '', mould[1], [.10, .1, .0], () => ctx.view === 'stampo' && e2 > .7); ctx.label('Ogiva', 'u', tp, [0, L, 0], lv('stampo'));
-    let M = 0, fl = 0, y = 0, e1 = 0, e2 = 0, t = 0, dy = .5, vy = 0, hit = 0, wave = 0, dropping = false, wait = 0; const X = V(0, 0, 0), inp = ctx.input('m', v => { M = v; }), btn = ctx.act('go', () => { if (ctx.view === 'drop') { dy = .5; vy = 0; hit = 0; dropping = true; } else { if (ctx.view !== 'rampa') ctx.goto('rampa'); if (!fl) { fl = .001; root.classList.add('used'); } } });
+    let M = 0, fl = 0, y = 0, e1 = 0, e2 = 0, t = 0; const X = V(0, 0, 0), inp = ctx.input('m', v => { M = v; }); ctx.act('go', () => { if (ctx.view !== 'rampa') ctx.goto('rampa'); if (!fl) { fl = .001; root.classList.add('used'); } });
     const cold = new THREE.Color('#bfc5ca'), hot = new THREE.Color('#ff5a1f');
     return { get exposure() { return ctx.view === 'rampa' ? .8 : 1; }, sky,
-      views: { rampa: { p: [3.1, 1.15, 5.2], t: [0, 1.82, 0], fit: 3.75, spin: 1 }, dentro: { p: [.75, .62, 1.55], t: [0, .47, 0], fit: 1.22, mode: 1 }, stampo: { p: [.5, .75, 1.7], t: [0, .34, 0], fit: 1.0, wide: .85, mode: 1 }, drop: { p: [.35, .62, 1.9], t: [.08, .32, 0], fit: 1.08, wide: .82, mode: 1 } },
-      enter: n => { const o = n === 'rampa'; out.visible = o; lab.visible = !o; scene.fog = o ? fog : null; scene.background = o ? null : dark; if (o || fl) { fl = 0; y = 0; rk.position.y = Y0; sm.forEach(p => p.l = 9); } btn.textContent = T(n === 'drop' ? 'Lascia cadere' : 'Lancia'); if (n === 'drop') { dy = .5; vy = 0; hit = 0; dropping = true; } },
-      follow: () => X.set(0, y, 0), still: () => !fl && !dropping && hit < .01 && Math.abs(e1 - (ctx.view === 'dentro')) < .002 && Math.abs(e2 - (ctx.view === 'stampo')) < .002,
+      views: { rampa: { p: [3.1, 1.15, 5.2], t: [0, 1.82, 0], fit: 3.75, spin: 1 }, dentro: { p: [.75, .62, 1.55], t: [0, .47, 0], fit: 1.22, mode: 1 }, stampo: { p: [.5, .75, 1.7], t: [0, .34, 0], fit: 1.0, wide: .85, mode: 1 } },
+      enter: n => { const o = n === 'rampa'; out.visible = o; lab.visible = !o; scene.fog = o ? fog : null; scene.background = o ? null : dark; if (o || fl) { fl = 0; y = 0; rk.position.y = Y0; sm.forEach(p => p.l = 9); } },
+      follow: () => X.set(0, y, 0), still: () => !fl && Math.abs(e1 - (ctx.view === 'dentro')) < .002 && Math.abs(e2 - (ctx.view === 'stampo')) < .002,
       step: dt => {
         t += dt; const n = ctx.view; e1 = lerp(e1, n === 'dentro' ? 1 : 0, Math.min(1, dt * 4)); e2 = lerp(e2, n === 'stampo' ? 1 : 0, Math.min(1, dt * 3)); smM.uniforms.h.value = root.querySelector('.ap3-stage').clientHeight * ctx.R.getPixelRatio() * 1.6;
         if (fl) { /* moto illustrativo: accensione, salita fino a Mach 0,9, poi si torna in rampa */
@@ -75,9 +71,8 @@ export default function (root, opt) {
         } else { f1.material.uniforms.a.value = f2.material.uniforms.a.value = 0; pl.intensity = 0; }
         sm.forEach((p, i) => { p.l += dt; const k = p.l / p.m; if (k < 1) { const d = Math.exp(-dt * 1.5); p.u *= d; p.w *= d; p.v = p.v * d + .25 * dt; p.x += p.u * dt; p.y = Math.max(.08, p.y + p.v * dt); p.z += p.w * dt; } pp[i * 3] = p.x; pp[i * 3 + 1] = p.y; pp[i * 3 + 2] = p.z; pa[i * 2] = p.s * (1 + k * 3.4); pa[i * 2 + 1] = k < 1 ? .62 * Math.min(1, k * 9) * (1 - k) ** 1.2 : 0; }); sgeo.attributes.position.needsUpdate = sgeo.attributes.q.needsUpdate = true;
         /* laboratorio */
-        const dr = n === 'drop'; slab.visible = dr; stress.visible = dr; mould.forEach((g, i) => { g.visible = n === 'stampo'; g.position.x = (i ? 1 : -1) * e2 * .25; g.rotation.y = (i ? 1 : -1) * e2 * 1.0; }); full.visible = n !== 'dentro'; cut.visible = !full.visible; cut.rotation.y = PI * .40; cb.visible = n !== 'stampo'; tp.position.y = n === 'dentro' ? e1 * .1 : 0; cb.position.y = n === 'dentro' ? -e1 * .06 : 0;
-        if (dr) { if (dropping) { vy -= 5.5 * dt; dy += vy * dt; if (dy <= 0) { dy = 0; if (vy < -.35) { hit = Math.min(1, -vy / 2.2); wave = 0; vy *= -.28; } else { vy = 0; dropping = false; } } } hit *= Math.exp(-dt * .75); wave += dt * .55; N.rotation.z = PI / 2 + .42 - .0; const ct2 = Math.cos(N.rotation.z), st2 = Math.sin(N.rotation.z); N.position.set(.0 + st2 * L - .42, .092 - ct2 * L + dy, 0); strM.uniforms.k.value = hit; strM.uniforms.r.value = wave; }
-        else { N.rotation.z = 0; N.position.set(0, n === 'dentro' ? .335 : .002, 0); }
+        mould.forEach((g, i) => { g.visible = n === 'stampo'; g.position.x = (i ? 1 : -1) * e2 * .25; g.rotation.y = (i ? 1 : -1) * e2 * 1.0; }); full.visible = n !== 'dentro'; cut.visible = !full.visible; cut.rotation.y = PI * .40; cb.visible = n !== 'stampo'; tp.position.y = n === 'dentro' ? e1 * .1 : 0; cb.position.y = n === 'dentro' ? -e1 * .06 : 0;
+        N.position.set(0, n === 'dentro' ? .335 : .002, 0);
         const Tw = tparete(M), h = (Tw - 288.15) / 42; tipM.color.copy(cold).lerp(hot, h * .85); tip.color.copy(tipM.color); ctx.out('m', 'Mach ' + nf(M, 2)); ctx.out('t', nf(Tw - 273.15) + ' °C'); ctx.out('k', nf(Tw) + ' K');
       } };
   }, opt);
