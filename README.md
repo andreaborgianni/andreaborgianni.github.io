@@ -94,14 +94,13 @@ Il pulsante con il globo (in alto nelle pagine, nel menu su telefono e al gate d
 
 ## Portfolio interattivo (`portfolio-interattivo.html`)
 
-Cinque scene interattive: attacco cinture (prova di trazione), pedaliera (schema), ogiva e razzo, AeroPod, tesi (trave FEM). `js/progetti3d.js` è il file già pronto: si scarica solo quando ci si avvicina alla prima scena e funziona anche aprendo la pagina dal Desktop.
+Quattro scene interattive: attacco cinture (prova di trazione), pedaliera (schema), ogiva e razzo, AeroPod. `js/progetti3d.js` è il file già pronto: si scarica con la pagina, ma ogni scena si prepara solo quando sta per comparire; funziona anche aprendo la pagina dal Desktop.
 
 Sorgenti in `js/src/`:
 
 - `kit.js` – parte comune (camera, luci, etichette, una scena attiva alla volta)
 - `cinture.js` – la curva forza-spostamento è letta dal grafico della prova reale
 - `ogiva.js` – temperatura adiabatica di parete T = 288,15·(1 + 0,89·0,2·M²)
-- `tesi.js` – elementi di Hermite con i dati della tesi; riproduce le tabelle 8.1 e 8.2
 - `pedaliera.js` – solo schema di principio, non il progetto reale
 - `aeropod3d.js`, `aeropod-mesh.json` – sensore dal modello CAD, bici disegnata
 

@@ -1,6 +1,6 @@
 /* Schema di principio della frenata: pedale, due pompe idrauliche, due freni, attuatore ad aria per l'emergenza.
    NON riproduce il progetto reale, che è in corso. */
-import { THREE, V, lerp, clamp, PI, carbon, std, phys, extr, rrect, cyl, box, bolt, ram, mergeGeometries, studio, light, floor, adder, viewer, tube, loft } from './kit.js';
+import { THREE, V, lerp, clamp, PI, carbon, std, phys, foro, extr, rrect, cyl, box, bolt, ram, mergeGeometries, studio, light, floor, adder, viewer, tube, loft } from './kit.js';
 export default function (root, opt) {
   return viewer(root, ctx => {
     const { scene, T, nf } = ctx, W = new THREE.Group(); W.scale.setScalar(.001); scene.add(W); const add = adder(W);
@@ -22,13 +22,12 @@ export default function (root, opt) {
     const bot = new THREE.Group(); bot.position.set(70, 40, -165); P.add(bot); add(new THREE.LatheGeometry([[0, -112], [18, -110], [31, -98], [34, -80], [34, 72], [30, 92], [16, 106], [11, 112], [11, 124], [0, 124]].map(p => new THREE.Vector2(...p)), 48).rotateZ(-PI / 2), carbon(4, 5), bot); add(mergeGeometries([cyl(35, 9, -60, 0, 0, 'x', 48), cyl(35, 9, 48, 0, 0, 'x', 48)]), blue, bot); add(mergeGeometries([box(8, 40, 60, -60, -22, 0), box(8, 40, 60, 48, -22, 0)]), alu, bot);
     const val = add(box(44, 34, 34, 226, 40, -165), alu, P), led = add(new THREE.SphereGeometry(5, 16, 12).translate(226, 60, -150), new THREE.MeshBasicMaterial({ color: 0x334455 }), P, false);
     /* ruote: disco, pinza, cerchio, gomma */
-    const spin = [], cal = [], disc = [];
+    const spin = [], cal = [], disc = []; let discG;
     const wheel = (x, z) => { const g = new THREE.Group(); g.position.set(x, 168, z); W.add(g); const w = new THREE.Group(); g.add(w);
       const ty = []; for (let i = 0; i <= 24; i++) { const a = -1.72 + i / 24 * 3.44; ty.push(new THREE.Vector2(128 + 40 * Math.abs(Math.cos(a)) ** .35, 46 * Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** .5)); } add(new THREE.LatheGeometry(ty, 80).rotateX(PI / 2), std(0x1b1c1e, .82, 0, { side: THREE.DoubleSide }), w);
       add(new THREE.LatheGeometry([[128, -45], [122, -44], [114, -30], [112, 0], [114, 30], [122, 44], [128, 45]].map(p => new THREE.Vector2(...p)), 80).rotateX(PI / 2), std(0x3a3e44, .35, .85, { side: THREE.DoubleSide }), w);
       const sp = []; for (let i = 0; i < 5; i++) for (const q of [-1, 1]) sp.push(new THREE.BoxGeometry(10, 98, 7).translate(q * 9, 66, -34).applyMatrix4(new THREE.Matrix4().makeRotationZ(i / 5 * PI * 2))); add(mergeGeometries(sp), phys({ color: 0xdb5406, roughness: .4, clearcoat: 1 }), w);
-      const s = new THREE.Shape(); s.absarc(0, 0, 92, 0, PI * 2); const h0 = new THREE.Path(); h0.absarc(0, 0, 58, 0, PI * 2, true); s.holes.push(h0); for (let i = 0; i < 36; i++) { const a = i / 36 * PI * 2, r = [66, 75, 84][i % 3], h = new THREE.Path(); h.absarc(Math.cos(a) * r, Math.sin(a) * r, 2.6, 0, PI * 2, true); s.holes.push(h); }
-      const dm = std(0x9da3a9, .32, .95, { emissive: 0xff3a00, emissiveIntensity: 0 }); disc.push(dm); add(new THREE.ExtrudeGeometry(s, { depth: 6, bevelEnabled: false, curveSegments: 60 }).translate(0, 0, 14), dm, w); const c = []; for (let i = 0; i < 6; i++) c.push(new THREE.BoxGeometry(12, 42, 5).translate(0, 42, 17).applyMatrix4(new THREE.Matrix4().makeRotationZ(i / 6 * PI * 2))); add(mergeGeometries(c), dk, w); add(mergeGeometries([cyl(27, 80, 0, 0, 0, 'z'), cyl(12, 96, 0, 0, 0, 'z')]), alu, w);
+      const dm = std(0x9da3a9, .32, .95, { emissive: 0xff3a00, emissiveIntensity: 0 }); disc.push(dm); add(discG = discG || foro(92, 58, 36, k => [66, 75, 84][k % 3], 2.6, 6).translate(0, 0, 14), dm, w); const c = []; for (let i = 0; i < 6; i++) c.push(new THREE.BoxGeometry(12, 42, 5).translate(0, 42, 17).applyMatrix4(new THREE.Matrix4().makeRotationZ(i / 6 * PI * 2))); add(mergeGeometries(c), dk, w); add(mergeGeometries([cyl(27, 80, 0, 0, 0, 'z'), cyl(12, 96, 0, 0, 0, 'z')]), alu, w);
       const pads = [-1, 1].map(s2 => { const q = add(extr(rrect(50, 26, 3), 6, { bevel: .5 }).translate(0, 76, s2 > 0 ? 0 : -6), std(0xc8872e, .8), g); q.userData.s = s2; q.rotation.z = -PI / 2; return q; }); cal.push(pads);
       add(mergeGeometries([extr(rrect(78, 40, 8), 13, { bevel: 1 }).translate(0, 82, 32), extr(rrect(78, 40, 8), 13, { bevel: 1 }).translate(0, 82, -11), extr(rrect(78, 14, 3), 52, { bevel: 1 }).translate(0, 101, -9)]).rotateZ(-PI / 2), phys({ color: 0xa80f1a, roughness: .35, clearcoat: 1 }), g);
       add(box(14, 168, 20, 0, -84, 62), alu, g); add(cyl(20, 30, 0, 0, 56, 'z'), alu, g); add(box(90, 10, 60, 0, -163, 62), alu, g); spin.push(w); return g; };

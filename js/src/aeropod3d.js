@@ -17,7 +17,7 @@ export function canvasTex(w, h, fn, srgb = true) {
 }
 /* sezione (superellisse) trascinata lungo una curva: tubi aero, sella, manubrio */
 export function loft(st, ref, o = {}) {
-  const N = o.n || 40, M = o.m || 28, curve = new THREE.CatmullRomCurve3(st.map(s => V(...s.p)), false, 'centripetal');
+  const N = Math.ceil((o.n || 40) * dett), M = Math.ceil((o.m || 28) * dett), curve = new THREE.CatmullRomCurve3(st.map(s => V(...s.p)), false, 'centripetal');
   const pos = [], idx = [], uv = [], R0 = V(...ref);
   const us = st.map((s, i) => i / (st.length - 1));
   for (let i = 0; i <= N; i++) {
@@ -42,6 +42,25 @@ export const tube = (pts, r, n = 48, m = 12, closed = false) => new THREE.TubeGe
 /* cilindro con asse lungo x */
 export const cylX = (r, w, x, y, z, seg = 40, r2 = r) => { const g = new THREE.CylinderGeometry(r, r2, w, seg); g.rotateZ(PI / 2); g.translate(x, y, z); return g; };
 
+/* pochi segmenti sul telefono */
+const dett = Math.min(innerWidth, innerHeight) < 600 ? .62 : 1;
+/* puntini casuali scritti direttamente nei pixel */
+export function grana(x, w, h, n, col, a, sz = 2) {
+  const im = x.getImageData(0, 0, w, h), d = im.data;
+  for (let i = 0; i < n; i++) { const c = col(), s = 1 + (rnd() * sz | 0), X = rnd() * (w - s) | 0, Y = rnd() * (h - s) | 0; for (let v = 0; v < s; v++) for (let u = 0; u < s; u++) { const o = ((Y + v) * w + X + u) * 4; d[o] += (c[0] - d[o]) * a; d[o + 1] += (c[1] - d[o + 1]) * a; d[o + 2] += (c[2] - d[o + 2]) * a; } }
+  x.putImageData(im, 0, 0);
+}
+/* disco del freno: fori a sette lati, sembrano tondi e costano poco */
+export function foro(R, r, n, rad, q, th) {
+  const ring = (cx, cy, k, m) => Array.from({ length: m }, (_, i) => new THREE.Vector2(cx + Math.cos(i / m * PI * 2) * k, cy + Math.sin(i / m * PI * 2) * k)), s = new THREE.Shape(ring(0, 0, R, 64)); s.holes.push(new THREE.Path(ring(0, 0, r, 48)));
+  for (let i = 0; i < n; i++) { const a = i / n * PI * 2, k = rad(i); s.holes.push(new THREE.Path(ring(Math.cos(a) * k, Math.sin(a) * k, q, 7))); } return new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: false });
+}
+/* vernice lucida: sul telefono un materiale piu semplice, molto piu rapido da preparare e da disegnare */
+export function lucido(o) {
+  if (dett === 1) return new THREE.MeshPhysicalMaterial(o);
+  const { clearcoat = 0, clearcoatRoughness, transmission, ...k } = o; k.roughness = (k.roughness ?? .5) * (1 - clearcoat * .35); return new THREE.MeshStandardMaterial(k);
+}
+export const respiro = () => new Promise(r => setTimeout(r));
 export function skyMaterial(SUN) {
   return new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { sun: { value: SUN } },
     vertexShader: 'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
@@ -59,11 +78,11 @@ export function skyMaterial(SUN) {
       }` });
 }
 
-export function mount(root, opt = {}) {
+export async function mount(root, opt = {}) {
   const T = opt.T || (s => s), stage = root.querySelector('.ap3-stage'), $ = s => root.querySelector(s);
   const small = Math.min(innerWidth, innerHeight) < 600, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.06; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.06; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = !small; R.debug.checkShaderErrors = false;
   R.domElement.setAttribute('role', 'img'); R.domElement.setAttribute('aria-label', T('Modello 3D del sensore AeroPod montato su una bici da corsa'));
   stage.prepend(R.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, 0.02, 900);
@@ -81,23 +100,24 @@ export function mount(root, opt = {}) {
   sun.shadow.mapSize.setScalar(small ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -1.7, right: 1.7, top: 1.7, bottom: -1.7, near: 1, far: 12 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.004; sun.shadow.radius = 3;
   sun.target.position.set(0, 0.5, -0.35); scene.add(sun, sun.target);
 
+  await respiro();
   /* ---------- strada e campagna: tutto scorre, la bici resta ferma ---------- */
   const LOOP = 160, scroll = [];                                   // scroll: texture da far scorrere
-  const noise = (x, w, h, n, f) => { for (let i = 0; i < n; i++) { x.fillStyle = f(); const s = 1 + rnd() * 2; x.fillRect(rnd() * w, rnd() * h, s, s); } };
   function strip(w, x, y, tex, rep, len, mat = {}) {
     tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rep, 400 / len); scroll.push({ tex, len });
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 400), new THREE.MeshStandardMaterial({ map: tex, roughness: 1, envMapIntensity: 0.5, ...mat })); m.rotation.x = -PI / 2; m.position.set(x, y, 0); m.receiveShadow = true; scene.add(m); return m;
   }
   const RW = 6.4, RX = 2.15;
-  strip(RW, RX, 0, canvasTex(1024, 1024, (x, w, h) => {
+  strip(RW, RX, 0, canvasTex(small ? 512 : 1024, small ? 512 : 1024, (x, w, h) => {
     x.fillStyle = '#65666a'; x.fillRect(0, 0, w, h);
-    noise(x, w, h, 60000, () => { const v = 74 + rnd() * 58 | 0; return `rgba(${v},${v},${v + 2},.45)`; });
+    grana(x, w, h, w * w * .057 | 0, () => { const v = 74 + rnd() * 58; return [v, v, v + 2]; }, .45);
     for (let i = 0; i < 26; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 90); g.addColorStop(0, `rgba(${rnd() > .5 ? '30,30,34' : '150,148,142'},.10)`); g.addColorStop(1, 'transparent'); x.save(); x.translate(rnd() * w, 90 + rnd() * (h - 180)); x.scale(1 + rnd() * 1.4, 1); x.fillStyle = g; x.fillRect(-90, -90, 180, 180); x.restore(); }
     x.fillStyle = 'rgba(236,234,226,.93)'; const px = w / RW; x.fillRect(.26 * px, 0, .12 * px, h); x.fillRect(w - .38 * px, 0, .12 * px, h);
     x.fillRect(w / 2 - .06 * px, 0, .12 * px, h * .42);
-    x.globalCompositeOperation = 'destination-over'; x.globalCompositeOperation = 'source-over'; noise(x, w, h, 3000, () => 'rgba(96,96,98,.4)');
+    grana(x, w, h, w * 3, () => [96, 96, 98], .4);
   }), 1, 8, { roughness: .93 });
-  const grass = (a, b, c) => canvasTex(512, 512, (x, w, h) => { x.fillStyle = a; x.fillRect(0, 0, w, h); for (let i = 0; i < 15000; i++) { x.strokeStyle = [b, c, a, 'rgba(255,240,150,.18)'][rnd() * 4 | 0]; x.lineWidth = 1 + rnd(); const X = rnd() * w, Y = rnd() * h; x.beginPath(); x.moveTo(X, Y); x.lineTo(X + rnd() * 6 - 3, Y - 5 - rnd() * 9); x.stroke(); } });
+  /* un tratto unico per colore: molto piu veloce che un filo d'erba alla volta */
+  const GS = small ? 256 : 512, grass = (a, b, c) => canvasTex(GS, GS, (x, w, h) => { x.fillStyle = a; x.fillRect(0, 0, w, h); for (let k = 0; k < 12; k++) { x.strokeStyle = [b, c, a, 'rgba(255,240,150,.18)'][k % 4]; x.lineWidth = 1 + (k % 3) * .4; x.beginPath(); for (let i = 0; i < (small ? 260 : 1000); i++) { const X = rnd() * w, Y = rnd() * h; x.moveTo(X, Y); x.lineTo(X + rnd() * 6 - 3, Y - 5 - rnd() * 9); } x.stroke(); } });
   const gA = grass('#6d7c3a', '#8b964a', '#505f28'), gB = grass('#a08a45', '#bda458', '#7d6c34');
   strip(3, RX - RW / 2 - 1.5, -.012, gA, 1.5, 2); strip(3, RX + RW / 2 + 1.5, -.012, gA.clone(), 1.5, 2);
   strip(190, RX - RW / 2 - 98, -.03, gB, 48, 4); strip(190, RX + RW / 2 + 98, -.03, grass('#7f8c44', '#99a456', '#606f33'), 48, 4);
@@ -119,7 +139,7 @@ export function mount(root, opt = {}) {
   scatter(shG, new THREE.MeshBasicMaterial({ map: blob, transparent: true, depthWrite: false, fog: true }), cl.map(c => ({ ...c, r: 0 })));
   const oli = mergeGeometries([[0, 2.3, 0, 1.25], [.9, 2, .3, .85], [-.8, 2.1, -.4, .95], [.2, 2.9, -.5, .8], [-.3, 1.9, .8, .8]].map(([x, y, z, r]) => wob(new THREE.SphereGeometry(r, 14, 10), .10).scale(1, .82, 1).translate(x, y, z)));
   shade(oli, '#4d5c39', '#9aa97c');
-  const ol = []; for (let i = 0; i < 70; i++) { const l = rnd() > .5; ol.push({ x: l ? RX - RW / 2 - 11 - rnd() * 55 : RX + RW / 2 + 12 + rnd() * 60, z: rnd() * LOOP, s: .8 + rnd() * .6, r: rnd() * 6 }); }
+  const ol = []; for (let i = 0; i < (small ? 34 : 70); i++) { const l = rnd() > .5; ol.push({ x: l ? RX - RW / 2 - 11 - rnd() * 55 : RX + RW / 2 + 12 + rnd() * 60, z: rnd() * LOOP, s: .8 + rnd() * .6, r: rnd() * 6 }); }
   scatter(oli, leaf, ol); scatter(new THREE.CylinderGeometry(.13, .22, 1.7, 7).translate(0, .85, 0), trunkM, ol);
   /* delineatori stradali */
   const post = mergeGeometries([[.0, .5, 1, '#ece9e2'], [.0, .86, .16, '#1b1c1f'], [.0, .86, .07, '#d8342a']].map(([, y, h, c], i) => { const g = new THREE.BoxGeometry(.1 + i * .004, h, .06 + i * .004).translate(0, y, 0), C = new THREE.Color(c); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: 24 }, () => [C.r, C.g, C.b]).flat(), 3)); return g; }));
@@ -141,10 +161,11 @@ export function mount(root, opt = {}) {
     scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, fog: true })));
   });
 
+  await respiro();
   /* ---------- bici da corsa ---------- */
   const B = new THREE.Group(); B.rotation.x = -PI / 2; B.scale.setScalar(.001); scene.add(B);
   const add = (g, m, p = B, sh = true) => { const o = new THREE.Mesh(g, m); o.castShadow = sh; o.receiveShadow = true; p.add(o); return o; };
-  const phys = o => new THREE.MeshPhysicalMaterial(o);
+  const phys = lucido;
   const weave = canvasTex(64, 64, (x) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const k = ((i + j) >> 1) % 2; x.fillStyle = k ? '#17191d' : '#23262b'; x.fillRect(i * 8, j * 8, 8, 8); } }); weave.wrapS = weave.wrapT = THREE.RepeatWrapping;
   const paint = phys({ color: 0x1d2733, metalness: .55, roughness: .30, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.7 }), orange = phys({ color: 0xf0640a, metalness: .15, roughness: .35, clearcoat: 1, clearcoatRoughness: .06 });
   const cw = weave.clone(); cw.repeat.set(10, 40); const carbon = phys({ map: cw, color: 0xffffff, roughness: .42, metalness: .2, clearcoat: .8, clearcoatRoughness: .15 });
@@ -189,6 +210,7 @@ export function mount(root, opt = {}) {
 
   /* ruote */
   const spin = [], blurM = new THREE.MeshBasicMaterial({ color: 0x24262a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  let discG;
   function wheel(c, rear) {
     const w = new THREE.Group(); w.position.set(...c); B.add(w);
     const lat = (pts, m, seg = 128) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg); g.rotateZ(PI / 2); return add(g, m, w); };
@@ -200,15 +222,14 @@ export function mount(root, opt = {}) {
     const sp = []; const N = 20; for (let i = 0; i < N; i++) { const s = i % 2 ? 1 : -1, a = i / N * PI * 2, b = a + (i % 4 < 2 ? 1 : -1) * .95, p = V(s * 26, Math.cos(b) * 21, Math.sin(b) * 21), q = V(s * 2, Math.cos(a) * 270, Math.sin(a) * 270), L = p.distanceTo(q), g = new THREE.CylinderGeometry(1.1, 1.1, L, 5); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), q.clone().sub(p).normalize())); g.translate(...p.add(q).multiplyScalar(.5).toArray()); sp.push(g); }
     const spM = std(0x24262a, .4, .7); spM.transparent = true; add(mergeGeometries(sp), spM, w);
     /* disco del freno, lato sinistro */
-    const ds = new THREE.Shape(); ds.absarc(0, 0, 80, 0, PI * 2); const hole = new THREE.Path(); hole.absarc(0, 0, 64, 0, PI * 2, true); ds.holes.push(hole); for (let i = 0; i < 30; i++) { const h = new THREE.Path(), a = i / 30 * PI * 2, r = i % 2 ? 69 : 75; h.absarc(Math.cos(a) * r, Math.sin(a) * r, 2.2, 0, PI * 2, true); ds.holes.push(h); }
-    add(new THREE.ExtrudeGeometry(ds, { depth: 1.8, bevelEnabled: false, curveSegments: 40 }).rotateY(PI / 2).translate(36, 0, 0), steel, w);
+    add(discG = discG || foro(80, 64, 30, k => k % 2 ? 69 : 75, 2.2, 1.8).rotateY(PI / 2).translate(36, 0, 0), steel, w);
     const arms = []; for (let i = 0; i < 6; i++) arms.push(new THREE.BoxGeometry(2, 9, 52).translate(37, 0, 41).applyMatrix4(new THREE.Matrix4().makeRotationX(i * PI / 3))); add(mergeGeometries(arms), dkm, w);
     const bl = new THREE.Mesh(new THREE.RingGeometry(24, 268, 64).rotateY(PI / 2), blurM); w.add(bl);
     if (rear) { const cs = []; [11, 12, 13, 14, 15, 17, 19, 21, 24, 27, 30].forEach((t, i) => cs.push(gear(t, -47 + i * 2.6, 1.7, .55))); add(mergeGeometries(cs), std(0xaab0b7, .32, 1), w); }
     spin.push({ w, spM, k: 1 }); return w;
   }
   function gear(t, x, th, inner) { const r = t * 12.7 / 2 / PI, s = new THREE.Shape(), n = t * 4; for (let i = 0; i < n; i++) { const a = i / n * PI * 2, q = r + [-3.4, 1.2, 3.4, 1.2][i % 4]; i ? s.lineTo(Math.cos(a) * q, Math.sin(a) * q) : s.moveTo(Math.cos(a) * q, Math.sin(a) * q); } s.closePath(); const h = new THREE.Path(); h.absarc(0, 0, r * inner, 0, PI * 2, true); s.holes.push(h); return new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: false, curveSegments: 24 }).rotateY(PI / 2).translate(x, 0, 0); }
-  wheel(FA); wheel(RA, true);
+  await respiro(); wheel(FA); await respiro(); wheel(RA, true); await respiro();
   add(mergeGeometries([cylX(8, 128, ...FA), cylX(8, 150, ...RA)]), dkm);
   add(new THREE.BoxGeometry(24, 58, 30).rotateX(-1.05).translate(46, -47, 392), blk); add(new THREE.BoxGeometry(24, 58, 30).rotateX(.25).translate(47, 806, 372), blk);
   /* guarnitura, pedali, catena, cambio */
@@ -230,6 +251,7 @@ export function mount(root, opt = {}) {
   add(new THREE.CylinderGeometry(37, 37, 34, 36, 1, true).rotateX(PI / 2).translate(0, 0, -26), orange, bot);
   add(mergeGeometries([new THREE.TorusGeometry(38.5, 3, 8, 36).translate(0, 0, -62), new THREE.TorusGeometry(38.5, 3, 8, 36).translate(0, 0, 8)]), carbon, bot);
 
+  await respiro();
   /* ---------- sensore: geometria CAD originale ---------- */
   const dec = (s, C) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new C(u.buffer); };
   function part(n, ang = .6) { const m = MESH[n], q = dec(m.p, Uint16Array), P = new Float32Array(q.length); for (let i = 0; i < q.length; i++) P[i] = q[i] * m.s + m.o[i % 3]; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(new THREE.BufferAttribute(dec(m.i, Uint16Array), 1)); const c = toCreasedNormals(g, ang); c.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(c.attributes.position.count * 2), 2)); return c; }
@@ -256,6 +278,7 @@ export function mount(root, opt = {}) {
   add(new THREE.ExtrudeGeometry(rr(50, 82, 9), { depth: 11, bevelSize: 1.6, bevelThickness: 1.6, bevelSegments: 3 }), std(0x202327, .4, .2), pc);
   const scr = add(new THREE.PlaneGeometry(43, 68.8).translate(0, 2, 12.9), new THREE.MeshBasicMaterial({ map: scT, toneMapped: false }), pc, false);
 
+  await respiro();
   /* ---------- vento ---------- */
   const wind = new THREE.Group(); B.add(wind);
   const windM = (c, a) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { o: { value: 0 }, a: { value: 0 }, c: { value: new THREE.Color(c) }, L: { value: a } },
@@ -312,7 +335,8 @@ export function mount(root, opt = {}) {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(calc); calc();
 
   /* ---------- ciclo di disegno: si ferma fuori schermo ---------- */
-  function size() { const w = stage.clientWidth, hh = stage.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75) * q); R.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); }
+  let fr = 0;
+  function size() { const w = stage.clientWidth, hh = stage.clientHeight; R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75) * q); R.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); }
   let q = 1, slow = 0; const v3 = V(0, 0, 0);
   function step(dt) {
     st.t += dt; st.v = lerp(st.v, st.vt, Math.min(1, dt * 1.6)); if (Math.abs(st.v - st.vt) < .02) st.v = st.vt; st.tilt = lerp(st.tilt, st.tiltT, Math.min(1, dt * 7)); st.ex = lerp(st.ex, st.exT, Math.min(1, dt * 4.5));
@@ -333,7 +357,7 @@ export function mount(root, opt = {}) {
   function frame(now) {
     if (!run) return; const raw = (now - last) / 1000; last = now; const dt = Math.min(.05, raw);
     if (raw < .5) { slow = raw > .034 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && q > .55) { q *= .8; slow = 0; size(); } }
-    step(dt); R.render(scene, cam);
+    step(dt); if (small && ++fr % 3 === 0) R.shadowMap.needsUpdate = true; R.render(scene, cam);
     const still = st.v === 0 && st.vt === 0 && !fly && Math.abs(st.ex - st.exT) < .002 && Math.abs(st.tilt - st.tiltT) < .01;
     idle = still ? idle + 1 : 0; if (idle > 90) { run = false; return; } requestAnimationFrame(frame);
   }
@@ -341,8 +365,8 @@ export function mount(root, opt = {}) {
   ctl.addEventListener('change', () => { if (!run) wake(); });
   new IntersectionObserver(e => { vis = e[0].isIntersecting; vis ? wake() : run = false; }).observe(stage);
   document.addEventListener('visibilitychange', () => document.hidden ? run = false : wake());
-  new ResizeObserver(() => { size(); if (!run) { R.render(scene, cam); } }).observe(stage);
+  new ResizeObserver(() => { size(); if (!run && live) { R.render(scene, cam); } }).observe(stage);
   R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); dead = true; run = false; root.classList.remove('ready'); });
-  size(); goto('bici', true); st.v = st.vt; step(.016); R.render(scene, cam); root.classList.add('ready'); live = true; wake();
+  size(); goto('bici', true); st.v = st.vt; step(.016); await respiro(); await R.compileAsync(scene, cam); R.shadowMap.needsUpdate = true; R.render(scene, cam); root.classList.add('ready'); live = true; wake();
   return { st, goto, cam, ctl, step, render: () => R.render(scene, cam), stop: () => { run = false; dead = true; }, info: R.info };
 }

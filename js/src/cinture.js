@@ -1,5 +1,5 @@
 /* Prova di trazione dell'attacco cinture. CURVA: letta dal grafico "Shoulder" della prova reale (0-16,55 mm, max 13,79 kN). */
-import { THREE, V, lerp, clamp, PI, rnd, canvasTex, carbon, std, phys, extr, rrect, cyl, box, bolt, mergeGeometries, studio, light, adder, viewer } from './kit.js';
+import { THREE, V, lerp, clamp, PI, rnd, canvasTex, carbon, std, phys, grana, extr, rrect, cyl, box, bolt, mergeGeometries, studio, light, adder, viewer } from './kit.js';
 const CURVA = [0.18, 0.46, 0.69, 1.06, 1.31, 1.66, 2.12, 2.54, 2.74, 3.14, 3.55, 4.13, 4.68, 5.19, 5.67, 6.18, 6.62, 7.15, 7.49, 8.07, 8.46, 8.72, 8.97, 9.09, 9.36, 9.55, 9.92, 9.94, 10.1, 10.52, 10.75, 11.12, 11.25, 11.53, 11.71, 11.99, 12.22, 12.31, 12.55, 12.68, 12.91, 13.21, 13.42, 13.56, 13.79], DM = 16.5468;
 CURVA[CURVA.length - 1] = 13.79; CURVA[0] = 0;
 export const forza = mm => { const u = clamp(mm / DM, 0, 1) * (CURVA.length - 1), i = Math.min(CURVA.length - 2, u | 0); return lerp(CURVA[i], CURVA[i + 1], u - i); };
@@ -16,7 +16,7 @@ export default function (root, opt) {
     studio(ctx, { top: '#93a1ae', bottom: '#dfe4e7', low: '#aab0b4', env: .55 }); light(ctx, { p: [.9, 1.7, 1.5], r: .85, i: 2.7 }); const rim = new THREE.DirectionalLight(0xbfd8ff, 1.1); rim.position.set(-1.6, .8, -1); scene.add(rim);
     const lab = new THREE.Group(); W.add(lab);
     /* officina */
-    const conc = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#8b8d8e'; x.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = 110 + rnd() * 60 | 0; x.fillStyle = `rgba(${v},${v},${v},.35)`; x.fillRect(rnd() * w, rnd() * h, 2, 2); } }); conc.wrapS = conc.wrapT = THREE.RepeatWrapping; conc.repeat.set(8, 8);
+    const conc = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#8b8d8e'; x.fillRect(0, 0, w, h); grana(x, w, h, 9000, () => { const v = 110 + rnd() * 60; return [v, v, v]; }, .35); }); conc.wrapS = conc.wrapT = THREE.RepeatWrapping; conc.repeat.set(8, 8);
     add(new THREE.CircleGeometry(6000, 48).rotateX(-PI / 2).translate(0, -640, 0), std(0xffffff, .8, 0, { map: conc }), lab);
     const wall = canvasTex(1024, 512, (x, w, h) => { x.fillStyle = '#d9dcda'; x.fillRect(0, 0, w, h); x.fillStyle = '#5d7f79'; x.fillRect(0, h - 120, w, 120); for (let i = 0; i < 4; i++) { const X = 40 + i * 250; x.fillStyle = '#4c726b'; x.fillRect(X, 60, 200, 230); const g = x.createLinearGradient(0, 70, 0, 280); g.addColorStop(0, '#dff1ff'); g.addColorStop(1, '#fbfffb'); x.fillStyle = g; x.fillRect(X + 10, 70, 180, 210); x.fillStyle = 'rgba(120,140,150,.35)'; for (let k = 0; k < 13; k++) x.fillRect(X + 10, 74 + k * 16, 180, 3); } });
     add(new THREE.PlaneGeometry(15600, 2600).translate(0, 660, -2100), new THREE.MeshBasicMaterial({ map: (wall.wrapS = THREE.RepeatWrapping, wall.repeat.set(3, 1), wall), color: 0xb9bdbd }), lab, false);

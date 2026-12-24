@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { V, lerp, rnd, canvasTex } from './aeropod3d.js';
+import { V, lerp, rnd, canvasTex, lucido } from './aeropod3d.js';
 export { THREE, V, lerp, rnd, canvasTex, mergeGeometries };
-export { loft, tube, cylX, LOGO_A, skyMaterial } from './aeropod3d.js';
+export { grana, foro, loft, tube, cylX, LOGO_A, skyMaterial } from './aeropod3d.js';
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), PI = Math.PI;
 const all = [], S = { paused: false }; let R, active = null, run = false, last = 0, q = 1, slow = 0, env;
 export const state = S, viewers = all;
@@ -13,14 +13,14 @@ const small = () => Math.min(innerWidth, innerHeight) < 600;
 function renderer() {
   if (R) return R;
   R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.debug.checkShaderErrors = false;
   const pm = new THREE.PMREMGenerator(R); env = pm.fromScene(new RoomEnvironment(), .03).texture;
   R.domElement.addEventListener('webglcontextlost', e => { e.preventDefault(); S.paused = true; if (active) active.root.classList.remove('ready'); });
   return R;
 }
 /* materiali */
 export const std = (c, r, m = 0, o) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
-export const phys = o => new THREE.MeshPhysicalMaterial(o);
+export const phys = lucido;
 let tw; export function carbon(rx, ry, o) {
   tw = tw || canvasTex(128, 128, (x) => { const n = 8, s = 16; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = ((i - j) % 4 + 4) % 4 < 2, g = a ? x.createLinearGradient(i * s, 0, i * s + s, 0) : x.createLinearGradient(0, j * s, 0, j * s + s); const [p, r] = a ? ['#16181b', '#3a3e44'] : ['#0b0c0e', '#1d2024']; g.addColorStop(0, p); g.addColorStop(.5, r); g.addColorStop(1, p); x.fillStyle = g; x.fillRect(i * s, j * s, s, s); } });
   const t = tw.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); return phys({ map: t, roughness: .38, metalness: .25, clearcoat: .9, clearcoatRoughness: .12, ...o });
@@ -86,7 +86,7 @@ export function viewer(root, build, opt = {}) {
     touch.addEventListener('pointerdown', e => { pt[e.pointerId] = [e.clientX, e.clientY]; if (two()) d0 = dist(); }); touch.addEventListener('pointermove', e => { if (!pt[e.pointerId]) return; pt[e.pointerId] = [e.clientX, e.clientY]; if (two() && d0) { const n = dist(); cam.position.copy(setLen(cam.position.distanceTo(ctl.target) * d0 / n)); d0 = n; } });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => touch.addEventListener(k, e => { delete pt[e.pointerId]; d0 = 0; })); }
   const v3 = V(0, 0, 0), shift = V(0, 0, 0);
-  me.size = () => { const w = stage.clientWidth, h = stage.clientHeight; cam.aspect = w / h; cam.updateProjectionMatrix(); if (active === me) { R.setPixelRatio(Math.min(devicePixelRatio || 1, small() ? 1.6 : 1.75) * q); R.setSize(w, h, false); } };
+  me.size = () => { const w = stage.clientWidth, h = stage.clientHeight; cam.aspect = w / h; cam.updateProjectionMatrix(); if (active === me) { R.setPixelRatio(Math.min(devicePixelRatio || 1, small() ? 1.5 : 1.75) * q); R.setSize(w, h, false); } };
   me.step = dt => {
     if (fly) { fly.k = Math.min(1, fly.k + dt / 1.3); const e = fly.k < .5 ? 4 * fly.k ** 3 : 1 - (-2 * fly.k + 2) ** 3 / 2; cam.position.lerpVectors(fly.a, fly.b, e); ctl.target.lerpVectors(fly.ta, fly.tb, e); if (fly.k >= 1) fly = null; }
     d.step(dt); if (d.follow) { shift.copy(d.follow()).sub(base); base.add(shift); cam.position.add(shift); ctl.target.add(shift); if (fly) for (const k of ['a', 'b', 'ta', 'tb']) fly[k].add(shift); }
@@ -94,14 +94,14 @@ export function viewer(root, build, opt = {}) {
     const W = stage.clientWidth, H = stage.clientHeight; for (const l of labels) { const on = l.on(); l.e.classList.toggle('on', on); if (on) { l.obj.updateWorldMatrix(true, false); v3.copy(l.p); l.obj.localToWorld(v3); v3.project(cam); const px = (v3.x + 1) / 2 * W, b = l.e.firstChild, a = px + b.offsetLeft, w = b.offsetWidth; l.e.style.transform = `translate(${px.toFixed(1)}px,${((1 - v3.y) / 2 * H).toFixed(1)}px)`; b.style.transform = `translateX(${(a < 6 ? 6 - a : a + w > W - 6 ? W - 6 - a - w : 0).toFixed(0)}px)`; } }
   };
   me.render = () => { R.toneMappingExposure = d.exposure || 1; R.render(scene, cam); };
-  me.goto = go; me.busy = () => fly || ctl.autoRotate || !d.still || !d.still();
+  me.info = R.info; me.goto = go; me.busy = () => fly || ctl.autoRotate || !d.still || !d.still();
   new IntersectionObserver(e => { me.ratio = e[e.length - 1].intersectionRatio; pick(); }, { threshold: [0, .1, .25, .4, .55, .7, .85, 1] }).observe(stage);
-  new ResizeObserver(() => { me.size(); if (active === me) { me.render(); kick(); } }).observe(stage);
+  new ResizeObserver(() => { me.size(); if (active === me && me.ok) { me.render(); kick(); } }).observe(stage);
   all.push(me); me.size(); go(Object.keys(d.views)[0], true); return me;
 }
-export function use(m) { if (active === m) return; if (active) active.root.classList.remove('ready'); active = m; if (!m) return; m.stage.prepend(R.domElement); m.size(); m.step(.001); m.render(); m.idle = 0; requestAnimationFrame(() => m.root.classList.add('ready')); }
+export function use(m) { if (active === m) return; if (active) active.root.classList.remove('ready'); active = m; if (!m) return; m.stage.prepend(R.domElement); m.size(); m.step(.001); m.idle = 0; if (m.ok) { m.render(); requestAnimationFrame(() => { if (active === m) m.root.classList.add('ready'); }); } else if (!m.wait) { m.wait = true; R.compileAsync(m.scene, m.cam).then(() => { m.ok = true; if (active === m) { active = null; use(m); kick(); } }); } }
 function pick() { if (S.paused) return; const b = all.reduce((a, m) => m.ratio > (a ? a.ratio + (a === active ? .12 : 0) : .04) ? m : a, active && active.ratio > .04 ? active : null); if (!b) { run = false; return; } use(b); kick(); }
-function kick() { if (run || S.paused || document.hidden || !active || active.ratio <= .02) return; run = true; last = performance.now(); requestAnimationFrame(frame); }
+function kick() { if (run || S.paused || document.hidden || !active || !active.ok || active.ratio <= .02) return; run = true; last = performance.now(); requestAnimationFrame(frame); }
 function frame(now) {
   if (!run) return; if (S.paused || !active) { run = false; return; } const raw = (now - last) / 1000; last = now;
   if (raw < .5) { slow = raw > .034 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && q > .55) { q *= .8; slow = 0; active.size(); } }
